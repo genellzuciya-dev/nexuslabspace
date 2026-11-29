@@ -83,34 +83,31 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
 @media (max-height:900px){.lp-tl-copy{position:static !important}}
 @media (max-width:720px){.lp-h1{font-size:34px !important}.lp-h2n{font-size:32px !important}header nav{gap:16px !important}}
 
-/* scroll zoom */
-.lz{position:relative;height:340vh;background:#12191B;color:#F4F7F8}
-.lz-pin{position:sticky;top:0;height:100vh;overflow:hidden}
-.lz-stage{position:absolute;inset:0}
-.lz-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity,clip-path}
+/* scroll zoom: microscope circle */
+.lz{position:relative;height:230vh;background:radial-gradient(60% 50% at 50% 50%,#1b2a2d,#12191B 70%);color:#F4F7F8}
+.lz-pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:0 clamp(20px,5vw,80px);overflow:hidden}
+.lz-scope{position:relative;width:min(58vh,40vw);aspect-ratio:1}
+.lz-dish{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#12191B;box-shadow:0 0 0 6px rgba(191,230,238,.12),0 0 60px rgba(184,255,60,.25)}
+.lz-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,clip-path}
 .lz-2,.lz-3{clip-path:circle(0% at 50% 50%)}
-.lz-reticle{position:absolute;left:50%;top:50%;width:var(--rr,0px);height:var(--rr,0px);transform:translate(-50%,-50%);border:1.5px solid #B8FF3C;border-radius:50%;box-shadow:0 0 30px rgba(184,255,60,.5),inset 0 0 30px rgba(184,255,60,.2);opacity:var(--ro,0);pointer-events:none}
-.lz-reticle span{position:absolute;inset:-18px;border:1px dashed rgba(191,230,238,.6);border-radius:50%;animation:lzSpin 24s linear infinite}
-@keyframes lzSpin{to{transform:rotate(360deg)}}
-.lz-scan{position:absolute;left:0;right:0;height:2px;top:var(--sy,50%);background:linear-gradient(90deg,transparent,#B8FF3C,transparent);box-shadow:0 0 18px #B8FF3C;opacity:.7}
-.lz-pin:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,25,27,.85) 0,rgba(18,25,27,.35) 42%,transparent 70%);pointer-events:none}
-.lz-hud{position:absolute;right:clamp(16px,4vw,56px);top:clamp(90px,14vh,140px);z-index:2;width:230px;padding:14px 16px;border:1px solid rgba(191,230,238,.45);background:rgba(18,25,27,.55);backdrop-filter:blur(6px);font-family: 'IBM Plex Mono', monospace}
-.lz-k{margin:0;font-size:10.5px;letter-spacing:.12em;color:#BFE6EE}
-.lz-mag{margin:6px 0 10px;font-size:40px;line-height:1;color:#B8FF3C;text-shadow:0 0 18px rgba(184,255,60,.6)}
-.lz-bar{height:3px;background:rgba(191,230,238,.25)}
-.lz-bar span{display:block;height:100%;width:var(--lp,0%);background:#B8FF3C;box-shadow:0 0 10px #B8FF3C}
-.lz-steps{display:flex;justify-content:space-between;margin:8px 0 0;padding:0;list-style:none;font-size:10px;letter-spacing:.1em;color:rgba(191,230,238,.5)}
+.lz-scan{position:absolute;left:0;right:0;height:2px;top:var(--sy,50%);background:linear-gradient(90deg,transparent,#B8FF3C,transparent);box-shadow:0 0 14px #B8FF3C;opacity:.7}
+.lz-ring{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);transform:rotate(-90deg)}
+.lz-prog{stroke-dasharray:1;stroke-dashoffset:var(--pd,1);filter:drop-shadow(0 0 4px #B8FF3C)}
+.lz-mag{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);margin:0;text-align:center;white-space:nowrap;font-family: 'IBM Plex Mono', monospace}
+.lz-mag b{display:block;font-size:28px;font-weight:500;color:#B8FF3C;text-shadow:0 0 14px rgba(184,255,60,.6)}
+.lz-mag span{font-size:10px;letter-spacing:.12em;color:#BFE6EE}
+.lz-tag{margin:0 0 18px;font-family: 'IBM Plex Mono', monospace;font-size:12px;letter-spacing:.16em;color:#FF8A78}
+.lz-track{position:relative;height:13em}
+.lz-b{position:absolute;left:0;right:0;top:0;margin:0;opacity:0;transform:translateY(60px);transition:opacity .55s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.lz-b.on{opacity:1;transform:none}
+.lz-b.past{opacity:0;transform:translateY(-60px)}
+.lz-heads .lz-b{font-family:'Source Serif 4',serif;font-weight:600;font-size:clamp(28px,3vw,46px);line-height:1.1;letter-spacing:-.01em}
+.lz-notes .lz-b{font-size:clamp(15px,1.25vw,18px);line-height:1.6;color:#DCEFF2}
+.lz-end{display:block;margin-top:14px;color:#B8FF3C;text-decoration:none;border-bottom:1px solid currentColor;width:fit-content}
+.lz-steps{display:flex;gap:18px;margin:0 0 18px;padding:0;list-style:none;font-family: 'IBM Plex Mono', monospace;font-size:11px;letter-spacing:.12em;color:rgba(191,230,238,.45)}
 .lz-steps li.on{color:#B8FF3C}
-.lz-copy{position:absolute;left:clamp(20px,6vw,96px);bottom:clamp(60px,14vh,140px);z-index:2;max-width:560px}
-.lz-tag{margin:0 0 14px;font-family: 'IBM Plex Mono', monospace;font-size:12px;letter-spacing:.16em;color:#FF8A78}
-.lz-lines{position:relative;min-height:3.4em}
-.lz-h{position:absolute;left:0;bottom:0;margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:clamp(32px,4.4vw,58px);line-height:1.08;letter-spacing:-.01em;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
-.lz-h.on{opacity:1;transform:none}
-.lz-end{margin:18px 0 0;font-size:17px;color:#BFE6EE;opacity:0;transition:opacity .5s}
-.lz-end.on{opacity:1}
-.lz-end a{color:#B8FF3C;text-decoration:none;border-bottom:1px solid currentColor}
-@media (max-width:720px){.lz-hud{width:170px;top:80px}.lz-mag{font-size:32px}.lz-pin:after{background:linear-gradient(0deg,rgba(18,25,27,.9) 0,rgba(18,25,27,.3) 45%,transparent 70%)}}
-@media (prefers-reduced-motion:reduce){.lz{height:auto}.lz-pin{position:relative;height:auto;display:grid}.lz-stage{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:42vh}.lz-img{position:relative;clip-path:none!important;opacity:1!important;transform:none!important}.lz-reticle,.lz-scan,.lz-pin:after{display:none}.lz-copy{position:relative;left:auto;bottom:auto;padding:28px 24px}.lz-lines{min-height:0}.lz-h{position:relative;opacity:1;transform:none;font-size:26px}.lz-end{opacity:1}.lz-hud{display:none}}
+@media (max-width:860px){.lz{height:250vh}.lz-pin{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:center;gap:18px;justify-items:center;text-align:center}.lz-scope{width:min(72vw,40vh)}.lz-mag{bottom:-52px}.lz-mag b{font-size:22px}.lz-left,.lz-right{width:100%;max-width:360px}.lz-heads{height:3.6em}.lz-notes{height:9.5em}.lz-heads .lz-b{font-size:22px}.lz-notes .lz-b{font-size:14px;line-height:1.5}.lz-steps{justify-content:center}.lz-right{margin-top:44px}.lz-end{margin:10px auto 0}}
+@media (prefers-reduced-motion:reduce){.lz{height:auto}.lz-pin{position:relative;height:auto;padding:60px 24px;grid-template-columns:1fr}.lz-scope{width:min(80vw,420px);margin:0 auto 60px}.lz-2,.lz-3{display:none}.lz-scan,.lz-steps{display:none}.lz-track{height:auto}.lz-b{position:relative;opacity:1;transform:none;margin-bottom:14px}}
 /* diagram builds as you scroll */
 .js-build .lp-rv{opacity:0;translate:0 46px;transition:opacity .7s ease,translate .9s cubic-bezier(.2,.8,.2,1)}
 .js-build .lp-rv.in{opacity:1;translate:0 0}
@@ -157,30 +154,34 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
     </div></div>
   </section>
 
-  <!-- 1b · SCROLL ZOOM: field to 200x -->
-  <section class="lz" id="look-closer" aria-label="Zoom from an eggplant plant to its leaf surface at 200 times">
+  <!-- 1b · SCROLL ZOOM: microscope circle -->
+  <section class="lz" id="look-closer" aria-label="Zoom from an eggplant leaf to its stellate trichomes at 200 times">
     <div class="lz-pin">
-      <div class="lz-stage">
-        <img class="lz-img lz-1" src="img/zoom/z1-field.jpg" alt="An eggplant plant in the field.">
-        <img class="lz-img lz-2" src="img/zoom/z2-surface.jpg" alt="The eggplant leaf surface, closer, covered in trichomes, with a vein running through it.">
-        <img class="lz-img lz-3" src="img/zoom/z3-trichomes.jpg" alt="Stellate trichomes, each branching into a star, on the eggplant leaf at 200 times.">
-        <div class="lz-reticle" aria-hidden="true"><span></span></div>
-        <div class="lz-scan" aria-hidden="true"></div>
-      </div>
-      <div class="lz-hud" aria-hidden="true">
-        <p class="lz-k">SPECIMEN 02 · <i>SOLANUM MELONGENA</i></p>
-        <p class="lz-mag"><b class="lz-x">1×</b></p>
-        <div class="lz-bar"><span></span></div>
-        <ol class="lz-steps"><li>FIELD</li><li>SURFACE</li><li>200×</li></ol>
-      </div>
-      <div class="lz-copy">
+      <div class="lz-left">
         <p class="lz-tag">SCROLL TO LOOK CLOSER</p>
-        <div class="lz-lines">
-          <h2 class="lz-h on">An eggplant leaf.</h2>
-          <h2 class="lz-h">Its surface is covered in trichomes.</h2>
-          <h2 class="lz-h">Each trichome branches into a star.</h2>
+        <div class="lz-track lz-heads">
+          <h2 class="lz-b on">An eggplant leaf.</h2>
+          <h2 class="lz-b">Its surface is covered in trichomes.</h2>
+          <h2 class="lz-b">On eggplant, each trichome branches into a star.</h2>
         </div>
-        <p class="lz-end">These stellate trichomes became our <a href="projects/#case-brushes">Microscope brushes &rarr;</a></p>
+      </div>
+      <div class="lz-scope">
+        <div class="lz-dish">
+          <img class="lz-img lz-1" src="img/zoom/z1-field.jpg" alt="An eggplant plant in the field.">
+          <img class="lz-img lz-2" src="img/zoom/z2-surface.jpg" alt="The eggplant leaf surface, closer, covered in trichomes, with a vein running through it.">
+          <img class="lz-img lz-3" src="img/zoom/z3-trichomes.jpg" alt="Stellate trichomes, each branching into a star, on the eggplant leaf at 200 times.">
+          <div class="lz-scan" aria-hidden="true"></div>
+        </div>
+        <svg class="lz-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="none" stroke="#B8FF3C" stroke-width=".5"/><circle class="lz-prog" cx="50" cy="50" r="49" fill="none" stroke="#B8FF3C" stroke-width="1.6" pathLength="1"/></svg>
+        <p class="lz-mag"><b class="lz-x">1×</b><span>SPECIMEN 02 · <i>SOLANUM MELONGENA</i></span></p>
+      </div>
+      <div class="lz-right">
+        <ol class="lz-steps" aria-hidden="true"><li class="on">FIELD</li><li>SURFACE</li><li>200×</li></ol>
+        <div class="lz-track lz-notes">
+          <p class="lz-b on"><i>Solanum melongena</i>, in the field.</p>
+          <p class="lz-b">Trichomes are tiny outgrowths from a plant&rsquo;s outer skin. Depending on the plant, they can catch water, reflect sunlight or release chemicals.</p>
+          <p class="lz-b">These stellate trichomes are a physical defense. They make it harder for insects to move across the leaf, feed on it and lay eggs on it.<a class="lz-end" href="projects/#case-brushes">They also became our Microscope brushes &rarr;</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -409,23 +410,22 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
   /* scroll zoom */
   var lz=document.getElementById('look-closer');
   if(lz){
-    var i1=lz.querySelector('.lz-1'),i2=lz.querySelector('.lz-2'),i3=lz.querySelector('.lz-3'),ret=lz.querySelector('.lz-reticle'),scan=lz.querySelector('.lz-scan'),
-        x=lz.querySelector('.lz-x'),hud=lz.querySelector('.lz-hud'),hs=lz.querySelectorAll('.lz-h'),end=lz.querySelector('.lz-end'),steps=lz.querySelectorAll('.lz-steps li');
+    var i1=lz.querySelector('.lz-1'),i2=lz.querySelector('.lz-2'),i3=lz.querySelector('.lz-3'),scan=lz.querySelector('.lz-scan'),
+        x=lz.querySelector('.lz-x'),ring=lz.querySelector('.lz-ring'),heads=lz.querySelectorAll('.lz-heads .lz-b'),notes=lz.querySelectorAll('.lz-notes .lz-b'),
+        steps=lz.querySelectorAll('.lz-steps li'),tag=lz.querySelector('.lz-tag');
     var cl=function(v){return Math.max(0,Math.min(1,v));}, ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;};
+    function set(list,st){list.forEach(function(e,k){e.classList.toggle('on',k===st);e.classList.toggle('past',k<st);});}
     function zoom(){
       var r=lz.getBoundingClientRect(), total=r.height-innerHeight, p=cl(-r.top/total);
-      var a=ease(cl(p/0.45)), b=ease(cl((p-0.45)/0.4));
-      var vmax=Math.max(innerWidth,innerHeight);
-      i1.style.transform='scale('+(1+a*1.6)+')';
-      i2.style.clipPath='circle('+(a*75)+'% at 50% 50%)'; i2.style.transform='scale('+(1.25-a*0.25+b*1.4)+')';
-      i3.style.clipPath='circle('+(b*75)+'% at 50% 50%)'; i3.style.transform='scale('+(1.3-b*0.3)+')';
-      var rr=(p<0.45?a:b)*vmax*1.5; ret.style.setProperty('--rr',rr+'px'); ret.style.setProperty('--ro',(p<0.45?(a>0.02&&a<0.98?1:0):(b>0.02&&b<0.98?1:0)));
-      scan.style.setProperty('--sy',(10+((p*400)%80))+'%');
-      hud.style.setProperty('--lp',(p*100)+'%');
-      var st=p<0.3?0:(p<0.72?1:2);
-      x.parentNode.innerHTML='<b class="lz-x">'+['1×','CLOSER','200×'][st]+'</b>'; x=lz.querySelector('.lz-x');
-      hs.forEach(function(h,k){h.classList.toggle('on',k===st);}); steps.forEach(function(s,k){s.classList.toggle('on',k<=st);});
-      end.classList.toggle('on',p>0.86);
+      var a=ease(cl((p-0.08)/0.37)), b=ease(cl((p-0.52)/0.36));
+      i1.style.transform='scale('+(1+a*1.8)+')';
+      i2.style.clipPath='circle('+(a*72)+'% at 50% 50%)'; i2.style.transform='scale('+(1.3-a*0.3+b*1.5)+')';
+      i3.style.clipPath='circle('+(b*72)+'% at 50% 50%)'; i3.style.transform='scale('+(1.35-b*0.35)+')';
+      scan.style.setProperty('--sy',(8+((p*500)%84))+'%');
+      ring.style.setProperty('--pd',1-p);
+      var st=p<0.3?0:(p<0.7?1:2);
+      x.textContent=['1×','CLOSER','200×'][st];
+      set(heads,st); set(notes,st); steps.forEach(function(s,k){s.classList.toggle('on',k<=st);});
     }
     addEventListener('scroll',function(){requestAnimationFrame(zoom);},{passive:true}); addEventListener('resize',zoom); zoom();
   }

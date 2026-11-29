@@ -919,7 +919,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
       if(flashEl&&!reduce){ flashEl.textContent=st.verb; flashEl.style.color=tcol; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); }
       sayEl.textContent=''; var ws=st.say.split(' '); words=ws.map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<ws.length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; roEl.textContent=st.who+' · '+st.verb.toLowerCase(); }
     var span=(B[i+1]||END)-B[i], f=clamp((T-B[i])/(span*.8)), n=Math.min(words.length,Math.floor(f*words.length+.0001)+(f>0?1:0)); if(n!==litN){ litN=n; words.forEach(function(e,k){ e.classList.toggle('lit',k<n); }); }
-    var isFull=!!st.bee&&!(T>(B[i+1]||END)-.6); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'02a · Honeybee waggle dance · modeled':'02b · LeafQuest · concept model · 3D'; }
+    var isFull=!!st.bee&&!(i>0&&T>(B[i+1]||END)-.6); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'02a · Honeybee waggle dance · modeled':'02b · LeafQuest · concept model · 3D'; }
     draw(clamp(T/8),clamp((T-17)/8),clamp((T-34)/8),t);
     var lqh=document.getElementById('lq3d-hero'); if(lqh){ if(i===5){ lqh.lqScene='repeats'; lqh.lqU=T-B[5]; } else { lqh.lqScene=null; if(lqh.lqRound) lqh.lqRound('SHAPE'); } }
     // LeafQuest Targets: show the two cards up close, front then back, instead of the device
@@ -1156,7 +1156,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
       if(flashEl&&!reduce){ flashEl.textContent=st.verb; flashEl.style.color=tcol; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); }
       sayEl.textContent=''; var ws=st.say.split(' '); words=ws.map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<ws.length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; roEl.textContent=st.who+' · '+st.verb.toLowerCase(); }
     var span=(B[i+1]||END)-B[i], f=clamp((T-B[i])/(span*.8)), n=Math.min(words.length,Math.floor(f*words.length+.0001)+(f>0?1:0)); if(n!==litN){ litN=n; words.forEach(function(e,k){ e.classList.toggle('lit',k<n); }); }
-    var isFull=!!st.bee&&!(T>(B[i+1]||END)-.6); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'04a · Giant honeybee shimmering · modeled':'04b · Drone show animation · concept'; }
+    var isFull=!!st.bee&&!(i>0&&T>(B[i+1]||END)-.6); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'04a · Giant honeybee shimmering · modeled':'04b · Drone show animation · concept'; }
     bees(clamp(T/8),clamp((T-17)/8),clamp((T-34)/8),t);
     if(!isFull||T>(B[i+1]||END)-1.2) sky(clamp((T-9)/7),clamp((T-26)/7),clamp((T-43)/7),t);
     if(document.activeElement!==slider) slider.value=T.toFixed(1); }

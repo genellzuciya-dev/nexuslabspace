@@ -3388,3 +3388,6 @@ body{background:radial-gradient(circle at 70% 0%,#F4F7F8 0%,#E6EBED 30%,#D3DADD 
 [style*="--beat"]{--beat:#FF6F61 !important;--beat-text:#FF8A78 !important}
 #unb-sim canvas{filter:brightness(1.35) contrast(1.5) url(#icymap)}
 #unb-sim .tag{color:#1D2326;text-shadow:none}
+/* Rebrand v2: honeybee, LeafQuest, fairy circles and Storm Fuel are recolored in code; only the thermal model keeps the color map */
+#lqb-sim canvas,#sf-sim canvas,#unb-sim canvas{filter:none !important}
+#unb-sim .tag{color:inherit}

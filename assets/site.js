@@ -966,8 +966,8 @@ lqBuild(document.getElementById('lq3d-hero'), null);
   function smooth01(v){ v=clamp(v); return v*v*(3-2*v); }
   var grassCv=document.createElement('canvas'), grassKey='';
   function grassLayer(W,H,s){ var key=W+'x'+H; if(key===grassKey) return grassCv; grassKey=key; grassCv.width=W; grassCv.height=H; var g=grassCv.getContext('2d');
-    g.fillStyle='#F6C6B2'; g.fillRect(0,0,W,H);
-    GRIT.forEach(function(p){ g.fillStyle=p.c<.5?'rgba(255,214,196,.55)':'rgba(255,138,120,.3)'; g.beginPath(); g.arc(p.x*W,p.y*H,Math.max(.6,s*.08*(.5+p.r)),0,7); g.fill(); });
+    g.fillStyle='#F2D0B8'; g.fillRect(0,0,W,H);
+    GRIT.forEach(function(p){ g.fillStyle=p.c<.5?'rgba(250,224,204,.55)':'rgba(214,150,120,.25)'; g.beginPath(); g.arc(p.x*W,p.y*H,Math.max(.6,s*.08*(.5+p.r)),0,7); g.fill(); });
     g.lineCap='round';
     TUFT.forEach(function(tf){ var x=tf.x*W, y=tf.y*H, l=s*(.2+tf.l*.35); g.strokeStyle=tf.c<.5?'rgba(52,110,40,.5)':tf.c<.8?'rgba(120,190,50,.45)':'rgba(184,255,60,.4)'; g.lineWidth=Math.max(.7,s*.07);
       for(var j=0;j<4;j++){ var a=tf.a+j*.45-.7, ll=l*(.6+.4*((j*37+tf.l*10)%1)); g.beginPath(); g.moveTo(x,y); g.lineTo(x+Math.cos(a)*ll,y-Math.abs(Math.sin(a))*ll); g.stroke(); } });
@@ -984,7 +984,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
       var halo=c.createRadialGradient(x,y,rad*.95,x,y,rad*1.32); halo.addColorStop(0,'rgba(52,110,40,.8)'); halo.addColorStop(.6,'rgba(120,190,50,.3)'); halo.addColorStop(1,'rgba(120,190,50,0)'); c.fillStyle=halo; c.beginPath(); c.arc(x,y,rad*1.32,0,7); c.fill();
       // bare center: smooth, slightly redder sand with a crisp edge
       c.save(); c.translate(x,y); c.scale(1,g.sq);
-      var sand=c.createRadialGradient(-rad*.15,-rad*.15,0,0,0,rad); sand.addColorStop(0,'#FF9A85'); sand.addColorStop(1,'#FF6F61'); c.fillStyle=sand; c.beginPath(); c.arc(0,0,rad,0,7); c.fill();
+      var sand=c.createRadialGradient(-rad*.15,-rad*.15,0,0,0,rad); sand.addColorStop(0,'#EBB79D'); sand.addColorStop(1,'#DFA387'); c.fillStyle=sand; c.beginPath(); c.arc(0,0,rad,0,7); c.fill();
       // faint moisture held in the center sand only
       if(mv>0){ var m=c.createRadialGradient(0,0,0,0,0,rad*.8); m.addColorStop(0,'rgba(95,201,192,'+(.32*mv)+')'); m.addColorStop(1,'rgba(95,201,192,0)'); c.fillStyle=m; c.beginPath(); c.arc(0,0,rad*.8,0,7); c.fill(); }
       c.restore();
@@ -1047,7 +1047,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     if(mv>0){ c.strokeStyle='rgba(184,255,60,.9)'; c.lineWidth=Math.max(2,s*.3); c.strokeRect(lx,ly+3*s*1.9,s*1.1,s*1.1); c.fillStyle='rgba(220,235,230,.85)'; c.fillText('Resources thin',lx+s*1.6,ly+3*s*1.9+s*.95); }
     if(rs>0){ c.strokeStyle='rgba(159,232,255,.9)'; c.beginPath(); c.arc(lx+s*.55,ly+4*s*1.9+s*.55,s*.55,0,7); c.stroke(); c.fillStyle='rgba(220,235,230,.85)'; c.fillText('Resident input',lx+s*1.6,ly+4*s*1.9+s*.95); }
     c.fillStyle='rgba(159,216,204,.7)'; c.fillText('Block groups (stylized)',lx,ly-s*1.6); }
-  var BEAT={Organizes:'#FF6F61',Shares:'#5FC9C0',Responds:'#B8FF3C'}, BEATTXT={Organizes:'#FF8A78',Shares:'#5FC9C0',Responds:'#B8FF3C'};
+  var BEAT={Organizes:'#DFA387',Shares:'#5FC9C0',Responds:'#B8FF3C'}, BEATTXT={Organizes:'#FF8A78',Shares:'#5FC9C0',Responds:'#B8FF3C'};
   var STEPS=[
     {who:'Fairy circles',verb:'Organizes',fun:1,say:'In the Namib Desert, grass and bare sand self-organize into a repeating pattern: bare circles about 10 m apart, most with six neighbors.'},
     {who:'Urban Nexus',verb:'Organizes',say:'Urban Nexus organizes environmental, economic, and community data for all 376 block groups in Albuquerque into one shared frame.'},

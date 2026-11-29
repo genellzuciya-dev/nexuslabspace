@@ -3393,3 +3393,11 @@ body{background:radial-gradient(circle at 70% 0%,#F4F7F8 0%,#E6EBED 30%,#D3DADD 
 #unb-sim .tag{color:inherit}
 
 #hc-sim canvas{filter:none !important}
+/* Hero: the headline scales with its column, and the buttons sit level with the bottom of the project deck */
+@media (min-width:1080px){
+  .hero-grid{align-items:stretch}
+  #hdeck{align-self:start}
+  .hero-grid>div:first-child{display:flex;flex-direction:column;container-type:inline-size}
+  .hero-grid>div:first-child .actions{margin-top:auto}
+  .hero h1{font-weight:400;font-size:calc(100cqi / 11.6);line-height:1.08;margin-block:0 1.2rem}
+}

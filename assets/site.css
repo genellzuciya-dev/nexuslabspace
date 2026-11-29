@@ -3417,3 +3417,43 @@ body{background:radial-gradient(circle at 70% 0%,#F4F7F8 0%,#E6EBED 30%,#D3DADD 
 .cs-back-b:hover{background:#2E787A;border-color:#2E787A}
 .case-dlg .cs-head{padding-top:44px}
 #ms{scroll-margin-top:96px}
+
+/* ---- hero picker (replaces the microscope section) ---- */
+.hp{margin-top:1.4rem}
+.hp-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.hp-sw{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(100%,22rem);padding:5px;border-radius:999px;background:#12191B;border:1px solid rgba(191,230,238,.25)}
+.hp-swb{min-height:44px;border:0;border-radius:999px;background:transparent;color:#B8FF3C;font:500 14px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+.hp-swb[aria-pressed="true"]{background:#BFE6EE;color:#12191B}
+.hp-swb:focus-visible{outline:2px solid #B8FF3C;outline-offset:2px}
+.hero .hp-dish.stamp{position:relative;right:auto;bottom:auto;flex:none;width:7.2rem;height:7.2rem;margin:0}
+.hp-slot{position:absolute;inset:27%;border-radius:50%;overflow:hidden;border:2px solid #2E787A;box-shadow:0 0 0 4px rgba(191,230,238,.6),0 0 18px rgba(184,255,60,.45);background:#12191B}
+.hp-slot img{width:100%;height:100%;object-fit:cover;display:block}
+.hp-dish.drop .hp-slot{animation:hpDrop .7s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes hpDrop{0%{transform:translateY(-38px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.hp-sub{margin:.8rem 0 .9rem;font-size:15px;line-height:1.5;color:#3B454A}
+.hp-list{display:grid;gap:.5rem}
+.hp-list[hidden]{display:none}
+.hp-k{margin:.6rem 0 0;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#2E787A}
+.hp-item{position:relative;display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:12px;min-height:58px;padding:6px 14px 6px 6px;border:1px solid #C8D1D4;border-left:5px solid var(--lc);border-radius:12px;background:rgba(255,255,255,.82);color:#1D2326;text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.hp-item:hover{transform:translateX(4px)}
+.hp-item:focus-visible{outline:2px solid #2E787A;outline-offset:2px}
+.hp-item[aria-pressed="true"]{border-color:#2E787A;border-left-color:var(--lc);background:#fff;box-shadow:0 0 0 3px rgba(191,230,238,.7)}
+.hp-th{width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid #BFE6EE;background:#12191B}
+.hp-th img{width:100%;height:100%;object-fit:cover;display:block}
+.hp-tx b{display:block;font:600 15px Montserrat,sans-serif}
+.hp-tx em{display:block;font:normal 400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:#3B454A}
+.hp-lens{font:normal 500 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#1D2326;background:color-mix(in srgb,var(--lc) 30%,#fff);border:1px solid var(--lc);border-radius:999px;padding:3px 8px}
+/* the deck's own tabs duplicated the picker */
+#hdeck .deck-nav button[role="tab"]{display:none}
+#hdeck .deck-nav{grid-template-columns:1fr auto}
+/* open the case study, next to the function */
+#hdeck .plate figcaption .fn-text{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.2rem}
+.hp-open{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:6px 6px 6px 20px;border:1px solid #C8D1D4;border-radius:999px;background:#fff;color:#12191B;font:600 15px Montserrat,sans-serif;letter-spacing:0;cursor:pointer;white-space:nowrap}
+.hp-open i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#B8FF3C;color:#12191B;font-style:normal;font-size:17px}
+.hp-open:hover{border-color:#2E787A;box-shadow:0 0 0 3px rgba(191,230,238,.7)}
+/* form slides */
+.fm-sim{background:#07110d}
+.fm-sim .fm-flies,.fm-sim .fm-plank{position:absolute;inset:0}
+.fm-sim .fm-flies svg{width:100%;height:100%;display:block}
+@media (prefers-reduced-motion:reduce){.hp-dish.drop .hp-slot{animation:none}}
+#hp{scroll-margin-top:96px}

@@ -781,6 +781,7 @@ footer{border-top:1px solid var(--rule);padding-block:2rem}
 .sf-cap b{font-family:var(--display);font-weight:800;color:var(--beat-text,#ffd27a);font-size:1.05rem;transition:color .6s}
 .sf-beats{display:inline-flex;gap:.35rem;margin-left:auto}
 .sf-beats i{font-style:normal;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;padding:.08rem .4rem;border-radius:999px;border:1px solid rgba(232,238,233,.25);color:rgba(232,238,233,.5)}
+.sf-beats i[data-v="Breaks down"].on{background:#7d4ad6;border-color:#7d4ad6;color:#F4F7F8}
 .sf-beats i[data-v=Absorbs].on{background:#a35a2a;border-color:#a35a2a;color:#1a1208}
 .sf-beats i[data-v=Stores].on{background:#f0b828;border-color:#f0b828;color:#1a1208}
 .sf-beats i[data-v=Spreads].on{background:#fff27a;border-color:#fff27a;color:#1a1208}

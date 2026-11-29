@@ -52,7 +52,9 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
 .lp-pool{animation:lpPool 7s ease-in-out infinite alternate}
 @keyframes lpPool{0%,25%{fill:#FF6F61;opacity:1}75%,100%{fill:#5FC9C0;opacity:.6}}
 .lp-cell{animation:pulse 5s ease-in-out infinite}
-.lp-chat{transform-origin:50% 100%;animation:lpUnfold 11s ease-in-out infinite}
+.lp-chat{transform-origin:50% 100%;animation:lpRise 1.6s cubic-bezier(.2,.8,.2,1) .4s both, lpHover 6s ease-in-out 2s infinite alternate}
+@keyframes lpRise{from{transform:perspective(700px) rotateX(80deg) scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes lpHover{from{transform:translateY(0)}to{transform:translateY(-8px)}}
 @keyframes lpUnfold{0%,6%{transform:perspective(600px) rotateX(85deg) scale(.6);opacity:0}16%,82%{transform:perspective(600px) rotateX(0) scale(1);opacity:1}92%,100%{transform:perspective(600px) rotateX(85deg) scale(.6);opacity:0}}
 .lp-msg{animation:lpMsg 11s ease-in-out infinite;opacity:0}
 .lp-msg2{animation-name:lpMsg2}.lp-msg3{animation-name:lpMsg3}
@@ -155,12 +157,10 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
         <p style="position: absolute; left: 229px; top: 820px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #1D2326; background: #B8FF3C; padding: 3px 7px">ABSTRACT</p>
         <p style="position: absolute; left: 229px; top: 590px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #1D2326; background: #B8FF3C; padding: 3px 7px">REFINE</p>
         <p style="position: absolute; left: 229px; top: 360px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #1D2326; background: #B8FF3C; padding: 3px 7px">EMULATE</p>
-        <div class="lp-chat" aria-hidden="true" style="position: absolute; left: 103px; top: 105px; width: 224px; height: 150px">
-          <div style="height: 100%; box-sizing: border-box; padding: 9px 10px; background: rgba(18,25,27,.92); border: 1px solid #B8FF3C; border-radius: 10px; box-shadow: 0 0 24px rgba(184,255,60,.45); color: #F4F7F8">
-            <p style="margin: 0 0 7px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .1em; color: #B8FF3C">COMMUNITY CHAT · IN DEVELOPMENT</p>
-            <p class="lp-msg" style="margin: 0 0 6px auto; width: fit-content; max-width: 170px; font-size: 10px; line-height: 1.35; background: #2E787A; padding: 5px 8px; border-radius: 8px 8px 2px 8px">What does this block group have, and what's missing?</p>
-            <p class="lp-msg lp-msg2" style="margin: 0 0 6px; max-width: 190px; font-size: 10px; line-height: 1.35; background: #F4F7F8; color: #1D2326; padding: 5px 8px; border-radius: 8px 8px 8px 2px">Accessibility is high; employment activity is low. I report the evidence. I don't rank places.</p>
-            <p class="lp-msg lp-msg3" style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: .08em; color: #5FC9C0">TOOL TRACE · GOVERNED EVIDENCE · SAMPLE</p>
+        <div class="lp-chat" style="position: absolute; left: 18px; top: 104px; width: 394px">
+          <div style="border: 1px solid #B8FF3C; border-radius: 10px; overflow: hidden; background: #12191B; box-shadow: 0 0 28px rgba(184,255,60,.45)">
+            <video src="img/landing/un-chat-icy.mp4" poster="img/landing/un-chat-icy.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Urban Nexus community chat prototype: a visitor asks about opening a coffee shop, the platform scans Albuquerque and highlights areas worth exploring." style="display: block; width: 100%; height: auto; aspect-ratio: 1280 / 682"></video>
+            <p style="margin: 0; padding: 5px 9px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: .1em; color: #B8FF3C; border-top: 1px solid rgba(184,255,60,.35)">COMMUNITY CHAT · IN DEVELOPMENT · PROTOTYPE CAPTURE</p>
           </div>
         </div>
         <div style="position: absolute; left: 444px; top: 112px; width: 266px; background: rgba(255,255,255,.94); border: 1px solid #2E787A; padding: 12px 14px; box-sizing: border-box; box-shadow: 0 0 0 3px rgba(191,230,238,.35)">
@@ -291,6 +291,7 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
     var s=Math.min(1, w.clientWidth/dw); inn.style.transform=s<1?'scale('+s+')':''; w.style.height=(dh*s)+'px';
   }); }
   fit(); window.addEventListener('resize', fit);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); v.controls=true; });
 })();
 </script>
 </body>

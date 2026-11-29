@@ -119,6 +119,10 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
 .lz-steps li.on{color:#B8FF3C}
 @media (max-width:860px){.lz{height:250vh}.lz-pin{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:center;gap:18px;justify-items:center;text-align:center}.lz-scope{width:min(72vw,40vh)}.lz-mag{bottom:-52px}.lz-mag b{font-size:22px}.lz-left,.lz-right{width:100%;max-width:360px}.lz-heads{height:6.5em}.lz-notes{height:8.5em}.lz-card{margin:0 auto!important;text-align:left}.lz-lead{display:none}.lz-steps{justify-content:center}.lz-right{margin-top:44px}}
 @media (prefers-reduced-motion:reduce){.lz{height:auto}.lz-pin{position:relative;height:auto;padding:60px 24px;grid-template-columns:1fr}.lz-scope{width:min(80vw,420px);margin:0 auto 60px}.lz-2,.lz-3{display:none}.lz-scan,.lz-steps{display:none}.lz-track{height:auto}.lz-b{position:relative;opacity:1;transform:none;margin-bottom:14px}}
+.lz-bar5{display:grid;grid-template-columns:repeat(5,1fr);background:#0c1113}
+.lz-bar5 span{position:relative;height:46px;border-top:4px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,transparent),transparent);display:flex;align-items:center;justify-content:center}
+.lz-bar5 i{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--c)}
+@media (max-width:600px){.lz-bar5 span{height:34px}.lz-bar5 i{font-size:8.5px;letter-spacing:.08em}}
 /* diagram builds as you scroll */
 .js-build .lp-rv{opacity:0;translate:0 46px;transition:opacity .7s ease,translate .9s cubic-bezier(.2,.8,.2,1)}
 .js-build .lp-rv.in{opacity:1;translate:0 0}
@@ -163,39 +167,6 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
       <p style="position: absolute; left: 0; top: 344px; margin: 0; font: 11px 'IBM Plex Mono', monospace; letter-spacing: .1em; background: #F4F7F8; padding: 5px 9px; z-index: 2">EGGPLANT · STELLATE TRICHOMES</p>
       <p style="position: absolute; left: 420px; top: 0; margin: 0; font: 11px 'IBM Plex Mono', monospace; letter-spacing: .1em">BRISTLEGRASS · SILICA</p>
     </div></div>
-  </section>
-
-  <!-- 1b · SCROLL ZOOM: microscope circle -->
-  <section class="lz" id="look-closer" aria-label="Zoom from an eggplant leaf to its stellate trichomes at 200 times">
-    <div class="lz-pin">
-      <div class="lz-left">
-        <p class="lz-tag">SCROLL TO LOOK CLOSER</p>
-        <div class="lz-track lz-heads">
-          <div class="lz-b lz-card on"><p class="lz-k">01 · OBSERVE</p><h2>An eggplant leaf.</h2></div>
-          <div class="lz-b lz-card"><p class="lz-k">02 · SURFACE</p><h2>Covered in trichomes.</h2></div>
-          <div class="lz-b lz-card"><p class="lz-k">03 · 200×</p><h2>Each one branches into a star.</h2></div>
-        </div>
-      </div>
-      <div class="lz-scope">
-        <div class="lz-dish">
-          <img class="lz-img lz-1" src="img/zoom/z1-field.jpg" alt="An eggplant plant in the field.">
-          <img class="lz-img lz-2" src="img/zoom/z2-surface.jpg" alt="The eggplant leaf surface, closer, covered in trichomes, with a vein running through it.">
-          <img class="lz-img lz-3" src="img/zoom/z3-trichomes.jpg" alt="Stellate trichomes, each branching into a star, on the eggplant leaf at 200 times.">
-          <div class="lz-scan" aria-hidden="true"></div>
-        </div>
-        <svg class="lz-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="none" stroke="#B8FF3C" stroke-width=".5"/><circle class="lz-prog" cx="50" cy="50" r="49" fill="none" stroke="#B8FF3C" stroke-width="1.6" pathLength="1"/></svg>
-        <p class="lz-mag"><b class="lz-x">1×</b><span>SPECIMEN 02 · <i>SOLANUM MELONGENA</i></span></p>
-      </div>
-      <div class="lz-right">
-        <ol class="lz-steps" aria-hidden="true"><li class="on">FIELD</li><li>SURFACE</li><li>200×</li></ol>
-        <div class="lz-track lz-notes">
-          <div class="lz-b lz-card on"><p class="lz-k">SPECIMEN</p><p><i>Solanum melongena</i><br>Whole leaf · 1×</p></div>
-          <div class="lz-b lz-card"><p class="lz-k">TRICHOME</p><p>A tiny outgrowth of a plant&rsquo;s outer skin. Some catch water, some reflect light, some release chemicals.</p></div>
-          <div class="lz-b lz-card"><p class="lz-k">FUNCTION</p><p>Physical defense. Slows insects moving, feeding and laying eggs.</p><a class="lz-end" href="projects/#case-brushes">&rarr; Microscope brushes</a></div>
-        </div>
-      </div>
-      <svg class="lz-lead" aria-hidden="true"><path class="lz-l1" fill="none" stroke="#FF6F61" stroke-width="1.7"/><path class="lz-l2" fill="none" stroke="#FF6F61" stroke-width="1.7"/><circle class="lz-d1" r="4" fill="#FF6F61"/><circle class="lz-d2" r="4" fill="#FF6F61"/><circle class="lz-e1" r="2.5" fill="#B8FF3C"/><circle class="lz-e2" r="2.5" fill="#B8FF3C"/></svg>
-    </div>
   </section>
 
   <!-- 2 · THREE LAYERS -->
@@ -315,6 +286,42 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
       </div></div>
     </div>
   </section>
+
+  <!-- 1b · SCROLL ZOOM: microscope circle -->
+  <section class="lz" id="look-closer" aria-label="Zoom from an eggplant leaf to its stellate trichomes at 200 times">
+    <div class="lz-pin">
+      <div class="lz-left">
+        <p class="lz-tag">SCROLL TO LOOK CLOSER</p>
+        <div class="lz-track lz-heads">
+          <div class="lz-b lz-card on"><p class="lz-k">01 · OBSERVE</p><h2>An eggplant leaf.</h2></div>
+          <div class="lz-b lz-card"><p class="lz-k">02 · SURFACE</p><h2>Covered in trichomes.</h2></div>
+          <div class="lz-b lz-card"><p class="lz-k">03 · 200×</p><h2>Each one branches into a star.</h2></div>
+        </div>
+      </div>
+      <div class="lz-scope">
+        <div class="lz-dish">
+          <img class="lz-img lz-1" src="img/zoom/z1-field.jpg" alt="An eggplant plant in the field.">
+          <img class="lz-img lz-2" src="img/zoom/z2-surface.jpg" alt="The eggplant leaf surface, closer, covered in trichomes, with a vein running through it.">
+          <img class="lz-img lz-3" src="img/zoom/z3-trichomes.jpg" alt="Stellate trichomes, each branching into a star, on the eggplant leaf at 200 times.">
+          <div class="lz-scan" aria-hidden="true"></div>
+        </div>
+        <svg class="lz-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="none" stroke="#B8FF3C" stroke-width=".5"/><circle class="lz-prog" cx="50" cy="50" r="49" fill="none" stroke="#B8FF3C" stroke-width="1.6" pathLength="1"/></svg>
+        <p class="lz-mag"><b class="lz-x">1×</b><span>SPECIMEN 02 · <i>SOLANUM MELONGENA</i></span></p>
+      </div>
+      <div class="lz-right">
+        <ol class="lz-steps" aria-hidden="true"><li class="on">FIELD</li><li>SURFACE</li><li>200×</li></ol>
+        <div class="lz-track lz-notes">
+          <div class="lz-b lz-card on"><p class="lz-k">SPECIMEN</p><p><i>Solanum melongena</i><br>Whole leaf · 1×</p></div>
+          <div class="lz-b lz-card"><p class="lz-k">TRICHOME</p><p>A tiny outgrowth of a plant&rsquo;s outer skin. Some catch water, some reflect light, some release chemicals.</p></div>
+          <div class="lz-b lz-card"><p class="lz-k">FUNCTION</p><p>Physical defense. Slows insects moving, feeding and laying eggs.</p><a class="lz-end" href="projects/#case-brushes">&rarr; Microscope brushes</a></div>
+        </div>
+      </div>
+      <svg class="lz-lead" aria-hidden="true"><path class="lz-l1" fill="none" stroke="#FF6F61" stroke-width="1.7"/><path class="lz-l2" fill="none" stroke="#FF6F61" stroke-width="1.7"/><circle class="lz-d1" r="4" fill="#FF6F61"/><circle class="lz-d2" r="4" fill="#FF6F61"/><circle class="lz-e1" r="2.5" fill="#B8FF3C"/><circle class="lz-e2" r="2.5" fill="#B8FF3C"/></svg>
+    </div>
+  </section>
+
+  <!-- color bar: zoom to night side -->
+  <div class="lz-bar5" aria-hidden="true"><span style="--c:#3E8BFF"><i>LIGHT</i></span><span style="--c:#FFB23E"><i>ENERGY</i></span><span style="--c:#B8FF3C"><i>SYSTEMS</i></span><span style="--c:#9A6BFF"><i>EDUCATION</i></span><span style="--c:#F05BD0"><i>ART</i></span></div>
 
   <!-- 3 · NIGHT SIDE: five lenses -->
   <section class="night" style="position: relative; color: #F4F7F8; overflow: hidden">

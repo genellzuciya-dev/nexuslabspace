@@ -123,6 +123,20 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
 .lz-bar5 span{position:relative;height:46px;border-top:4px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,transparent),transparent);display:flex;align-items:center;justify-content:center}
 .lz-bar5 i{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--c)}
 @media (max-width:600px){.lz-bar5 span{height:34px}.lz-bar5 i{font-size:8.5px;letter-spacing:.08em}}
+.lp-ph{min-height:2.7em;box-sizing:border-box}
+.sv{background:#F4F7F8;border-top:1px solid #C8D1D4;color:#1D2326}
+.sv-wrap{max-width:1200px;margin:0 auto;padding:90px 32px 100px}
+.sv-k{margin:0 0 14px;font-family: 'IBM Plex Mono', monospace;font-size:12px;letter-spacing:.16em;color:#FF5C4D}
+.sv h2{margin:0;font-family: 'IBM Plex Mono', monospace;font-weight:500;font-size:clamp(26px,3.2vw,44px);line-height:1.15;letter-spacing:-.01em;text-transform:uppercase}
+.sv-lede{margin:18px 0 40px;max-width:640px;font-size:18px;line-height:1.6;color:#3B454A}
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.sv-card{position:relative;display:flex;flex-direction:column;gap:10px;min-height:230px;padding:24px 22px 20px;border:1px solid #C8D1D4;border-top:5px solid var(--sc);border-radius:16px;background:#fff;color:#1D2326;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.sv-card:hover{transform:translateY(-3px);box-shadow:0 0 0 3px rgba(191,230,238,.8)}
+.sv-n{font-family: 'IBM Plex Mono', monospace;font-size:12px;letter-spacing:.1em;color:#2E787A}
+.sv-t{font-family: 'IBM Plex Mono', monospace;font-size:24px;line-height:1.15}
+.sv-d{font-size:15px;line-height:1.55;color:#3B454A}
+.sv-p{margin-top:auto;font-family: 'IBM Plex Mono', monospace;font-size:11px;letter-spacing:.1em;color:var(--sc)}
+.sv-more{display:inline-block;margin-top:28px;font-family: 'IBM Plex Mono', monospace;font-size:13px;letter-spacing:.08em;color:#1D2326;text-decoration:none;border-bottom:1px solid #1D2326}
 /* diagram builds as you scroll */
 .js-build .lp-rv{opacity:0;translate:0 46px;transition:opacity .7s ease,translate .9s cubic-bezier(.2,.8,.2,1)}
 .js-build .lp-rv.in{opacity:1;translate:0 0}
@@ -210,19 +224,19 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
         <div style="position: absolute; left: 16px; right: 16px; top: 42px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: #1D2326; background: #B8FF3C; border: 1px solid #7FCC2A; padding: 4px 8px">AI GOVERNANCE</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: #1D2326; background: #B8FF3C; border: 1px solid #7FCC2A; padding: 4px 8px">SPATIAL INTELLIGENCE</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: #12393A; background: #DDF1F4; border: 1px solid #5FC9C0; padding: 4px 8px">GOVERNED SPATIAL EVIDENCE</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: #12393A; background: #DDF1F4; border: 1px solid #5FC9C0; padding: 4px 8px">EVIDENCE PROVENANCE</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: #12393A; background: #DDF1F4; border: 1px solid #5FC9C0; padding: 4px 8px">HELD-OUT EVALUATIONS</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: #12393A; background: #DDF1F4; border: 1px solid #5FC9C0; padding: 4px 8px">READ-ONLY AI TOOLS</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: #12393A; background: #DDF1F4; border: 1px solid #5FC9C0; padding: 4px 8px">LIFE-CENTERED DESIGN</span></div>
         <div class="lp-pan" style="position: absolute; left: 16px; top: 108px; width: 222px">
           <div style="border: 1px solid #FF6F61; border-radius: 8px; overflow: hidden; background: #12191B; box-shadow: 0 0 22px #FF6F6155">
-            <p style="margin: 0; padding: 4px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .1em; color: #FF8A78; border-bottom: 1px solid #FF6F6155">CIVIC PLANNER</p>
+            <p class="lp-ph" style="margin: 0; padding: 4px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .1em; color: #FF8A78; border-bottom: 1px solid #FF6F6155">CIVIC PLANNER</p>
             <video src="img/landing/un-planner-icy.mp4" poster="img/landing/un-planner-icy.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Urban Nexus civic planner prototype: an opportunity gap map of Albuquerque block groups, with a selected block group showing undersupply across everyday needs." style="display: block; width: 100%; height: auto; aspect-ratio: 1280 / 682"></video>
           </div>
         </div>
         <div class="lp-pan" style="position: absolute; left: 254px; top: 108px; width: 222px">
           <div style="border: 1px solid #B8FF3C; border-radius: 8px; overflow: hidden; background: #12191B; box-shadow: 0 0 22px #B8FF3C55">
-            <p style="margin: 0; padding: 4px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .1em; color: #B8FF3C; border-bottom: 1px solid #B8FF3C55">BLOCK SYNTHESIS</p>
+            <p class="lp-ph" style="margin: 0; padding: 4px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .1em; color: #B8FF3C; border-bottom: 1px solid #B8FF3C55">LIFE-CENTERED DESIGN SYNTHESIS<br>BLOCK BY BLOCK</p>
             <svg viewBox="0 0 222 118" width="100%" style="display: block; aspect-ratio: 222 / 118" role="img" aria-label="Concept: on each block, economic and environmental need from the civic planner (coral) and community voice from the chat (blue) bubble up, and the overlap where they agree grows in green as the basis for life-centered design."><rect width="222" height="118" fill="#12191B"></rect><line x1="60" y1="40" x2="111" y2="52" stroke="#5FC9C0" stroke-opacity=".35" stroke-width="1"></line><line x1="55" y1="75" x2="111" y2="60" stroke="#5FC9C0" stroke-opacity=".35" stroke-width="1"></line><line x1="166" y1="38" x2="111" y2="52" stroke="#5FC9C0" stroke-opacity=".35" stroke-width="1"></line><line x1="170" y1="78" x2="111" y2="60" stroke="#5FC9C0" stroke-opacity=".35" stroke-width="1"></line><line x1="111" y1="52" x2="111" y2="60" stroke="#5FC9C0" stroke-opacity=".35" stroke-width="1"></line><line x1="80" y1="58" x2="142" y2="58" stroke="#5FC9C0" stroke-opacity=".35" stroke-width="1"></line><g class="lp-bl"><circle class="lp-b" cx="66" cy="60" r="10.5" fill="#FF6F61" fill-opacity=".28" stroke="#FF6F61" stroke-width="1.2" style="animation-delay: -2.8s"></circle><circle class="lp-b" cx="71" cy="61" r="6.1" fill="#FF6F61" fill-opacity=".28" stroke="#FF6F61" stroke-width="1.2" style="animation-delay: -3.1s"></circle><circle class="lp-b" cx="80" cy="74" r="5.6" fill="#FF6F61" fill-opacity=".28" stroke="#FF6F61" stroke-width="1.2" style="animation-delay: -1.8s"></circle><circle class="lp-b" cx="39" cy="75" r="9.2" fill="#FF6F61" fill-opacity=".28" stroke="#FF6F61" stroke-width="1.2" style="animation-delay: -0.3s"></circle><circle class="lp-b" cx="107" cy="84" r="8.9" fill="#FF6F61" fill-opacity=".28" stroke="#FF6F61" stroke-width="1.2" style="animation-delay: -3.7s"></circle><circle class="lp-b" cx="44" cy="27" r="8.2" fill="#FF6F61" fill-opacity=".28" stroke="#FF6F61" stroke-width="1.2" style="animation-delay: -0.4s"></circle><circle class="lp-b" cx="46" cy="41" r="5.2" fill="#FF6F61" fill-opacity=".28" stroke="#FF6F61" stroke-width="1.2" style="animation-delay: -2.8s"></circle><circle class="lp-b" cx="65" cy="77" r="8.1" fill="#FF6F61" fill-opacity=".28" stroke="#FF6F61" stroke-width="1.2" style="animation-delay: -3.8s"></circle><circle class="lp-b" cx="70" cy="66" r="7.7" fill="#FF6F61" fill-opacity=".28" stroke="#FF6F61" stroke-width="1.2" style="animation-delay: -1.7s"></circle></g><g class="lp-br"><circle class="lp-b" cx="190" cy="86" r="10.0" fill="#BFE6EE" fill-opacity=".28" stroke="#BFE6EE" stroke-width="1.2" style="animation-delay: -4.2s"></circle><circle class="lp-b" cx="138" cy="40" r="6.7" fill="#BFE6EE" fill-opacity=".28" stroke="#BFE6EE" stroke-width="1.2" style="animation-delay: -0.4s"></circle><circle class="lp-b" cx="172" cy="50" r="10.1" fill="#BFE6EE" fill-opacity=".28" stroke="#BFE6EE" stroke-width="1.2" style="animation-delay: -2.3s"></circle><circle class="lp-b" cx="187" cy="77" r="5.0" fill="#BFE6EE" fill-opacity=".28" stroke="#BFE6EE" stroke-width="1.2" style="animation-delay: -1.3s"></circle><circle class="lp-b" cx="183" cy="54" r="10.9" fill="#BFE6EE" fill-opacity=".28" stroke="#BFE6EE" stroke-width="1.2" style="animation-delay: -2.4s"></circle><circle class="lp-b" cx="120" cy="64" r="9.7" fill="#BFE6EE" fill-opacity=".28" stroke="#BFE6EE" stroke-width="1.2" style="animation-delay: -1.6s"></circle><circle class="lp-b" cx="121" cy="46" r="10.8" fill="#BFE6EE" fill-opacity=".28" stroke="#BFE6EE" stroke-width="1.2" style="animation-delay: -4.5s"></circle><circle class="lp-b" cx="123" cy="41" r="5.6" fill="#BFE6EE" fill-opacity=".28" stroke="#BFE6EE" stroke-width="1.2" style="animation-delay: -0.4s"></circle><circle class="lp-b" cx="175" cy="37" r="8.4" fill="#BFE6EE" fill-opacity=".28" stroke="#BFE6EE" stroke-width="1.2" style="animation-delay: -2.7s"></circle></g><circle class="lp-grow" cx="111" cy="57" r="14" fill="#B8FF3C" fill-opacity=".18" stroke="#B8FF3C" stroke-width="1.2"></circle><circle class="lp-grow lp-grow2" cx="111" cy="57" r="9" fill="#B8FF3C" fill-opacity=".35"></circle><circle class="lp-ov" cx="111" cy="57" r="4.5" fill="#B8FF3C" style="animation-delay: 0s"></circle><circle class="lp-ov" cx="103" cy="52" r="3" fill="#B8FF3C" style="animation-delay: -0.8s"></circle><circle class="lp-ov" cx="119" cy="52" r="3" fill="#B8FF3C" style="animation-delay: -1.6s"></circle><circle class="lp-ov" cx="105" cy="63" r="3" fill="#B8FF3C" style="animation-delay: -2.4s"></circle><circle class="lp-ov" cx="118" cy="63" r="3" fill="#B8FF3C" style="animation-delay: -3.2s"></circle><g style="font-family: 'IBM Plex Mono', monospace; font-size: 7px; letter-spacing: .04em"><circle cx="10" cy="106" r="3" fill="#FF6F61"></circle><text x="16" y="109" fill="#FFC2A6">PLANNER NEED</text><circle cx="80" cy="106" r="3" fill="#BFE6EE"></circle><text x="86" y="109" fill="#BFE6EE">COMMUNITY VOICE</text><circle cx="160" cy="106" r="3" fill="#B8FF3C"></circle><text x="166" y="109" fill="#B8FF3C">SYNTHESIS</text></g></svg>
           </div>
         </div>
         <div class="lp-pan" style="position: absolute; left: 492px; top: 108px; width: 222px">
           <div style="border: 1px solid #BFE6EE; border-radius: 8px; overflow: hidden; background: #12191B; box-shadow: 0 0 22px #BFE6EE55">
-            <p style="margin: 0; padding: 4px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .1em; color: #BFE6EE; border-bottom: 1px solid #BFE6EE55">COMMUNITY CHAT</p>
+            <p class="lp-ph" style="margin: 0; padding: 4px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .1em; color: #BFE6EE; border-bottom: 1px solid #BFE6EE55">COMMUNITY CHAT</p>
             <video src="img/landing/un-chat-icy.mp4" poster="img/landing/un-chat-icy.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Urban Nexus community chat prototype: a visitor asks about opening a coffee shop, the platform scans Albuquerque and highlights areas worth exploring." style="display: block; width: 100%; height: auto; aspect-ratio: 1280 / 682"></video>
           </div>
         </div>
@@ -284,6 +298,42 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
         <p style="position: absolute; left: 24px; top: 1073px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: #2E787A">1B · MODELED: RINGS, MOIST CENTERS, 6 NEIGHBORS</p>
         </div>
       </div></div>
+    </div>
+  </section>
+
+  <!-- 2b · FOUR SERVICES -->
+  <section class="sv" aria-labelledby="sv-h">
+    <div class="sv-wrap">
+      <p class="sv-k">WHAT WE DO</p>
+      <h2 id="sv-h">Biomimicry. Prototyping. Experience design. AI.</h2>
+      <p class="sv-lede">Nexus Lab Space is a systems thinking and product design studio. We bring four things to hard problems: biomimicry, prototyping, experience design and AI.</p>
+      <div class="sv-grid">
+        <a class="sv-card" href="projects/#case-storm-fuel" style="--sc:#2E9E5B">
+          <span class="sv-n">01</span>
+          <span class="sv-t">Biomimicry</span>
+          <span class="sv-d">Strategies from living systems, abstracted into design principles you can build with.</span>
+          <span class="sv-p">PROOF · STORM FUEL &#8599;</span>
+        </a>
+        <a class="sv-card" href="projects/#case-leafquest" style="--sc:#1D2326">
+          <span class="sv-n">02</span>
+          <span class="sv-t">Prototyping</span>
+          <span class="sv-d">Hardware, interactive and product prototypes that prove an idea fast.</span>
+          <span class="sv-p">PROOF · LEAFQUEST &#8599;</span>
+        </a>
+        <a class="sv-card" href="projects/#case-drone-safety" style="--sc:#FF6F61">
+          <span class="sv-n">03</span>
+          <span class="sv-t">Experience design</span>
+          <span class="sv-d">Immersive and themed experiences, from show systems to drones and light.</span>
+          <span class="sv-p">PROOF · DRONE SHOW SAFETY &#8599;</span>
+        </a>
+        <a class="sv-card" href="projects/#case-urban-nexus" style="--sc:#2E787A">
+          <span class="sv-n">04</span>
+          <span class="sv-t">AI</span>
+          <span class="sv-d">Governed, evidence-based AI tools built beside your team.</span>
+          <span class="sv-p">PROOF · URBAN NEXUS &#8599;</span>
+        </a>
+      </div>
+      <a class="sv-more" href="how-we-work/">How we work &rarr;</a>
     </div>
   </section>
 

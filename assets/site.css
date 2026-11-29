@@ -3463,3 +3463,5 @@ body{background:radial-gradient(circle at 70% 0%,#F4F7F8 0%,#E6EBED 30%,#D3DADD 
 .fd-tin video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid rgba(46,120,122,.35);box-shadow:0 0 0 4px rgba(191,230,238,.45);background:#12191B}
 .fd-tin figcaption{margin-top:.55rem;font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:#3B454A}
 @media (max-width:860px){.fd-bio{grid-template-columns:1fr}.fd-tin{max-width:320px}}
+
+.hp-svc{font-weight:600;color:#1D2326}

@@ -3378,7 +3378,7 @@ html.solo #hdeck .hd-heads{display:none!important}
   --iris:linear-gradient(100deg,#F4F7F8,#BFE6EE 25%,#FF6F61 50%,#5FC9C0 75%,#B8FF3C);
   color-scheme:light}
 body{background:radial-gradient(circle at 70% 0%,#F4F7F8 0%,#E6EBED 30%,#D3DADD 100%) fixed}
-.hero h1{font-family:var(--mono);font-weight:300;text-transform:uppercase;letter-spacing:-.01em;line-height:1.06;font-size:clamp(2.4rem,1.5rem + 3vw,4.2rem)}
+.hero h1{font-family:var(--mono);font-weight:300;text-transform:uppercase;letter-spacing:-.01em;line-height:1.12;font-size:clamp(1.55rem,1rem + 1.35vw,2.5rem)}
 .hero h1 em{color:var(--flash)}
 #wheel{background:radial-gradient(45% 60% at 0% 30%,rgba(95,201,192,.28),transparent 70%),radial-gradient(45% 60% at 100% 70%,rgba(255,111,97,.22),transparent 70%),#12191B !important;color:#F4F7F8}
 .ticker{background:#1D2326;border-block:1px solid rgba(184,255,60,.25)}

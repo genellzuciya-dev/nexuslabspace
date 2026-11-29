@@ -1138,7 +1138,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
       if(on>.03){ glow(c,x,y,s*(1.2+2.2*on),on>.6?'255,250,220':'120,220,255',.9*on); c.fillStyle='rgba(255,240,220,'+on+')'; c.beginPath(); c.arc(x,y,s*.5,0,7); c.fill(); } });
     if(bo>0){ src.slice(1).forEach(function(g){ var x=X0+g.x*FW, y=Y0+g.y*FH; c.strokeStyle='rgba(255,242,122,'+(.6*clamp(bo*2))+')'; c.lineWidth=Math.max(1,s*.25); c.beginPath(); c.arc(x,y,s*1.6,0,7); c.stroke(); }); }
     var lx=W*.7, ly=H*.47; c.font=Math.round(s*1.5)+'px ui-monospace,monospace'; c.textAlign='left'; c.fillStyle='rgba(220,232,245,.85)';
-    c.fillText('Drone formation',lx,ly); c.fillStyle='rgba(120,220,255,.95)'; c.fillText('light wave',lx,ly+s*2.4); if(bo>0){ c.fillStyle='rgba(255,242,122,.95)'; c.fillText('wave starters',lx,ly+s*4.8); } }
+    c.fillText('Drone formation',lx,ly); c.fillStyle='rgba(95,201,192,.95)'; c.fillText('light wave',lx,ly+s*2.4); if(bo>0){ c.fillStyle='rgba(255,242,122,.95)'; c.fillText('wave starters',lx,ly+s*4.8); } }
   var BEAT={Starts:'#c0661c',Spreads:'#f0b828',Boosts:'#fff27a'}, BEATTXT={Starts:'#ec9a5c',Spreads:'#f6c445',Boosts:'#fff27a'};
   var STEPS=[
     {who:'Giant honeybee',verb:'Starts',bee:1,say:'When a hornet hovers near the open nest, bees at one spot on the surface flip their abdomens upward.'},
@@ -1212,25 +1212,25 @@ lqBuild(document.getElementById('lq3d-hero'), null);
   function wave(c,x0,x1,y,amp,freq,t,col,lw,mod){ c.strokeStyle=col; c.lineWidth=lw; c.beginPath(); for(var x=x0;x<=x1;x+=2){ var u=(x-x0); var a=amp*(mod?mod(u):1); var yy=y+Math.sin(u*freq-t*6)*a; if(x===x0) c.moveTo(x,yy); else c.lineTo(x,yy); } c.stroke(); }
   function fish(se,sh,ho,t){ var c=fc, W=fcv.width, H0=fcv.height; if(!W||!H0) return; var full=box.classList.contains('sf-full'), H=full?H0*.56:H0*.8, s=Math.max(3,W/90);
     var bg=c.createLinearGradient(0,0,0,H0); bg.addColorStop(0,'#123838'); bg.addColorStop(1,'#071a1c'); c.fillStyle=bg; c.fillRect(0,0,W,H0);
-    for(var k=0;k<9;k++){ c.strokeStyle='rgba(60,110,70,.35)'; c.lineWidth=s*.7; c.beginPath(); var bx=W*(.05+k*.11); c.moveTo(bx,H0); c.quadraticCurveTo(bx+Math.sin(t+k)*s*3,H0*.8,bx+s*2,H0*.62); c.stroke(); }
+    for(var k=0;k<9;k++){ c.strokeStyle='rgba(46,120,122,.35)'; c.lineWidth=s*.7; c.beginPath(); var bx=W*(.05+k*.11); c.moveTo(bx,H0); c.quadraticCurveTo(bx+Math.sin(t+k)*s*3,H0*.8,bx+s*2,H0*.62); c.stroke(); }
     c.save(); c.translate(0,full?H0*.12:H0*.06); var sep=sm((sh-.15)/.7); var A=W*.42, B2=W*.58, yA=H*.3, yB=H*.62;
     fishBody(c,W*.25,yA,W*.3,1,'rgba(200,215,205,.85)'); fishBody(c,W*.75,yB,W*.3,-1,'rgba(200,215,205,.85)');
     // each fish's own signal: frequency drawn as wave density
     var f0=.06, fA=f0*(1+.28*sep), fB=f0*(1-.24*sep);
     var jam=se>0?(1-sep):0;
-    wave(c,W*.05,W*.95,H*.16,s*1.6,fA,t,'rgba(120,220,255,.9)',Math.max(1.5,s*.35));
-    wave(c,W*.05,W*.95,H*.8,s*1.6,fB,t,'rgba(255,190,110,.9)',Math.max(1.5,s*.35));
+    wave(c,W*.05,W*.95,H*.16,s*1.6,fA,t,'rgba(95,201,192,.9)',Math.max(1.5,s*.35));
+    wave(c,W*.05,W*.95,H*.8,s*1.6,fB,t,'rgba(191,230,238,.9)',Math.max(1.5,s*.35));
     // where the two fields overlap: a beat pattern while jammed, steady once apart
     var mid=H*.47; if(se>0){ wave(c,W*.05,W*.95,mid,s*2.2,(fA+fB)/2,t,'rgba(240,120,110,'+(.35+.6*jam)+')',Math.max(1.5,s*.35),function(u){ return jam>.05?Math.abs(Math.cos(u*(fA-fB+.004)*.5*10+t*1.3))*(.4+.6*jam)+(1-jam)*.3:.3; }); }
     c.font=Math.round(s*2)+'px ui-monospace,monospace'; c.textAlign='left';
-    c.fillStyle='rgba(120,220,255,.95)'; c.fillText(sep>.3?'higher frequency':'fish A signal',W*.05,H*.08);
-    c.fillStyle='rgba(255,190,110,.95)'; c.fillText(sep>.3?'lower frequency':'fish B signal',W*.05,H*.91);
-    if(se>0){ c.fillStyle=jam>.4?'rgba(250,140,130,.95)':'rgba(200,240,220,.95)'; c.textAlign='right'; c.fillText(jam>.4?'jammed: frequencies too close':'clear',W*.95,mid-s*3.2); c.textAlign='left'; }
+    c.fillStyle='rgba(95,201,192,.95)'; c.fillText(sep>.3?'higher frequency':'fish A signal',W*.05,H*.08);
+    c.fillStyle='rgba(191,230,238,.95)'; c.fillText(sep>.3?'lower frequency':'fish B signal',W*.05,H*.91);
+    if(se>0){ c.fillStyle=jam>.4?'rgba(255,111,97,.95)':'rgba(184,255,60,.95)'; c.textAlign='right'; c.fillText(jam>.4?'jammed: frequencies too close':'clear',W*.95,mid-s*3.2); c.textAlign='left'; }
     if(ho>0){ c.fillStyle='rgba(255,242,122,'+clamp(ho*2)+')'; c.fillText('each fish senses its surroundings again',W*.05,mid+s*4.5); } c.restore(); }
   // drones: each holds a radio channel; neighbors on close channels move apart
   var seed=7; function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
   var DR=[]; for(var r=0;r<9;r++) for(var q=0;q<15;q++){ var x=(q+(r%2?.5:0))/15, y=r/9, nx=(x-.5)/.5, ny=(y-.45)/.55; if(nx*nx+ny*ny>1) continue; DR.push({x:x,y:y,ch:rnd(),hit:Math.hypot(x-.45,y-.45)<.2}); }
-  var CH=['rgba(120,220,255,','rgba(255,190,110,','rgba(170,240,160,','rgba(220,160,255,'];
+  var CH=['rgba(95,201,192,','rgba(191,230,238,','rgba(170,240,160,','rgba(220,160,255,'];
   function sky(se,sh,ho,t){ var c=sc, W=scv.width, H=scv.height; if(!W||!H) return; var s=Math.max(3,W/90);
     var bg=c.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#05070f'); bg.addColorStop(1,'#101a2c'); c.fillStyle=bg; c.fillRect(0,0,W,H);
     c.fillStyle='#0a0f18'; var bx=0; seed=17; while(bx<W){ var bw=W*(.03+rnd()*.05), bh=H*(.06+rnd()*.1); c.fillRect(bx,H*.74-bh,bw,bh+H); bx+=bw; }
@@ -1246,7 +1246,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     var lx=W*.7, ly=H*.53, lw=W*.26; c.font=Math.round(s*1.5)+'px ui-monospace,monospace'; c.textAlign='left'; c.fillStyle='rgba(220,232,245,.85)'; c.fillText('Radio channels',lx,ly-s*1.4);
     c.strokeStyle='rgba(220,232,245,.35)'; c.lineWidth=1; c.beginPath(); c.moveTo(lx,ly+s*2); c.lineTo(lx+lw,ly+s*2); c.stroke();
     var ca=lx+lw*(.47-.32*sep), cb=lx+lw*(.53+.32*sep); [[ca,CH[0]],[cb,CH[1]]].forEach(function(p){ c.fillStyle=p[1]+'.95)'; c.fillRect(p[0]-s*.5,ly-s*.4,s,s*2.4); });
-    if(se>0){ c.fillStyle=sep<.4?'rgba(255,120,100,.95)':'rgba(200,240,220,.95)'; c.fillText(sep<.4?'too close: interference':'moved apart: clear',lx,ly+s*4.6); }
+    if(se>0){ c.fillStyle=sep<.4?'rgba(255,120,100,.95)':'rgba(184,255,60,.95)'; c.fillText(sep<.4?'too close: interference':'moved apart: clear',lx,ly+s*4.6); }
     if(ho>0){ c.fillStyle='rgba(255,242,122,'+clamp(ho*2)+')'; c.fillText('formation holds',lx,ly+s*7); } }
   var BEAT={Senses:'#c0661c',Shifts:'#f0b828',Holds:'#fff27a'}, BEATTXT={Senses:'#ec9a5c',Shifts:'#f6c445',Holds:'#fff27a'};
   var STEPS=[

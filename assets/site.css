@@ -3382,3 +3382,9 @@ body{background:radial-gradient(circle at 70% 0%,#F4F7F8 0%,#E6EBED 30%,#D3DADD 
 .hero h1 em{color:var(--flash)}
 #wheel{background:radial-gradient(45% 60% at 0% 30%,rgba(95,201,192,.28),transparent 70%),radial-gradient(45% 60% at 100% 70%,rgba(255,111,97,.22),transparent 70%),#12191B !important;color:#F4F7F8}
 .ticker{background:#1D2326;border-block:1px solid rgba(184,255,60,.25)}
+
+/* Rebrand: icy color map on the modeled diagrams (photos stay natural) */
+#lqb-sim canvas,#sf-sim canvas,#unb-sim canvas,#hc-sim canvas{filter:url(#icymap)}
+[style*="--beat"]{--beat:#FF6F61 !important;--beat-text:#FF8A78 !important}
+#unb-sim canvas{filter:brightness(1.35) contrast(1.5) url(#icymap)}
+#unb-sim .tag{color:#1D2326;text-shadow:none}

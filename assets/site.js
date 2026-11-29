@@ -806,7 +806,8 @@ lqBuild(document.getElementById('lq3d-hero'), null);
         h.winM.emissiveIntensity=4.5*pw; h.lamp.intensity=2.4*pw; h.led.material.color.set(pw>.5?'#7ff0a0':'#3a3a3a');
         var hr=homeRings[i], since=d-b1; hr.material.opacity=(verb==='Spreads'&&since>0&&since<1.6)?.9*(1-since/1.6):0; hr.scale.setScalar(.5+.5*clamp(since/1.6)); });
       var pulse=.55+.25*Math.sin(t*3);
-      if(verb==='Absorbs'){ ringM.color.set('#a35a2a'); focus.position.set(intake.x,.07,intake.z); focus.scale.setScalar(1.3); ringM.opacity=pulse; }
+      if(verb==='Breaks down'){ ringM.color.set('#7d4ad6'); focus.position.set(intake.x,.07,intake.z); focus.scale.setScalar(1.3); ringM.opacity=pulse; }
+      else if(verb==='Absorbs'){ ringM.color.set('#a35a2a'); focus.position.set(intake.x,.07,intake.z); focus.scale.setScalar(1.3); ringM.opacity=pulse; }
       else if(verb==='Stores'){ ringM.color.set('#f0b828'); focus.position.set(.95,.07,.75); focus.scale.setScalar(.85); ringM.opacity=pulse; }
       else if(verb==='Spreads'){ ringM.color.set('#fff27a'); focus.position.set(station.x,.07,station.z); focus.scale.setScalar(.6); ringM.opacity=pulse*.8; }
       else ringM.opacity=0;
@@ -846,19 +847,21 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     size3d=function(){ var r=cv.getBoundingClientRect(), rb=box.getBoundingClientRect(); if(!r.width) return; var split=r.width<rb.width*.9; renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.fov=r.width<480?42:33; camera.setViewOffset(r.width,r.height,split?0:r.width*.07,0,r.width,r.height); camera.updateProjectionMatrix(); };
   }
 
-  var BEAT={Absorbs:'#a35a2a',Stores:'#f0b828',Spreads:'#fff27a'}, BEATTXT={Absorbs:'#ec9a5c',Stores:'#f6c445',Spreads:'#fff27a'}, capEl=box.querySelector('.sf-cap'), beatEls=[].slice.call(box.querySelectorAll('.sf-beats i'));
+  var BEAT={'Breaks down':'#7d4ad6',Absorbs:'#a35a2a',Stores:'#f0b828',Spreads:'#fff27a'}, BEATTXT={'Breaks down':'#b89cff',Absorbs:'#ec9a5c',Stores:'#f6c445',Spreads:'#fff27a'}, capEl=box.querySelector('.sf-cap'), beatEls=[].slice.call(box.querySelectorAll('.sf-beats i'));
   var flashEl=document.getElementById('sf-flash');
   var verbEl=document.getElementById('sf-verb'), sayEl=document.getElementById('sf-say'), whoEl=document.getElementById('sf-who'), tagEl=document.getElementById('sf-tag'), outEl=document.getElementById('sf-ro-d2');
   var STEPS=[
-    {who:'Mold',verb:'Absorbs',mold:1,say:'Mold breaks down soaked wood and food and absorbs the nutrients.'},
-    {who:'Community · after the storm',verb:'Absorbs',say:'The community does the same. Neighbors bring spoiled food, lumber waste, and other debris the hurricane left behind to the biofuel center.'},
+    {who:'Mold',verb:'Breaks down',mold:1,say:'Mold secretes enzymes onto soaked wood and paper, breaking them down outside its body into simple sugars.'},
+    {who:'Mold',verb:'Absorbs',mold:1,say:'It then absorbs those small molecules through its hyphae.'},
+    {who:'Community · after the storm',verb:'Breaks down',say:'The community does the same. Neighbors bring spoiled food, lumber waste, and other debris the hurricane left behind, and the center breaks it down into simple fuel components.'},
+    {who:'Community · after the storm',verb:'Absorbs',say:'The center draws those components into fuel production.'},
     {who:'Mold',verb:'Stores',mold:1,say:'Mold stores that energy as reserves.'},
     {who:'Community · between storms',verb:'Stores',say:'The center stays open all year, turning one storm\'s waste into fuel and storing it for the next hurricane season.'},
     {who:'Mold',verb:'Spreads',mold:1,say:'With reserves built up and the damp lasting, mold spreads. This is the mold people see thriving after a hurricane.'},
     {who:'Community · the next hurricane',verb:'Spreads',say:'When the next storm hits, neighbors fill their own canisters and carry the energy out to generators, boats, and chainsaws.'},
-    {who:'Community · the cycle repeats',verb:'Absorbs',say:'The debris from this storm goes back to the center, and the cycle starts again.'}];
-  // story clock in seconds: mold and community alternate at each step (absorbs, stores, spreads), then the cycle repeats
-  var B=[0,9,23,31,43,51,65,73], END=76;
+    {who:'Community · the cycle repeats',verb:'Breaks down',say:'The debris from this storm goes back to the center to be broken down, and the cycle starts again.'}];
+  // story clock in seconds: mold, then community, at each beat (breaks down and absorbs, stores, spreads), then the cycle repeats
+  var B=[0,4.5,9,16,23,31,43,51,65,73], END=76;
   function stepAt(T){ for(var i=B.length-2;i>=0;i--) if(T>=B[i]) return i; return 0; }
   function dayAt(T){ if(T<9) return 2.2; if(T<23) return 2.2+(T-9)/14*3.8; if(T<31) return 6; if(T<43) return 6+(T-31)/12*2.6; if(T<51) return 8.6; if(T<65) return 8.6+(T-51)/14*3.8; if(T<73) return 12.4+(T-65)/8*1.6; return 14; }
   function moldAt(T){ return [clamp(T/8), clamp((T-23)/7), clamp((T-43)/7)]; }
@@ -867,9 +870,9 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     var i=Math.min(stepAt(T),STEPS.length-1), st=STEPS[i];
     if(i!==shown){ shown=i; var col=BEAT[st.verb]||'#9fd8cc', tcol=BEATTXT[st.verb]||'#9fd8cc'; capEl.style.setProperty('--beat',col); capEl.style.setProperty('--beat-text',tcol); beatEls.forEach(function(e){ e.classList.toggle('on',e.getAttribute('data-v')===st.verb); }); verbEl.textContent=st.verb; if(st.verb&&flashEl){ flashEl.textContent=st.verb; flashEl.style.color=tcol; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); } sayEl.textContent=''; words=st.say.split(' ').map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<st.say.split(' ').length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; outEl.textContent=st.who.split(' · ')[0]+(st.verb?' · '+st.verb.toLowerCase():''); }
     var span=(B[i+1]||END)-B[i], f=clamp((T-B[i])/(span*.8)), n=Math.min(words.length,Math.floor(f*words.length+.0001)+ (f>0?1:0)); if(n!==litN){ litN=n; words.forEach(function(e,k){ e.classList.toggle('lit',k<n); }); }
-    var isFull=!!st.mold&&!(T>(B[i+1]||END)-.6); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'03a · Mold, magnified · modeled':'03b · Community · modeled live · 3D'; }
+    var nxM=STEPS[i+1]&&STEPS[i+1].mold, isFull=!!st.mold&&!(T>(B[i+1]||END)-.6&&!nxM); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'03a · Mold, magnified · modeled':'03b · Community · modeled live · 3D'; }
     var mp=moldAt(T); mold2d(mp[0],mp[1],mp[2],t);
-    if(!isFull||T>(B[i+1]||END)-1.6){ apply3d(dayAt(T),t,dt,STEPS[Math.min(i+(isFull?1:0),STEPS.length-1)].verb); render(t); }
+    if(!isFull||(!nxM&&T>(B[i+1]||END)-1.6)){ var vi=i; if(isFull){ vi=i+1; while(STEPS[vi]&&STEPS[vi].mold) vi++; } apply3d(dayAt(T),t,dt,STEPS[Math.min(vi,STEPS.length-1)].verb); render(t); }
     if(document.activeElement!==slider) slider.value=T.toFixed(1); }
   function sizeAll(){ size3d(); if(mcv){ var r=mcv.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2); if(r.width){ mcv.width=Math.round(r.width*dpr); mcv.height=Math.round(r.height*dpr); } } }
   sizeAll(); if('ResizeObserver' in window){ var rob=new ResizeObserver(function(){ sizeAll(); if(reduce) step(0,0); }); rob.observe(box); if(mcv) rob.observe(mcv); }

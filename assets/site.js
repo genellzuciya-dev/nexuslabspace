@@ -192,11 +192,11 @@ try{
     HC.hairs=[]; for(var h=0;h<64;h++) HC.hairs.push({x:Math.random(),len:.85+Math.random()*.35,ph:Math.random()*6.28,w:.9+Math.random()*.9});
     HC.under=[]; for(var u=0;u<90;u++) HC.under.push({x:Math.random(),len:.45+Math.random()*.3,ph:Math.random()*6.28}); }
   function hcDrop(s,any){ return {x:Math.random()*(s.W||800)*1.2-40,y:any?Math.random()*(s.H||500)*.6:-10-Math.random()*80,v:220+Math.random()*80,slide:-1}; }
-  function thermal(t){ // -15..40 °C: cold reads icy, warm reads peach (rebrand palette)
-    var k=Math.max(0,Math.min(1,(t+15)/55)), stops=[[0,[232,246,248]],[.2,[191,230,238]],[.4,[95,201,192]],[.6,[46,120,122]],[.76,[255,138,120]],[.9,[255,111,97]],[1,[255,92,77]]];
+  function thermal(t){ // -15..40 °C: dark blue cold air, icy at the hair tips, deep teal through the coat, peach heat held at the skin
+    var k=Math.max(0,Math.min(1,(t+15)/55)), stops=[[0,[16,38,50]],[.16,[23,58,72]],[.2,[191,230,238]],[.3,[95,201,192]],[.45,[46,120,122]],[.8,[46,120,122]],[.93,[255,111,97]],[1,[255,111,97]]];
     for(var i=1;i<stops.length;i++) if(k<=stops[i][0]){ var a=stops[i-1],b=stops[i],f=(k-a[0])/(b[0]-a[0]);
       return 'rgb('+Math.round(a[1][0]+(b[1][0]-a[1][0])*f)+','+Math.round(a[1][1]+(b[1][1]-a[1][1])*f)+','+Math.round(a[1][2]+(b[1][2]-a[1][2])*f)+')'; }
-    return 'rgb(255,92,77)'; }
+    return 'rgb(255,111,97)'; }
   function hcDraw(s,dt){
     var c=s.ctx,W=s.W,H=s.H; if(!W) return; s.t+=dt;
     var d=s.val, hr=heat(d), sk=s.skinY, maxD=12, coatH=(H*.62)*(d/maxD), top=sk-coatH;
@@ -204,9 +204,9 @@ try{
     var y0=top-H*.07, g=c.createLinearGradient(0,y0,0,sk), bl=(top-y0)/(sk-y0);
     g.addColorStop(0,thermal(TAIR)); g.addColorStop(bl,thermal(hr.ts));
     for(var k=1;k<=8;k++){ var f=k/8; g.addColorStop(bl+(1-bl)*f,thermal(hr.ts+(38-hr.ts)*f)); }
-    c.fillStyle=thermal(TAIR); c.fillRect(0,0,W,H); c.fillStyle=g; c.fillRect(0,y0,W,sk-y0); c.fillStyle=thermal(38); c.fillRect(0,sk,W,H-sk);
-    // skin band
-    c.fillStyle='rgba(255,250,220,.08)'; c.fillRect(0,sk,W,H-sk); c.strokeStyle='rgba(255,240,200,.5)'; c.lineWidth=1.2; c.beginPath(); c.moveTo(0,sk); c.lineTo(W,sk); c.stroke();
+    c.fillStyle=thermal(TAIR); c.fillRect(0,0,W,H); c.fillStyle=g; c.fillRect(0,y0,W,sk-y0); c.fillStyle='#6B4A3F'; c.fillRect(0,sk,W,H-sk);
+    // skin: brown hide, with a thin barrier line between the held heat and the skin
+    c.fillStyle='#12191B'; c.fillRect(0,sk-3,W,3); c.strokeStyle='rgba(191,230,238,.55)'; c.lineWidth=1; c.beginPath(); c.moveTo(0,sk-3.5); c.lineTo(W,sk-3.5); c.stroke();
     // undercoat: short crimped hairs
     c.strokeStyle='rgba(70,24,18,.22)'; c.lineWidth=.9;
     for(var i=0;i<s.under.length;i++){ var u=s.under[i], x=u.x*W, L=coatH*u.len; c.beginPath(); c.moveTo(x,sk);
@@ -222,10 +222,10 @@ try{
     for(var q=0;q<s.drops.length;q++){ var r=s.drops[q];
       if(r.slide<0){ r.x+=r.v*.35*dt; r.y+=r.v*dt;
         if(r.y>=top-2){ if(d<2.5&&Math.random()<.5){ r.slide=2; } else { r.y=top-2; r.slide=0; } }
-        c.strokeStyle='rgba(46,120,122,.8)'; c.lineWidth=1.3; c.beginPath(); c.moveTo(r.x-r.v*.35*.03,r.y-r.v*.03); c.lineTo(r.x,r.y); c.stroke(); }
+        c.strokeStyle='rgba(191,230,238,.8)'; c.lineWidth=1.3; c.beginPath(); c.moveTo(r.x-r.v*.35*.03,r.y-r.v*.03); c.lineTo(r.x,r.y); c.stroke(); }
       else if(r.slide<2){ r.slide+=dt; r.x+=W*.25*dt; r.y=top-2+Math.sin(r.slide*9)*1.2;
         c.fillStyle='rgba(170,220,255,'+(.9-r.slide*.4)+')'; c.beginPath(); c.ellipse(r.x,r.y,3,1.8,0,0,6.283); c.fill(); if(r.slide>=1.6) s.drops[q]=hcDrop(s,false); }
-      else { r.y+=r.v*dt*.5; if(r.y>sk){ s.drops[q]=hcDrop(s,false); continue; } c.fillStyle='rgba(46,120,122,.9)'; c.beginPath(); c.arc(r.x,r.y,1.8,0,6.283); c.fill(); }
+      else { r.y+=r.v*dt*.5; if(r.y>sk){ s.drops[q]=hcDrop(s,false); continue; } c.fillStyle='rgba(191,230,238,.9)'; c.beginPath(); c.arc(r.x,r.y,1.8,0,6.283); c.fill(); }
       if(r.x>W+20) s.drops[q]=hcDrop(s,false); }
     // heat escaping: wavy plumes whose strength follows the heat loss
     var plume=Math.min(1,hr.q/200);
@@ -233,9 +233,9 @@ try{
     for(var m=0;m<5;m++){ var px=W*(.12+m*.19), base=top-6; c.beginPath(); c.moveTo(px,base);
       for(var yy=0;yy<H*.18*(.4+plume);yy+=3){ c.lineTo(px+Math.sin((yy+s.t*60)/10+m)*4,base-yy); } c.stroke(); }
     // labels
-    c.font='500 11px "IBM Plex Mono", ui-monospace, monospace'; c.fillStyle='rgba(29,35,38,.9)';
+    c.font='500 11px "IBM Plex Mono", ui-monospace, monospace'; c.fillStyle='rgba(255,255,255,.85)';
     c.fillText('air −6 °C, wind and rain',14,24+18); c.fillText('coat surface '+(Math.round(hr.ts*10)/10)+' °C',14,Math.max(top-10,64));
-    c.fillStyle='rgba(29,35,38,.9)'; c.fillText('skin 38 °C',14,sk+16);
+    c.fillStyle='rgba(244,247,248,.92)'; c.fillText('skin 38 °C',14,sk+16);
     // scale bar
     var sx=W*.47, sw=W*.17, sy=13; for(var z=0;z<=24;z++){ c.fillStyle=thermal(-15+z*55/24); c.fillRect(sx+z*sw/25,sy,sw/25+1,6); }
     c.fillStyle='rgba(255,255,255,.75)'; c.textAlign='right'; c.fillText('−15°',sx-5,sy+7); c.textAlign='left'; c.fillText('40°',sx+sw+5,sy+7);

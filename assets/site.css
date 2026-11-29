@@ -3399,7 +3399,7 @@ body{background:radial-gradient(circle at 70% 0%,#F4F7F8 0%,#E6EBED 30%,#D3DADD 
   #hdeck{align-self:start}
   .hero-grid>div:first-child{display:flex;flex-direction:column;container-type:inline-size}
   .hero-grid>div:first-child{justify-content:space-between}
-  .hero-grid>div:first-child .stamp{width:5.2rem;height:5.2rem;margin:.2rem 0 0 auto}
+  .hero-grid>div:first-child .stamp{width:clamp(5.2rem,100cqi / 3.6 - 2.4rem,7.8rem);height:clamp(5.2rem,100cqi / 3.6 - 2.4rem,7.8rem);margin:.2rem 0 0 auto}
   .hero-grid>div:first-child .lede{font-size:calc(100cqi / 24.5);line-height:1.5;max-width:none;margin:0}
-  .hero h1{font-weight:400;font-size:calc(100cqi / 11.6);line-height:1.08;margin-block:0 1.2rem}
+  .hero h1{font-weight:500;font-size:calc(100cqi / 11.6);line-height:1.08;margin-block:0 1.2rem}
 }

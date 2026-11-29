@@ -3457,3 +3457,9 @@ body{background:radial-gradient(circle at 70% 0%,#F4F7F8 0%,#E6EBED 30%,#D3DADD 
 .fm-sim .fm-flies svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){.hp-dish.drop .hp-slot{animation:none}}
 #hp{scroll-margin-top:96px}
+/* founder: tintype loop beside the bio */
+.fd-bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.fd-tin{margin:0}
+.fd-tin video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid rgba(46,120,122,.35);box-shadow:0 0 0 4px rgba(191,230,238,.45);background:#12191B}
+.fd-tin figcaption{margin-top:.55rem;font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:#3B454A}
+@media (max-width:860px){.fd-bio{grid-template-columns:1fr}.fd-tin{max-width:320px}}

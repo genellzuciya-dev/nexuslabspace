@@ -2215,3 +2215,6 @@ try{(function(){
     requestAnimationFrame(frame);
   };
 })();}catch(e){ if(window.console) console.warn('[nexus brush]',e); }
+
+/* reduced motion: hold the founder tintype on its last frame */
+(function(){ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; document.querySelectorAll('.fd-tin video').forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); v.controls=true; }); })();

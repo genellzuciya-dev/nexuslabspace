@@ -614,7 +614,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     function size(){ var r=mcv.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2); if(!r.width) return; W=mcv.width=Math.round(r.width*dpr); H=mcv.height=Math.round(r.height*dpr); }
     var verbs=['spreads','digests','absorbs','stores'];
     var blots=[]; for(var bi=0;bi<14;bi++) blots.push({x:.08+.86*rnd(),y:.25+.68*rnd(),r:.04+.06*rnd(),at:rnd()});
-    return function(ab,st,sp,t){ if(!mcv.width) size(); W=mcv.width; H=mcv.height; if(!W||!H) return;
+    return function(ab,st,sp,t,bd){ bd=bd||0; if(!mcv.width) size(); W=mcv.width; H=mcv.height; if(!W||!H) return;
       var c=mctx, g=.28+.72*sp; c.clearRect(0,0,W,H);
       var bg=c.createLinearGradient(0,0,W,H); bg.addColorStop(0,'#B9776A'); bg.addColorStop(.55,'#9E6358'); bg.addColorStop(1,'#7E4C44'); c.fillStyle=bg; c.fillRect(0,0,W,H);
       // close-up wood grain: long wavy fibers that bend around a knot
@@ -630,8 +630,8 @@ lqBuild(document.getElementById('lq3d-hero'), null);
       c.save(); c.translate(0,-H*.1);
       // soaked wood and food: broken down and absorbed near the colony first, then wherever the mold spreads
       // where the mold has digested the wood: darker, softened area that grows with the colony
-      var zr=(.1+.08*ab+.5*sp)*W, zg=c.createRadialGradient(.5*W,.52*H,0,.5*W,.52*H,zr);
-      zg.addColorStop(0,'rgba(28,18,10,'+(.55*Math.max(ab,sp))+')'); zg.addColorStop(.7,'rgba(40,26,14,'+(.3*Math.max(ab,sp))+')'); zg.addColorStop(1,'rgba(40,26,14,0)');
+      var soft=Math.max(ab,sp,.8*bd), zr=(.1+.08*Math.max(ab,bd)+.5*sp)*W, zg=c.createRadialGradient(.5*W,.52*H,0,.5*W,.52*H,zr);
+      zg.addColorStop(0,'rgba(28,18,10,'+(.55*soft)+')'); zg.addColorStop(.7,'rgba(40,26,14,'+(.3*soft)+')'); zg.addColorStop(1,'rgba(40,26,14,0)');
       c.fillStyle=zg; c.beginPath(); c.arc(.5*W,.52*H,zr,0,7); c.fill();
       // what people see: mold patches on the surface once it spreads
       blots.forEach(function(o){ var v=smooth(sp,o.at*.7,o.at*.7+.3); if(v<=0) return; var r=o.r*W*v, gr=c.createRadialGradient(o.x*W,o.y*H,0,o.x*W,o.y*H,r);
@@ -641,6 +641,11 @@ lqBuild(document.getElementById('lq3d-hero'), null);
       segs.forEach(function(s){ if(g<=s.b0) return; var f=clamp((g-s.b0)/(s.b1-s.b0)), x2=s.x1+(s.x2-s.x1)*f, y2=s.y1+(s.y2-s.y1)*f;
         c.strokeStyle='rgba(226,236,214,.9)'; c.lineWidth=Math.max(1,W/210); c.beginPath(); c.moveTo(s.x1*W,s.y1*H); c.lineTo(x2*W,y2*H); c.stroke();
         if(f<1&&sp>0){ c.fillStyle='rgba(184,255,60,.85)'; c.beginPath(); c.arc(x2*W,y2*H,W/60,0,7); c.fill(); } });
+      // breaking down: enzymes secreted from the hyphae (violet haze) break the wood fibers next to them into small pieces
+      if(bd>0){ for(var ei=0;ei<segs.length;ei+=2){ var es=segs[ei]; if(g<es.b1) continue; var mx=(es.x1+es.x2)/2*W, my=(es.y1+es.y2)/2*H, hr=W/22*(1+.15*Math.sin(t*2.4+ei));
+          var hz=c.createRadialGradient(mx,my,0,mx,my,hr); hz.addColorStop(0,'rgba(154,107,255,'+(.42*bd)+')'); hz.addColorStop(1,'rgba(154,107,255,0)'); c.fillStyle=hz; c.beginPath(); c.arc(mx,my,hr,0,7); c.fill();
+          for(var pk=0;pk<3;pk++){ var ph=(t*.45+ei*.31+pk*.33)%1, ang=ei*1.7+pk*2.1, dd=(.012+.035*ph)*W;
+            c.fillStyle='rgba(255,194,166,'+(.9*bd*(1-ph))+')'; c.beginPath(); c.arc(mx+Math.cos(ang)*dd,my+Math.sin(ang)*dd,Math.max(.6,W/120*(1-ph)),0,7); c.fill(); } } }
       // absorbing: nutrients flow inward along the hyphae
       var flow=ab*(1-st);
       if(flow>0){ c.fillStyle='rgba(95,201,192,'+(.95*flow)+')'; for(var i=0;i<segs.length;i++){ var s=segs[i]; if(g<s.b1) continue; var f=(t*.25+i*.137)%1; c.beginPath(); c.arc((s.x2+(s.x1-s.x2)*f)*W,(s.y2+(s.y1-s.y2)*f)*H,W/95,0,7); c.fill(); } }
@@ -864,14 +869,14 @@ lqBuild(document.getElementById('lq3d-hero'), null);
   var B=[0,4.5,9,16,23,31,43,51,65,73], END=76;
   function stepAt(T){ for(var i=B.length-2;i>=0;i--) if(T>=B[i]) return i; return 0; }
   function dayAt(T){ if(T<9) return 2.2; if(T<23) return 2.2+(T-9)/14*3.8; if(T<31) return 6; if(T<43) return 6+(T-31)/12*2.6; if(T<51) return 8.6; if(T<65) return 8.6+(T-51)/14*3.8; if(T<73) return 12.4+(T-65)/8*1.6; return 14; }
-  function moldAt(T){ return [clamp(T/8), clamp((T-23)/7), clamp((T-43)/7)]; }
+  function moldAt(T){ return [clamp((T-4.5)/3.5), clamp((T-23)/7), clamp((T-43)/7), clamp(T/2)*(1-smooth(T,4.4,5.4))]; }
   var T=0, lastUser=-1e9, shown=-1, full=null, words=[], litN=-1;
   function step(t,dt){
     var i=Math.min(stepAt(T),STEPS.length-1), st=STEPS[i];
     if(i!==shown){ shown=i; var col=BEAT[st.verb]||'#9fd8cc', tcol=BEATTXT[st.verb]||'#9fd8cc'; capEl.style.setProperty('--beat',col); capEl.style.setProperty('--beat-text',tcol); beatEls.forEach(function(e){ e.classList.toggle('on',e.getAttribute('data-v')===st.verb); }); verbEl.textContent=st.verb; if(st.verb&&flashEl){ flashEl.textContent=st.verb; flashEl.style.color=tcol; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); } sayEl.textContent=''; words=st.say.split(' ').map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<st.say.split(' ').length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; outEl.textContent=st.who.split(' · ')[0]+(st.verb?' · '+st.verb.toLowerCase():''); }
     var span=(B[i+1]||END)-B[i], f=clamp((T-B[i])/(span*.8)), n=Math.min(words.length,Math.floor(f*words.length+.0001)+ (f>0?1:0)); if(n!==litN){ litN=n; words.forEach(function(e,k){ e.classList.toggle('lit',k<n); }); }
     var nxM=STEPS[i+1]&&STEPS[i+1].mold, isFull=!!st.mold&&!(T>(B[i+1]||END)-.6&&!nxM); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'03a · Mold, magnified · modeled':'03b · Community · modeled live · 3D'; }
-    var mp=moldAt(T); mold2d(mp[0],mp[1],mp[2],t);
+    var mp=moldAt(T); mold2d(mp[0],mp[1],mp[2],t,mp[3]);
     if(!isFull||(!nxM&&T>(B[i+1]||END)-1.6)){ var vi=i; if(isFull){ vi=i+1; while(STEPS[vi]&&STEPS[vi].mold) vi++; } apply3d(dayAt(T),t,dt,STEPS[Math.min(vi,STEPS.length-1)].verb); render(t); }
     if(document.activeElement!==slider) slider.value=T.toFixed(1); }
   function sizeAll(){ size3d(); if(mcv){ var r=mcv.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2); if(r.width){ mcv.width=Math.round(r.width*dpr); mcv.height=Math.round(r.height*dpr); } } }

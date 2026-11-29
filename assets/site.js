@@ -1369,10 +1369,10 @@ try{
       endEl=root.querySelector('.ft-end'), reset=root.querySelector('.ft-reset'), done=root.querySelector('.ft-done')||{};
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FLAPS=[
-    {a:'Electronics',b:'+ Software',full:'Electronics and software',what:'A proof of concept for the technology: does it work?',qx:.5,qy:.5,dot:'#2B5BFF',n:[1,2]},
+    {a:'Electronics',b:'+ Software',full:'Electronics and software',what:'A proof of concept for the technology: does it work?',qx:.5,qy:.5,dot:'#2E787A',n:[1,2]},
     {a:'Physical',b:'+ Spatial',full:'Physical and spatial',what:'A proof of concept for the body: does it fit, and is it comfortable?',qx:.5,qy:-.5,dot:'#3fbf6f',n:[3,4]},
     {a:'Perception',b:'+ Emotion',full:'Perception and emotion',what:'A mock-up for the senses: can people see it, hear it and feel it, here, in this light?',qx:-.5,qy:-.5,dot:'#171717',n:[5,6]},
-    {a:'UI',b:'+ Flow',full:'UI and flow',what:'A mock-up for understanding: do people know what to do?',qx:-.5,qy:.5,dot:'#8FB0FF',n:[7,8]}];
+    {a:'UI',b:'+ Flow',full:'UI and flow',what:'A mock-up for understanding: do people know what to do?',qx:-.5,qy:.5,dot:'#BFE6EE',n:[7,8]}];
   var Q={
     1:['Does the sensor fire at the right moment?','An Arduino sketch and one sensor to tune when the effect triggers.',['Arduino','Sensor','LED']],
     2:['Does touching it change the screen?','Cardboard, a touch point and a laptop to prove the link from physical to digital.',['Cardboard','Touch sensor','Laptop']],
@@ -1512,7 +1512,7 @@ try{
   var svg=document.querySelector('.loom-svg'); if(!svg)return;
   var root=svg.closest('.xp'), NS='http://www.w3.org/2000/svg', S=34;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var TH=[['Records','#2B5BFF'],['Maps','#2E9E5B'],['Sensors','#C98500'],['Field notes','#E8503D'],['Surveys','#6E93FF'],['Spreadsheets','#5F5E5A']];
+  var TH=[['Records','#2E787A'],['Maps','#2E9E5B'],['Sensors','#C98500'],['Field notes','#FF5C4D'],['Surveys','#6E93FF'],['Spreadsheets','#5F5E5A']];
   var GL='rgba(26,156,140,.16)', GS='#1a9c8c';
   function P(x,y,z){return [(x-y)*.866*S,(x+y)*.5*S-(z||0)*S];}
   function pts(a){return a.map(function(v){var q=P(v[0],v[1],v[2]);return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' ');}
@@ -1558,13 +1558,13 @@ try{
       el('line',{x1:a[0].toFixed(1),y1:a[1].toFixed(1),x2:b[0].toFixed(1),y2:b[1].toFixed(1),stroke:'#2C2C2A','stroke-width':2.2,opacity:(.75*(1-T.lift*.85)).toFixed(2)});}
     if(T.lift>.05){var o=T.lift;
       poly([[6.0,.2,lz+.02],[9.8,.2,lz+.02],[9.8,5.8,lz+.02],[6.0,5.8,lz+.02]],'#ffffff','#171717',1,o*.92);
-      poly([[6.3,.5,lz+.03],[7.0,.5,lz+.03],[7.0,5.5,lz+.03],[6.3,5.5,lz+.03]],'#2B5BFF','none',1,o*.85);
+      poly([[6.3,.5,lz+.03],[7.0,.5,lz+.03],[7.0,5.5,lz+.03],[6.3,5.5,lz+.03]],'#2E787A','none',1,o*.85);
       [[7.4,.5,2.6],[8.1,.5,4.4],[8.8,.5,3.4]].forEach(function(r){poly([[r[0],r[1],lz+.03],[r[0]+.45,r[1],lz+.03],[r[0]+.45,r[1]+r[2],lz+.03],[r[0],r[1]+r[2],lz+.03]],'#B5D4F4','none',1,o);});
       poly([[7.4,3.6,lz+.03],[9.4,3.6,lz+.03],[9.4,5.5,lz+.03],[7.4,5.5,lz+.03]],'#E1F5EE','#1D9E75',.8,o);
       txt(9.8,5.8,lz,'the tool your team uses','lm-tb','start',6,4,o);}
     /* the model: a glass shuttle weaving back and forth */
     if(T.weave>.02&&T.lift<.98){var sy=3+2.9*Math.sin(t*2.2),sx=cx0+rows*(cx1-cx0)/16+.15;
-      box(sx,sx+.55,sy-.55,sy+.55,lz+.05,lz+.55,'rgba(43,91,255,.28)','#2B5BFF',1-T.lift);
+      box(sx,sx+.55,sy-.55,sy+.55,lz+.05,lz+.55,'rgba(43,91,255,.28)','#2E787A',1-T.lift);
       if(n===2)txt(sx+.3,sy,lz+.6,'the model','lm-tb','middle',0,-6,1);}
     /* the team */
     if(T.team>.02){[[10.9,.4],[11.1,2.8],[10.8,5.2],[8.0,6.6]].forEach(function(p,k){var h=P(p[0],p[1],1.5),f=P(p[0],p[1],0);
@@ -1999,7 +1999,7 @@ try{
     {g:'fm',t:'Microscope brushes',sec:'Arts',st:'Available now',from:'eggplant leaves',thumb:'img/leaf-subject-02-eggplant.jpg',a:img('img/leaf-subject-02-eggplant.jpg','An eggplant plant.'),b:img('img/leaf-plate-02-eggplant-stellate.jpg','Stellate trichomes on an eggplant leaf under the microscope.'),f:'Capture texture and form.',o:'Eggplant, <i>Solanum melongena</i> (stellate trichomes)',s:'On sale, 29 brushes',p:'A Procreate brush set built from leaf surfaces captured under the microscope, with custom grain images and shape stamps.',m:['1×','200×'],cs:'brushes'},
     {g:'fm',t:'Firefly light workshop',sec:['Education','Arts'],st:'Spring 2027',from:'fireflies',thumb:'img/firefly-workshop.svg',a:img('img/firefly-workshop.svg','An Arduino and breadboard driving three LEDs.'),b:flies(),f:'Emulate natural light patterns.',o:'Synchronous firefly, <i>Photinus carolinus</i>, and common eastern firefly, <i>Photinus pyralis</i>',s:'Coming spring 2027, ages 11 to adult',p:'A hands-on electronics and coding workshop where participants program LEDs to reproduce the flash timing of real firefly species.',m:['1×','night'],cs:'firefly-workshop'},
     {g:'fm',t:'Plankton touch lab',sec:['Education','Arts'],st:'Spring 2027',from:'plankton',thumb:'img/plankton-lab.svg',a:img('img/plankton-lab.svg','An Arduino light circuit with blue LEDs.'),b:'<div class="ms-plank" style="position:absolute;inset:0"></div>',f:'Respond to touch with light.',o:'Bioluminescent dinoflagellates, <i>Lingulodinium polyedra</i> and <i>Pyrocystis lunula</i>',s:'Coming spring 2027, ages 11 to adult',p:'A hands-on electronics and coding workshop where participants build a light circuit that flashes the way bioluminescent plankton do when disturbed. Run your cursor across the dish.',m:['1×','400×'],cs:'plankton-lab'}];
-  var C={fn:'#8FB0FF',fm:'#5FE08A'};
+  var C={fn:'#BFE6EE',fm:'#B8FF3C'};
   /* sector color for each slide's right edge */
   var SC={Civic:'#4FD1C5',Education:'#F2C14E',Entertainment:'#FF7A9A',Arts:'#B89CFF'};
   var sw=root.querySelector('.ms-sw'), pages=root.querySelector('.ms-pages'), sub=root.querySelector('.ms-swsub'), carrier=root.querySelector('.ms-carrier');
@@ -2110,7 +2110,7 @@ try{(function(){
 /* brush preview: paints strokes with each brush's real grain or shape, layering a small composition */
 try{(function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var COLS=['#8FB0FF','#5FE08A','#EFEFEF','#A6F0BE','#4C78FF','#D9E2FF'];
+  var COLS=['#BFE6EE','#B8FF3C','#EFEFEF','#A6F0BE','#4C78FF','#D9E2FF'];
   function tinted(img,col,size){ var c=document.createElement('canvas'); c.width=c.height=size; var x=c.getContext('2d',{willReadFrequently:true});
     x.drawImage(img,0,0,size,size); var d=x.getImageData(0,0,size,size), p=d.data, r=parseInt(col.slice(1,3),16), g=parseInt(col.slice(3,5),16), b=parseInt(col.slice(5,7),16);
     for(var i=0;i<p.length;i+=4){ var a=p[i+3]<255?p[i+3]:(p[i]*.3+p[i+1]*.59+p[i+2]*.11); p[i]=r;p[i+1]=g;p[i+2]=b;p[i+3]=a; } x.putImageData(d,0,0); return c; }

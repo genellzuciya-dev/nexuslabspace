@@ -923,7 +923,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     draw(clamp(T/8),clamp((T-17)/8),clamp((T-34)/8),t);
     var lqh=document.getElementById('lq3d-hero'); if(lqh){ if(i===5){ lqh.lqScene='repeats'; lqh.lqU=T-B[5]; } else { lqh.lqScene=null; if(lqh.lqRound) lqh.lqRound('SHAPE'); } }
     // LeafQuest Targets: show the two cards up close, front then back, instead of the device
-    var cardsOn=i===1&&!isFull; cardsEl.classList.toggle('on',cardsOn); cardsEl.classList.toggle('flip',cardsOn&&T-B[1]>3.4); if(lqh) lqh.style.opacity=(i===1)?0:1; if(!isFull){ var tg2=i===1?'02b · LeafQuest · leaf cards, front and back':'02b · LeafQuest · concept model · 3D'; if(tagEl.textContent!==tg2) tagEl.textContent=tg2; }
+    var cardsOn=i===1&&!isFull; cardsEl.classList.toggle('on',cardsOn); cardsEl.classList.toggle('flip',cardsOn&&T-B[1]>3.4); if(lqh) lqh.style.opacity=(i<=1)?0:1; if(!isFull){ var tg2=i===1?'02b · LeafQuest · leaf cards, front and back':'02b · LeafQuest · concept model · 3D'; if(tagEl.textContent!==tg2) tagEl.textContent=tg2; }
     if(document.activeElement!==slider) slider.value=T.toFixed(1); }
   function size(){ var r=cv.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2); if(r.width){ cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr); } }
   size(); if('ResizeObserver' in window){ new ResizeObserver(function(){ size(); if(reduce) step(0); }).observe(cv); new ResizeObserver(size).observe(box); }

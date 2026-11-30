@@ -111,7 +111,7 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
 .lz-card h2{margin:0;font-family: 'IBM Plex Mono', monospace;font-weight:400;font-size:clamp(18px,1.6vw,24px);line-height:1.3;color:#F4F7F8}
 .lz-card p:not(.lz-k){margin:0;font-family: 'IBM Plex Mono', monospace;font-size:14px;line-height:1.55;color:#DCEFF2}
 .lz-end{display:inline-block;margin-top:10px;font-family: 'IBM Plex Mono', monospace;font-size:12px;letter-spacing:.06em;color:#B8FF3C;text-decoration:none;border-bottom:1px solid currentColor}
-.lz-lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lz-lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;transition:opacity .25s}
 .lz-lead path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .7s ease}
 .lz-lead path.draw{transition:none;stroke-dashoffset:1}
 .lz-pin{background-image:linear-gradient(rgba(191,230,238,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(191,230,238,.06) 1px,transparent 1px);background-size:64px 64px;background-position:center}
@@ -119,6 +119,28 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
 .lz-steps li.on{color:#B8FF3C}
 @media (max-width:860px){.lz{height:250vh}.lz-pin{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:center;gap:18px;justify-items:center;text-align:center}.lz-scope{width:min(72vw,40vh)}.lz-mag{bottom:-52px}.lz-mag b{font-size:22px}.lz-left,.lz-right{width:100%;max-width:360px}.lz-heads{height:6.5em}.lz-notes{height:8.5em}.lz-card{margin:0 auto!important;text-align:left}.lz-lead{display:none}.lz-steps{justify-content:center}.lz-right{margin-top:44px}}
 @media (prefers-reduced-motion:reduce){.lz{height:auto}.lz-pin{position:relative;height:auto;padding:60px 24px;grid-template-columns:1fr}.lz-scope{width:min(80vw,420px);margin:0 auto 60px}.lz-2,.lz-3{display:none}.lz-scan,.lz-steps{display:none}.lz-track{height:auto}.lz-b{position:relative;opacity:1;transform:none;margin-bottom:14px}}
+/* look closer: storyboard (headline builds, cards migrate around the lens, active card pops) */
+.lz-say{position:absolute;left:0;right:0;top:clamp(18px,5vh,56px);height:1.3em;margin:0;padding:0 clamp(20px,5vw,80px);font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3.4vw,52px);line-height:1.15;letter-spacing:-.01em;color:#B8FF3C;text-shadow:0 0 22px rgba(184,255,60,.45);pointer-events:none;z-index:3}
+.lz-say span{position:absolute;top:0;white-space:nowrap;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),filter .6s}
+.lz-say .s1{left:clamp(20px,5vw,80px)}
+.lz-say .s2{left:clamp(40px,12vw,200px)}
+.lz-say .s3{right:clamp(20px,6vw,100px)}
+.lz-say span.on{opacity:1;transform:none;filter:none}
+.lz-say span.past{opacity:0;transform:translateY(-24px);filter:blur(6px)}
+.lz-heads,.lz-notes{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.lz[data-st="1"] .lz-heads{transform:translateY(-19vh)}
+.lz[data-st="2"] .lz-heads{transform:translateY(-27vh)}
+.lz[data-st="1"] .lz-notes{transform:translateY(17vh)}
+.lz[data-st="2"] .lz-notes{transform:translateY(25vh)}
+.lz-tag,.lz-steps{transition:opacity .5s}
+.lz:not([data-st="0"]) .lz-tag{opacity:0}
+.lz-card.on{animation:lzpop 1s cubic-bezier(.2,.8,.2,1) .35s both}
+.lz-card.on h2{font-weight:600}
+.lz-card.on .lz-k{color:#B8FF3C}
+@keyframes lzpop{0%{box-shadow:0 0 0 0 rgba(184,255,60,0);border-color:rgba(191,230,238,.4)}35%{transform:scale(1.06);box-shadow:0 0 0 2px #B8FF3C,0 0 34px rgba(184,255,60,.55);border-color:#B8FF3C}100%{transform:none;box-shadow:0 0 0 1px rgba(184,255,60,.6),0 0 18px rgba(184,255,60,.25);border-color:rgba(184,255,60,.7)}}
+.lz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:860px){.lz-say{position:relative;top:auto;height:2.4em;font-size:clamp(20px,6vw,30px);padding:0;width:100%;text-align:center}.lz-say span,.lz-say .s1,.lz-say .s2,.lz-say .s3{left:0;right:0;white-space:normal}.lz[data-st] .lz-heads,.lz[data-st] .lz-notes{transform:none}}
+@media (prefers-reduced-motion:reduce){.lz-say{position:relative;top:auto;height:auto;white-space:normal}.lz-say span{position:static;opacity:1;transform:none;filter:none}.lz-say span.past{opacity:1;transform:none;filter:none}.lz-card.on{animation:none}}
 .lz-bar5{display:grid;grid-template-columns:repeat(5,1fr);background:#0c1113}
 .lz-bar5 span{position:relative;height:46px;border-top:4px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,transparent),transparent);display:flex;align-items:center;justify-content:center}
 .lz-bar5 i{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--c)}
@@ -426,8 +448,10 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
   </section>
 
   <!-- 1b · SCROLL ZOOM: microscope circle -->
-  <section class="lz" id="look-closer" aria-label="Zoom from an eggplant leaf to its stellate trichomes at 200 times">
+  <section class="lz" id="look-closer" data-st="0" aria-label="Zoom from an eggplant leaf to its stellate trichomes at 200 times">
     <div class="lz-pin">
+      <p class="lz-say" aria-hidden="true"><span class="s1 on">We are inspired by looking closer&hellip;</span><span class="s2">&hellip;and closer&hellip;</span><span class="s3">&hellip;and closer.</span></p>
+      <h2 class="lz-sr">We are inspired by looking closer and closer and closer.</h2>
       <div class="lz-left">
         <p class="lz-tag">SCROLL TO LOOK CLOSER</p>
         <div class="lz-track lz-heads">
@@ -578,7 +602,7 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
   if(lz){
     var i1=lz.querySelector('.lz-1'),i2=lz.querySelector('.lz-2'),i3=lz.querySelector('.lz-3'),scan=lz.querySelector('.lz-scan'),
         x=lz.querySelector('.lz-x'),ring=lz.querySelector('.lz-ring'),heads=lz.querySelectorAll('.lz-heads .lz-b'),notes=lz.querySelectorAll('.lz-notes .lz-b'),
-        steps=lz.querySelectorAll('.lz-steps li'),tag=lz.querySelector('.lz-tag');
+        steps=lz.querySelectorAll('.lz-steps li'),tag=lz.querySelector('.lz-tag'),says=lz.querySelectorAll('.lz-say span');
     var cl=function(v){return Math.max(0,Math.min(1,v));}, ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;};
     function set(list,st){list.forEach(function(e,k){e.classList.toggle('on',k===st);e.classList.toggle('past',k<st);});}
     function zoom(){
@@ -591,7 +615,7 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
       ring.style.setProperty('--pd',1-p);
       var st=p<0.3?0:(p<0.7?1:2);
       x.textContent=['1×','CLOSER','200×'][st];
-      set(heads,st); set(notes,st); steps.forEach(function(s,k){s.classList.toggle('on',k<=st);});
+      set(heads,st); set(notes,st); set(says,st); if(lz.getAttribute('data-st')!==String(st)) lz.setAttribute('data-st',st); steps.forEach(function(s,k){s.classList.toggle('on',k<=st);});
     }
     var pin=lz.querySelector('.lz-pin'), dishEl=lz.querySelector('.lz-dish'), svg=lz.querySelector('.lz-lead'), last=-1;
     function q(c){return svg.querySelector(c);}
@@ -599,9 +623,9 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
       if(getComputedStyle(svg).display==='none') return;
       var P=pin.getBoundingClientRect(), D=dishEl.getBoundingClientRect(), cx=D.left+D.width/2-P.left, cy=D.top+D.height/2-P.top, R=D.width/2;
       var L=heads[st].getBoundingClientRect(), Rt=notes[st].getBoundingClientRect();
-      var a1=Math.PI*1.12, sx=cx+R*Math.cos(a1), sy=cy+R*Math.sin(a1)*-1;
+      var a1=Math.PI*[1.12,0.86,0.74][st], sx=cx+R*Math.cos(a1), sy=cy+R*Math.sin(a1)*-1;
       var ly=L.top-P.top+L.height/2, lx=L.right-P.left;
-      var a2=-Math.PI*.1, tx=cx+R*Math.cos(a2), ty=cy-R*Math.sin(a2);
+      var a2=-Math.PI*[.1,.2,.3][st], tx=cx+R*Math.cos(a2), ty=cy-R*Math.sin(a2);
       var ry=Rt.top-P.top+Rt.height/2, rx=Rt.left-P.left;
       var mx1=(sx+lx)/2, mx2=(tx+rx)/2;
       q('.lz-l1').setAttribute('d','M'+sx+' '+sy+' L'+mx1+' '+ly+' L'+lx+' '+ly);
@@ -611,7 +635,9 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
       if(redraw){ svg.querySelectorAll('path').forEach(function(pa){pa.setAttribute('pathLength','1');pa.classList.add('draw');void pa.getBoundingClientRect();setTimeout(function(){pa.classList.remove('draw');},120);}); }
     }
     var _zoom=zoom; zoom=function(){ _zoom(); var r=lz.getBoundingClientRect(), p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))), st=p<0.3?0:(p<0.7?1:2);
-      if(st!==last){ var ch=last!==-1; last=st; setTimeout(function(){leads(st,ch);}, ch?380:0); } };
+      if(st!==last){ var ch=last!==-1; last=st; if(ch) svg.style.opacity='0'; setTimeout(function(){leads(st,ch); svg.style.opacity='1';}, ch?950:0); } };
+    /* keep the leader lines attached while the cards glide to their new spots */
+    [lz.querySelector('.lz-heads'),lz.querySelector('.lz-notes')].forEach(function(t){t.addEventListener('transitionend',function(e){if(e.target===t&&last>=0) leads(last,false);});});
     addEventListener('resize',function(){leads(last<0?0:last,false);});
     addEventListener('scroll',function(){requestAnimationFrame(zoom);},{passive:true}); addEventListener('resize',zoom); zoom();
   }

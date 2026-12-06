@@ -29,81 +29,72 @@
 
 <div class="page-head"><div class="wrap"><p class="crumb"><a href="../">Nexus Lab Space</a> · Field Kit</p><h1>Field Kit</h1><p class="page-lede">Tools I&rsquo;ve made so you can explore nature on your own. Ready when you are, no project needed.</p></div></div>
 <style>
-.fk{padding-block:clamp(2rem,5vw,4rem)}
-.fk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(1rem,2.5vw,1.6rem)}
-.fk-card{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 22px 44px -30px rgba(18,22,26,.55);border:1px solid rgba(46,120,122,.15)}
-.fk-card:nth-child(1){transform:rotate(-.6deg)}.fk-card:nth-child(3){transform:rotate(.6deg)}
-.fk-art{position:relative;aspect-ratio:16/10;overflow:hidden}
-.fk-art img{width:100%;height:100%;object-fit:cover;display:block}
-.fk-body{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
-.fk-status{align-self:flex-start;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
-.st-now{background:#B8FF3C;color:#1D2326}.st-beta{background:#BFE6EE;color:#12393A}.st-soon{background:#FFC2A6;color:#5a2116}
-.fk-card h2{font-size:clamp(1.5rem,1.2rem + .8vw,1.9rem);margin:0}
-.fk-card .k{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#2E787A;margin:0}
-.fk-card p{margin:0;color:#3B454A;line-height:1.6}
-.fk-card .fk-act{margin-top:auto;padding-top:.6rem;display:flex;flex-wrap:wrap;gap:.6rem}
-.tape{position:absolute;width:86px;height:24px;top:-8px;left:50%;transform:translateX(-50%) rotate(-3deg);background:rgba(184,255,60,.75);z-index:2}
-.fk-mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:100%}
-.fk-mosaic img{width:100%;height:100%;object-fit:cover}
-.fk-note{margin-top:clamp(2rem,4vw,3rem);display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;padding:1.2rem 1.4rem;border-radius:18px;background:rgba(255,255,255,.75);border:1px dashed rgba(46,120,122,.4)}
+.fk{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.fk-list{display:grid;gap:clamp(2rem,4vw,2.8rem);max-width:1080px;margin:0 auto}
+.fk-card{--sh:#B8FF3C;background:#FFFDF6;border:2px solid #12161A;border-radius:14px;box-shadow:10px 10px 0 var(--sh);display:grid;overflow:hidden}
+.fk-card.bc{--sh:#5FC9C0}.fk-card.br{--sh:#FFC2A6}
+.fk-media{display:block;width:100%;height:auto;border-bottom:2px solid #12161A;background:#0b0b0b}
+.fk-body{padding:clamp(1.3rem,3vw,1.8rem) clamp(1.3rem,3vw,2rem) clamp(1.5rem,3vw,2rem);display:grid;gap:.85rem}
+.fk-title{display:flex;align-items:center;gap:18px}
+.fk-title>div{display:grid;gap:4px}
+.fk-icon{width:76px;height:76px;flex:none;border-radius:18px;border:2px solid #12161A;box-shadow:4px 4px 0 var(--sh);object-fit:cover;background:#12161A}
+.fk-meta{margin:0;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#2E787A}
+.fk-meta b{display:inline-block;white-space:nowrap;margin-top:2px;font-weight:600;color:#12161A;background:var(--sh);padding:2px 7px;border-radius:4px;margin-left:.4em}
+.fk-card h2{margin:0;font-size:clamp(1.6rem,1.3rem + 1vw,2.1rem);font-weight:500;line-height:1.05}
+.fk-card h2 em{font-style:italic;color:#2E787A}
+.fk-card p.fk-blurb{margin:0;font-size:1.05rem;line-height:1.6;color:#2b3236;max-width:68ch}
+.fk-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:.3rem}
+.fk-btn{display:inline-flex;align-items:center;padding:.85em 1.4em;border-radius:999px;border:2px solid #12161A;font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.fk-btn.ink{background:#12161A;color:#FFFDF6;box-shadow:4px 4px 0 var(--sh)}
+.fk-btn.line{background:transparent;color:#12161A}
+.fk-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sh)}
+.fk-note{margin:clamp(2.5rem,5vw,3.5rem) auto 0;max-width:1080px;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;padding:1.2rem 1.4rem;border-radius:18px;background:rgba(255,255,255,.75);border:1px dashed rgba(46,120,122,.4)}
 .fk-note p{margin:0;max-width:60ch}
+@media (max-width:640px){.fk-card{box-shadow:7px 7px 0 var(--sh);margin-right:8px}.fk-icon{width:60px;height:60px;border-radius:14px}.fk-btn{font-size:12px}}
 </style>
+
 <section class="fk ab-paper" aria-label="Field Kit products">
   <div class="wrap">
-    <div class="fk-grid">
-      <article class="fk-card">
-        <span class="tape" aria-hidden="true"></span>
-        <div class="fk-art" style="background:#F6F2E6">
-          <svg viewBox="0 0 400 250" width="100%" height="100%" role="img" aria-label="Illustration of an ivory field journal page beside an observation lens">
-            <defs><pattern id="fkg" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="rgba(46,120,122,.18)" stroke-width="1"/></pattern></defs>
-            <rect width="400" height="250" fill="url(#fkg)"/>
-            <rect x="58" y="34" width="170" height="190" rx="10" fill="#FFFDF6" stroke="#d9d2bd"/>
-            <path d="M80 70h120M80 90h96M80 110h110M80 130h80" stroke="#c9c1a8" stroke-width="3" stroke-linecap="round"/>
-            <path d="M84 196c26-40 58-18 70-46s34-22 46-8" fill="none" stroke="#2E787A" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="292" cy="120" r="66" fill="#12393A"/>
-            <circle cx="292" cy="120" r="66" fill="none" stroke="#B8FF3C" stroke-width="6"/>
-            <circle cx="292" cy="120" r="34" fill="none" stroke="#BFE6EE" stroke-width="2" stroke-dasharray="4 6"/>
-            <path d="M292 96v48M268 120h48" stroke="#BFE6EE" stroke-width="2"/>
-            <circle cx="304" cy="110" r="5" fill="#B8FF3C"/>
-          </svg>
-        </div>
+    <div class="fk-list">
+      <article class="fk-card nl">
         <div class="fk-body">
-          <span class="fk-status st-soon">Coming soon</span>
-          <h2>The Nature Lab</h2>
-          <p class="k">iPhone and iPad · field journal app</p>
-          <p>A digital field journal that teaches you to observe nature like a biomimicry professional. Guided immersions help you slow down, sketch, photograph and reflect, and each finished entry unlocks a field insight.</p>
-          <div class="fk-act"><a class="btn btn-primary" href="mailto:info@nexuslabspace.com?subject=The%20Nature%20Lab%20launch%20list">Tell me when it launches</a></div>
+          <div class="fk-title">
+            <img class="fk-icon" src="../img/apps/nature-lab-icon.png" width="76" height="76" alt="The Nature Lab app icon">
+            <div>
+              <p class="fk-meta">iPhone and iPad <b>Coming soon</b></p>
+              <h2>The Nature <em>Lab</em></h2>
+            </div>
+          </div>
+          <p class="fk-blurb">A digital field journal that teaches you to observe nature like a biomimicry professional. Guided immersions help you slow down, sketch, photograph and reflect on what&rsquo;s in front of you, and every finished entry unlocks a field insight and seals into your specimen collection. No account, no ads, no subscription.</p>
+          <div class="fk-act"><a class="fk-btn ink" href="mailto:info@nexuslabspace.com?subject=The%20Nature%20Lab%20launch%20list">Tell me when it launches</a></div>
         </div>
       </article>
-      <article class="fk-card">
-        <span class="tape" aria-hidden="true" style="background:rgba(95,201,192,.65)"></span>
-        <div class="fk-art" style="background:linear-gradient(135deg,#12393A,#1f5c5d 55%,#5FC9C0)">
-          <svg viewBox="0 0 400 250" width="100%" height="100%" role="img" aria-label="Illustration of a spotlight over a DNA helix">
-            <path d="M200 0 L120 250 H280 Z" fill="rgba(255,255,255,.10)"/>
-            <g fill="none" stroke-width="5" stroke-linecap="round">
-              <path d="M160 40 C 240 80, 160 120, 240 160 S 160 230, 240 250" stroke="#B8FF3C"/>
-              <path d="M240 40 C 160 80, 240 120, 160 160 S 240 230, 160 250" stroke="#BFE6EE"/>
-            </g>
-            <g stroke="#ffffff" stroke-opacity=".6" stroke-width="3"><path d="M178 62h44M184 100h32M178 138h44M184 178h32M178 214h44"/></g>
-          </svg>
-        </div>
+
+      <article class="fk-card bc">
         <div class="fk-body">
-          <span class="fk-status st-beta">In beta · TestFlight</span>
-          <h2>Biotech Catalyst</h2>
-          <p class="k">iPhone · daily biotech spotlight</p>
-          <p>A quick yet deep look at what the week&rsquo;s spotlight biotech companies actually design and work on, with plain-language biology, news and filings, plus flashcards for the science.</p>
-          <div class="fk-act"><a class="btn btn-primary" href="mailto:info@nexuslabspace.com?subject=Biotech%20Catalyst%20beta">Ask to join the beta</a><a class="btn btn-quiet" href="../biotech-catalyst/support/">Support</a></div>
+          <div class="fk-title">
+            <img class="fk-icon" src="../img/apps/biotech-catalyst-icon.png" width="76" height="76" alt="Biotech Catalyst app icon">
+            <div>
+              <p class="fk-meta">iPhone <b>In beta · TestFlight</b></p>
+              <h2>Biotech <em>Catalyst</em></h2>
+            </div>
+          </div>
+          <p class="fk-blurb">A daily biotech spotlight. Get a quick yet deep look at what the day&rsquo;s spotlight companies actually design and work on: the medicine, its target and the disease it aims to treat, in plain language, with news, filings, a catalyst calendar and flashcards for the science.</p>
+          <div class="fk-act"><a class="fk-btn ink" href="mailto:info@nexuslabspace.com?subject=Biotech%20Catalyst%20beta">Ask to join the beta</a><a class="fk-btn line" href="../biotech-catalyst/support/">App support</a></div>
         </div>
       </article>
-      <article class="fk-card">
-        <span class="tape" aria-hidden="true" style="background:rgba(255,194,166,.8)"></span>
-        <div class="fk-art"><div class="fk-mosaic"><img src="../img/brushes/leaf-felt.jpg" alt="" loading="lazy"><img src="../img/brushes/papillae.jpg" alt="" loading="lazy"><img src="../img/brushes/moss-crumb.jpg" alt="" loading="lazy"><img src="../img/brushes/feather-scales.jpg" alt="" loading="lazy"></div></div>
+
+      <article class="fk-card br">
+        <img class="fk-media" src="../img/brushes/through-the-lens-cover.jpg" width="1232" height="881" loading="lazy" alt="Through the Lens: Microscope and Nature Textures. A magnified leaf surface beside Vein Mosaic, Micro Brocade and Swirly Watercolor brush strokes. 28 brushes, 6 curated sets, Procreate brush library 5.4 and up.">
         <div class="fk-body">
-          <span class="fk-status st-now">Available now</span>
-          <h2>Microscope brushes</h2>
-          <p class="k">Procreate · Through the Lens</p>
-          <p>Procreate brushes built from leaf, root, feather, moss and stone textures I captured under the microscope, each with its own grain image or shape stamp.</p>
-          <div class="fk-act"><a class="btn btn-primary" href="https://payhip.com/b/9kXR6" target="_blank" rel="noopener">Buy on Payhip</a><a class="btn btn-quiet" href="../projects/#case-brushes">See the set</a></div>
+          <div class="fk-title">
+            <div>
+              <p class="fk-meta">Procreate · 28 brushes <b>Available now</b></p>
+              <h2>Through the <em>Lens</em></h2>
+            </div>
+          </div>
+          <p class="fk-blurb">Microscope and nature textures for Procreate. Leaf surfaces, feathers, florets, grass, moss and minerals I captured under the microscope, built into 28 brushes across 6 curated sets, each with its own grain image or shape stamp.</p>
+          <div class="fk-act"><a class="fk-btn ink" href="https://payhip.com/b/9kXR6" target="_blank" rel="noopener">Buy on Payhip</a><a class="fk-btn line" href="../projects/#case-brushes">See the set</a></div>
         </div>
       </article>
     </div>

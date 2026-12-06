@@ -10,6 +10,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=Patrick+Hand&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=20261206a">
+<style>
+#deck .deck-card{position:relative}
+#deck .me-orb{position:absolute;z-index:6;left:-80px;top:210px;width:150px;height:150px;pointer-events:none}
+#deck .me-orb img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);border-radius:50%;object-fit:cover;object-position:50% 30%;border:4px solid #F4F7F8;box-shadow:0 18px 36px -18px rgba(18,22,26,.7);animation:meZoom 12s ease-in-out infinite alternate}
+#deck .me-ring{position:absolute;inset:0;border-radius:50%;border:2px dashed #2E787A;animation:meSpin 18s linear infinite}
+#deck .me-ring::after{content:"";position:absolute;top:-6px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#B8FF3C;box-shadow:0 0 10px #B8FF3C}
+#deck .me-tag{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);white-space:nowrap;font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;background:#F4F7F8;color:#1D2326;padding:4px 8px;box-shadow:0 4px 12px -8px rgba(18,22,26,.5)}
+@keyframes meSpin{to{transform:rotate(360deg)}}
+@keyframes meZoom{from{transform:scale(1)}to{transform:scale(1.04)}}
+@media (max-width:980px){#deck .me-orb{left:8px;top:150px;width:100px;height:100px}#deck .me-tag{font-size:9px;bottom:-22px}}
+@media (prefers-reduced-motion:reduce){#deck .me-ring,#deck .me-orb img{animation:none}}
+</style>
 </head>
 <body>
 
@@ -177,7 +189,7 @@
           <b class="fn-label">Function<small class="dt-sub">What the design has to do</small></b><span class="fn-text">Filter huge volumes without clogging.</span>
         </figcaption>
       </figure>
-      <figure class="plate deck-card is-off" data-i="2" aria-label="Slide 3 of 3: Example from nature, Highland cattle"><header class="sf-head"><h3>Insulation</h3><h4>Bioinspiration from <em>HIGHLAND CATTLE</em></h4><small>Example from nature</small></header>
+      <figure class="plate deck-card is-off" data-i="2" aria-label="Slide 3 of 3: Example from nature, Highland cattle"><div class="me-orb" aria-label="Genell in the field with Highland cattle"><span class="me-ring" aria-hidden="true"></span><img src="../img/genell-cattle.jpg" alt="Genell smiling between two Highland cattle at their feeding rail in a barn." loading="lazy"><span class="me-tag">I was here · Scotland</span></div><header class="sf-head"><h3>Insulation</h3><h4>Bioinspiration from <em>HIGHLAND CATTLE</em></h4><small>Example from nature</small></header>
         <div class="specimen sim" id="hc-sim" aria-label="Live thermal view of a Highland cattle coat in cold wind and rain. Coat depth changes how much body heat escapes.">
           <canvas></canvas>
           <span class="tag tag-on-warm"><i></i>02b · Modeled live · thermal</span>

@@ -34,6 +34,8 @@
 .fk-card{--sh:#B8FF3C;background:#FFFDF6;border:2px solid #12161A;border-radius:14px;box-shadow:10px 10px 0 var(--sh);display:grid;overflow:hidden}
 .fk-card.bc{--sh:#5FC9C0}.fk-card.br{--sh:#FFC2A6}
 .fk-media{display:block;width:100%;height:auto;border-bottom:2px solid #12161A;background:#0b0b0b}
+.fk-strip{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;background:#12393A;border-bottom:2px solid #12161A}.fk-strip .fk-media{border-bottom:0}
+@media (max-width:640px){.fk-strip .fk-media{width:900px;max-width:none}}
 .fk-body{padding:clamp(1.3rem,3vw,1.8rem) clamp(1.3rem,3vw,2rem) clamp(1.5rem,3vw,2rem);display:grid;gap:.85rem}
 .fk-title{display:flex;align-items:center;gap:18px}
 .fk-title>div{display:grid;gap:4px}
@@ -57,6 +59,7 @@
   <div class="wrap">
     <div class="fk-list">
       <article class="fk-card nl">
+        <div class="fk-strip"><img class="fk-media" src="../img/apps/nature-lab-screens.jpg" width="1600" height="560" alt="Five Nature Lab screens: the slow-down opening, capturing today's conditions, starting your own entry or an immersion, guided leaf immersion prompts, and Field Insights that unlock as you go."></div>
         <div class="fk-body">
           <div class="fk-title">
             <img class="fk-icon" src="../img/apps/nature-lab-icon.png" width="76" height="76" alt="The Nature Lab app icon">

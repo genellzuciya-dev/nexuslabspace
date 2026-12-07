@@ -2113,6 +2113,7 @@ try{
   function fit(){
     d.style.zoom='';
     if(innerWidth<=900||document.documentElement.classList.contains('solo')) return;
+    if(document.getElementById('deck')) return; /* Projects page: keep the applied deck the same size as the in-field deck */
     var hdr=document.querySelector('header.top');
     var avail=innerHeight-(hdr?hdr.offsetHeight:0)-50;
     var h=d.getBoundingClientRect().height;

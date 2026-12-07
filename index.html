@@ -197,7 +197,7 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
 .ht-c{color:#FF5C4D}
 .ht-live{transition:opacity .45s ease}
 .ht-live.out{opacity:0}
-.ht-cur{display:inline-block;width:.08em;height:.9em;margin-left:.06em;background:currentColor;vertical-align:-.08em;animation:htBlink 1s steps(1) infinite}
+.ht-cur{position:relative;display:inline-block;width:0}.ht-cur::after{content:"";position:absolute;left:.02em;top:-.82em;width:.08em;height:.9em;background:currentColor;animation:htBlink 1s steps(1) infinite}.ht-h{visibility:hidden}.ht-f{opacity:0;transition:opacity 1s ease}.ht-f.on{opacity:1}
 @keyframes htBlink{50%{opacity:0}}
 </style>
 </head>
@@ -221,7 +221,7 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
   <section style="position: relative; max-width: 1200px; margin: 0 auto; padding: 40px 32px 90px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px; align-items: center">
     <div style="position: relative; z-index: 2">
       <p style="display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; background: #B8FF3C; padding: 6px 10px; margin: 0 0 24px">SYSTEMS THINKING AND PRODUCT DESIGN STUDIO</p>
-      <h1 class="lp-h1" style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 52px; line-height: 1.06; letter-spacing: -.01em; margin: 0"><span class="ht-final">SOME FUTURES IMAGINE TECHNOLOGY OUTRUNNING LIFE.<br><span style="color: #FF5C4D">I BUILD TECHNOLOGY THAT LEARNS FROM LIFE.</span></span><span class="ht-stage" aria-hidden="true"><span class="ht-g">WHAT IF THE NEXT FRONTIER OF TECHNOLOGY<br><span class="ht-c">BEGINS WITH A CLOSER LOOK AT LIFE?</span></span><span class="ht-g">WHAT IF THE CHALLENGES WE FACE TODAY<br><span class="ht-c">HAVE ALREADY BEEN SOLVED IN NATURE?</span></span><span class="ht-g">WHAT IF TECHNOLOGY COULD EXPAND OUR CAPABILITIES<br><span class="ht-c">AND NATURE COULD EXPAND OUR IMAGINATION?</span></span><span class="ht-g">WHAT COULD WE CREATE<br><span class="ht-c">THAT WE HAVEN’T YET IMAGINED?</span></span><span class="ht-g">SOME FUTURES IMAGINE TECHNOLOGY OUTRUNNING LIFE.<br><span class="ht-c">I BUILD TECHNOLOGY THAT LEARNS FROM LIFE.</span></span><span class="ht-live"></span></span></h1>
+      <h1 class="lp-h1" style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 52px; line-height: 1.06; letter-spacing: -.01em; margin: 0"><span class="ht-final">SOME FUTURES IMAGINE TECHNOLOGY OUTRUNNING LIFE.<br><span style="color: #FF5C4D">I BUILD TECHNOLOGY THAT LEARNS FROM LIFE.</span></span><span class="ht-stage" aria-hidden="true"><span class="ht-g">WHAT IF THE CHALLENGES WE FACE TODAY<br><span class="ht-c">HAVE ALREADY BEEN SOLVED IN NATURE?</span></span><span class="ht-g">WHAT COULD WE CREATE<br><span class="ht-c">THAT WE HAVEN’T YET IMAGINED?</span></span><span class="ht-g">SOME FUTURES IMAGINE TECHNOLOGY OUTRUNNING LIFE.<br><span class="ht-c">I BUILD TECHNOLOGY THAT LEARNS FROM LIFE.</span></span><span class="ht-live"></span></span></h1>
       <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px">
         <a href="projects/" style="font: 600 14px 'IBM Plex Mono', monospace; letter-spacing: .08em; color: #F4F7F8; background: #1D2326; text-decoration: none; border-radius: 999px; padding: 16px 26px">SEE THE PROJECTS</a>
         <a href="contact/" style="font: 600 14px 'IBM Plex Mono', monospace; letter-spacing: .08em; border: 1px solid #1D2326; text-decoration: none; border-radius: 999px; padding: 15px 26px">BRING ME A CHALLENGE</a>
@@ -699,18 +699,23 @@ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var Q=[].slice.call(h.querySelectorAll('.ht-g')).map(function(g){return [g.firstChild.textContent,g.querySelector('.ht-c').textContent]});
 var live=h.querySelector('.ht-live'),stage=h.querySelector('.ht-stage'),T=[],done=false,CH=45,GAP=350,HOLD=3000,FADE=450;
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function draw(a,b,cur){live.innerHTML=esc(a)+(b!==null?'<br><span class="ht-c">'+esc(b)+'</span>':'')+(cur?'<span class="ht-cur"></span>':'')}
+function part(t,n,cur){return esc(t.slice(0,n))+(cur?'<span class="ht-cur"></span>':'')+'<span class="ht-h">'+esc(t.slice(n))+'</span>'}
+function draw(a,b,na,nb){var ca=nb===0,cb=nb>0;live.innerHTML=part(a,na,ca)+'<br><span class="ht-c">'+part(b,nb,cb)+'</span>'}
 function at(ms,f){T.push(setTimeout(f,ms))}
-function finish(){if(done)return;done=true;T.forEach(clearTimeout);live.classList.remove('out');var q=Q[Q.length-1];draw(q[0],q[1],false);stage.style.cursor='default'}
+var fin=Q[Q.length-1];
+function showFinal(instant){live.classList.remove('out');live.innerHTML='<span class="ht-f">'+esc(fin[0])+'</span><br><span class="ht-c ht-f">'+esc(fin[1])+'</span>';var f=live.querySelectorAll('.ht-f');
+  if(instant){f.forEach(function(e){e.style.transition='none';e.classList.add('on')});return;}
+  void live.offsetWidth;f[0].classList.add('on');at(900,function(){f[1].classList.add('on')});}
+function finish(){if(done)return;done=true;T.forEach(clearTimeout);showFinal(true);stage.style.cursor='default'}
 h.classList.add('ht-on');var t=300;
-Q.forEach(function(q,i){var a=q[0],b=q[1],last=i===Q.length-1;
-  for(var k=1;k<=a.length;k++)(function(k){at(t+k*CH,function(){draw(a.slice(0,k),null,true)})})(k);
+Q.slice(0,-1).forEach(function(q){var a=q[0],b=q[1];
+  at(t,function(){draw(a,b,0,0)});
+  for(var k=1;k<=a.length;k++)(function(k){at(t+k*CH,function(){draw(a,b,k,0)})})(k);
   t+=a.length*CH+GAP;
-  for(var j=1;j<=b.length;j++)(function(j){at(t+j*CH,function(){draw(a,b.slice(0,j),true)})})(j);
-  t+=b.length*CH;
-  if(last){at(t+600,finish);return;}
-  t+=HOLD;at(t,function(){live.classList.add('out')});t+=FADE;
-  at(t,function(){live.innerHTML='';live.classList.remove('out')});t+=200;});
+  for(var j=1;j<=b.length;j++)(function(j){at(t+j*CH,function(){draw(a,b,a.length,j)})})(j);
+  t+=b.length*CH+HOLD;at(t,function(){live.classList.add('out')});t+=FADE;
+  at(t,function(){live.innerHTML='';live.classList.remove('out')});t+=250;});
+at(t,function(){showFinal(false)});at(t+2000,function(){done=true;stage.style.cursor='default'});
 stage.addEventListener('click',finish);})();
 </script>
 </body>

@@ -19,6 +19,12 @@
 .me-orb .me-ring{position:absolute;inset:0;border-radius:50%;border:2px dashed #2E787A;animation:meSpin 18s linear infinite}
 .me-orb .me-ring::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#B8FF3C;box-shadow:0 0 10px #B8FF3C}
 .me-orb .me-tag{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);white-space:nowrap;font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;background:#F4F7F8;color:#1D2326;padding:4px 8px;box-shadow:0 4px 12px -8px rgba(18,22,26,.5)}
+.me-orb.rect{width:clamp(150px,13vw,190px);aspect-ratio:2/3}
+.me-orb.rect .me-img{border-radius:22px;object-position:50% 50%}
+.me-orb.rect .me-ring{border-radius:30px;animation:none}
+.me-orb.rect .me-ring::after{animation:mePulse 2.4s ease-in-out infinite}
+@keyframes mePulse{50%{box-shadow:0 0 18px #B8FF3C;transform:scale(1.25)}}
+@media (max-width:560px){.me-orb.rect{width:110px}}
 @keyframes meSpin{to{transform:rotate(360deg)}}
 @keyframes meZoom{from{transform:scale(1)}to{transform:scale(1.05)}}
 @media (max-width:560px){.lede-row .lede{max-width:none}.me-orb{width:128px}.me-orb .me-tag{left:auto;right:0;transform:none;font-size:9px}}
@@ -408,10 +414,10 @@
 })();
 </script>
 <script>
-(function(){var shots={"0":{src:"../img/genell-costa-rica.jpg",alt:"Genell smiling on a Costa Rican rainforest trail beside a huge buttressed tree, binoculars around her neck and a field folder in hand.",tag:"I was there \u00b7 Costa Rica"},"1":{src:"../img/genell-la-paz.jpg",alt:"Genell smiling in a wetsuit and life vest on a boat in La Paz before swimming with whale sharks.",tag:"I was there \u00b7 La Paz"},"2":{src:"../img/genell-cattle.jpg",alt:"Genell smiling between two Highland cattle at their feeding rail in a barn.",tag:"I was there \u00b7 Scotland"}};
+(function(){var shots={"0":{src:"../img/genell-costa-rica.jpg",alt:"Genell smiling on a Costa Rican rainforest trail beside a huge buttressed tree, binoculars around her neck and a field folder in hand.",tag:"I was there \u00b7 Costa Rica"},"1":{src:"../img/genell-la-paz.jpg",alt:"Genell smiling in a wetsuit and life vest on a boat in La Paz before swimming with whale sharks.",tag:"I was there \u00b7 La Paz",shape:"rect"},"2":{src:"../img/genell-cattle.jpg",alt:"Genell smiling between two Highland cattle at their feeding rail in a barn.",tag:"I was there \u00b7 Scotland"}};
 var orb=document.querySelector('.me-orb');if(!orb)return;var img=orb.querySelector('.me-img'),tag=orb.querySelector('.me-tag');
 function sync(){var on=document.querySelector('#deck .deck-card:not(.is-off)');var i=on?on.getAttribute('data-i'):null;var s=i&&shots[i];
-if(s){if(img.getAttribute('src')!==s.src){img.src=s.src;img.alt=s.alt}tag.textContent=s.tag;orb.hidden=false;orb.classList.add('on')}else{orb.classList.remove('on');orb.hidden=true}}
+if(s){if(img.getAttribute('src')!==s.src){img.src=s.src;img.alt=s.alt}tag.textContent=s.tag;orb.classList.toggle('rect',s.shape==='rect');orb.hidden=false;orb.classList.add('on')}else{orb.classList.remove('on');orb.hidden=true}}
 var mo=new MutationObserver(sync);document.querySelectorAll('#deck .deck-card').forEach(function(c){mo.observe(c,{attributes:true,attributeFilter:['class']})});sync();})();
 </script>
 </body>

@@ -235,7 +235,7 @@ try{
     // labels
     c.font='500 11px "IBM Plex Mono", ui-monospace, monospace'; c.fillStyle='rgba(255,255,255,.85)';
     c.fillText('air −6 °C, wind and rain',14,24+18); c.fillText('coat surface '+(Math.round(hr.ts*10)/10)+' °C',14,Math.max(top-10,64));
-    c.fillStyle='rgba(244,247,248,.92)'; c.fillText('skin 38 °C',14,sk+16);
+    c.fillStyle='rgba(244,247,248,.92)'; c.fillText('body 38 °C',14,sk+16);
     // scale bar
     var sx=W*.47, sw=W*.17, sy=13; for(var z=0;z<=24;z++){ c.fillStyle=thermal(-15+z*55/24); c.fillRect(sx+z*sw/25,sy,sw/25+1,6); }
     c.fillStyle='rgba(255,255,255,.75)'; c.textAlign='right'; c.fillText('−15°',sx-5,sy+7); c.textAlign='left'; c.fillText('40°',sx+sw+5,sy+7);
@@ -1811,7 +1811,7 @@ try{
   ' float bf=fract(b);',
   ' float ridge=(bf-.5)*2.;',
   ' float groove=.25+.75*smoothstep(0.,.22,bf)*smoothstep(1.,.78,bf);',
-  // barbules: fine texture along barbs
+  // barbules: fine texture along barbs (the color lives here: stacks of air-filled melanin platelets act as a multilayer reflector; modeled here as a single interference film)
   ' float bb=fract((as*1.0+p.y*0.25)*420.);',
   ' float barbule=.82+.18*smoothstep(.0,.5,bb)*smoothstep(1.,.5,bb);',
   ' float rel=clamp(as/max(w,1e-3),0.,1.);',

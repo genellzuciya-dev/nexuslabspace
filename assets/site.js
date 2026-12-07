@@ -509,8 +509,10 @@ function lqBuild(host, svg){
   dialHand.rotation.y=0; dialHand.scale.setScalar(.85); dialPivot.add(dialHand); dialPivot.position.set(0,TOP,DIAL_Z); dialPivot.visible=false; group.add(dialPivot);
   var ANG_SHAPE=165*Math.PI/180, ANG_MARGIN=118*Math.PI/180;
   // repeats scene, u = seconds into the step: hand reaches the dial, turns it from Shape to Margin, then lifts away
-  function dialScene(u){ card2.position.copy(REST); card2.rotation.set(0,0,0); card2.visible=true; card2.scale.setScalar(1); hand.visible=false;
-    var reach=ease(clamp01((u-.6)/1.4)), turn=ease(clamp01((u-2.4)/1.3)), away=ease(clamp01((u-4.2)/1.2));
+  // order: empty right tray, turn the dial to Margin, then place the card, then both rings blink green
+  var PLACE_AT=3.6, LAND=PLACE_AT+1.8;
+  function dialScene(u){ if(u<PLACE_AT){ card2.visible=false; hand.visible=false; } else place(u-PLACE_AT);
+    var reach=ease(clamp01((u-.3)/1.0)), turn=ease(clamp01((u-1.5)/1.1)), away=ease(clamp01((u-2.8)/.8));
     var ang=ANG_SHAPE+(ANG_MARGIN-ANG_SHAPE)*turn; ptrAng=ang; ptrGoal=ang; if(host.lqPtr) host.lqPtr.rotation.y=-ang;
     var nm=turn>.98?'MARGIN':'SHAPE'; if(host.lqRoundName!==nm){ host.lqRoundName=nm; if(host.lqRedraw) host.lqRedraw(); }
     dialPivot.visible=reach>.01&&away<.99; skin2.opacity=Math.min(reach,1-away);
@@ -535,10 +537,13 @@ function lqBuild(host, svg){
   // round selector: 'VENATION' (no match, red blink) or 'MARGIN' (both leaves are finely toothed: match, green)
   var ptrAng=ROUND_ANG, ptrGoal=ROUND_ANG; host.lqRound=function(name){ if(host.lqRoundName===name) return; host.lqRoundName=name; ptrGoal=(name==='MARGIN'?118:name==='SHAPE'?165:62)*Math.PI/180; if(host.lqRedraw) host.lqRedraw(); };
   function lights(t,lt,blinkOn){ var on=lt>=1.8&&lt<6.75; if(host.lqPtr&&host.lqScene!=='repeats'){ ptrAng+=(ptrGoal-ptrAng)*.08; host.lqPtr.rotation.y=-ptrAng; }
+    var match=on&&host.lqRoundName==='MARGIN', b=blinkOn===undefined?(Math.floor((lt-1.8)*3.0)%2===0):blinkOn;
     rings.forEach(function(m,i){ var k;
+      if(i===0){ // challenge card is down: steady green, and it blinks with the right ring on a match
+        k=match?(b?2.4:0):.95+.2*Math.sin(t*1.6); m.color.copy(match&&!b?offC:green); m.emissive.copy(green); m.emissiveIntensity=k; halos[i].color.copy(green).multiplyScalar(match?(b?.9:0):.45); return; }
       if(i===1){ if(!on){ m.emissiveIntensity=0; m.color.copy(offC); halos[i].color.setRGB(0,0,0); return; }
-        if(host.lqRoundName==='MARGIN'){ m.color.copy(green); m.emissive.copy(green); m.emissiveIntensity=2.4; halos[i].color.copy(green).multiplyScalar(.9); return; }
-        var b=blinkOn===undefined?(Math.floor((lt-1.8)*3.0)%2===0):blinkOn; m.color.copy(b?redC:offC); m.emissive.copy(redE); m.emissiveIntensity=b?2.2:0;
+        if(match){ m.color.copy(b?green:offC); m.emissive.copy(green); m.emissiveIntensity=b?2.4:0; halos[i].color.copy(green).multiplyScalar(b?.9:0); return; }
+        m.color.copy(b?redC:offC); m.emissive.copy(redE); m.emissiveIntensity=b?2.2:0;
         halos[i].color.copy(redE).multiplyScalar(b?.75:0); return; }
       k=.85+.25*Math.sin(t*1.6+i*1.3); m.emissiveIntensity=k; halos[i].color.copy(green).multiplyScalar(.45*k); }); }
   // center the model
@@ -571,7 +576,7 @@ function lqBuild(host, svg){
   var visible=true; if('IntersectionObserver' in window) new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(host);
   var t0=performance.now();
   function frame(now){ requestAnimationFrame(frame); if(!visible||(deckCard&&deckCard.classList.contains('is-off'))) return;
-    var t=(now-t0)/1000, lt=t%7; if(host.lqScene==='repeats'){ dialScene(host.lqU||0); lights(t,3); } else { dialPivot.visible=false; place(lt); lights(t,lt); }
+    var t=(now-t0)/1000, lt=t%7; if(host.lqScene==='repeats'){ var u=host.lqU||0; dialScene(u); lights(t,u>=LAND?1.8+(u-LAND):0); } else { dialPivot.visible=false; place(lt); lights(t,lt); }
     if(controls&&now-userAt>4000){ var off=camera.position.clone().sub(controls.target), sp=new THREE.Spherical().setFromVector3(off);
       sp.theta=.38*Math.sin(t*.22); off.setFromSpherical(sp); camera.position.copy(controls.target).add(off); camera.lookAt(controls.target); }
     if(controls) controls.update(); renderer.render(scene,camera); }

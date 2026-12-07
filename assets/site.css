@@ -2621,8 +2621,8 @@ header.top::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height
 .hero{padding-top:clamp(1.5rem,3vw,2.75rem)}
 #hdeck .specimen:not(.sf-sim) .inset{width:clamp(110px,21%,190px)!important}
 /* hummingbird photo: wider, landscape crop so it fills more of the plate without covering the readouts */
-#hdeck .deck-card[data-i="0"] .specimen .inset{width:clamp(170px,32%,300px)!important}
-#hdeck .deck-card[data-i="0"] .specimen .inset img{aspect-ratio:4/3!important;object-position:55% 40%}
+#hdeck .deck-card[data-i="0"] .specimen:not(.sf-sim) .inset{width:clamp(170px,32%,300px)!important}
+#hdeck .deck-card[data-i="0"] .specimen:not(.sf-sim) .inset img{aspect-ratio:4/3!important;object-position:55% 40%}
 
 /* =====================================================================
    Two halves · Full spectrum nacre neon (Nov 22 2026)

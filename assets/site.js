@@ -949,7 +949,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     {who:'LeafQuest',verb:'Targets',say:'LeafQuest keeps the lesson just as narrow: one leaf at a time, and three traits that change across ecosystems: shape, margin, and venation.'},
     {who:'Honeybee',verb:'Signals',bee:1,say:'Her waggle dance sends sound, electric fields, and scent at once. The angle of the run gives direction and its length gives distance.'},
     {who:'LeafQuest',verb:'Signals',say:'On the shape round, a star-shaped leaf and a lance-shaped leaf do not match. The ring blinks red and a wrong tone plays, using tones players already know.'},
-    {who:'Honeybee',verb:'Repeats',bee:1,say:'She repeats short dances until enough followers respond, and they fly out to the source.'},
+    {who:'Honeybee',verb:'Repeats',bee:1,say:'She repeats the waggle run many times, more for a richer source, and the followers who track it fly out to the source.'},
     {who:'LeafQuest',verb:'Repeats',say:'The player turns the dial to the next trait, margin. Both leaves have finely toothed edges, so the ring lights green, a correct tone plays, and the lesson sticks.'}];
   var B=[0,9,17,26,34,43,51], END=54;
   var capEl=box.querySelector('.sf-cap'), beatEls=[].slice.call(box.querySelectorAll('.sf-beats i')), flashEl=document.getElementById('lqb-flash'), verbEl=document.getElementById('lqb-verb'), sayEl=document.getElementById('lqb-say'), whoEl=document.getElementById('lqb-who'), tagEl=document.getElementById('lqb-tag'), roEl=document.getElementById('lqb-ro'), slider=document.getElementById('lqb-t'), cardsEl=document.getElementById('lqb-cards');

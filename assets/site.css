@@ -789,10 +789,10 @@ footer{border-top:1px solid var(--rule);padding-block:2rem}
 .sf-who{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#9fd8cc}
 .sf-cap #sf-say{flex-basis:100%}
 #sf-say span{color:rgba(232,238,233,.62);transition:color .35s ease}
-#sf-say span.lit{color:var(--beat-text,#9fd8cc)}
+#sf-say span.lit{color:#B8FF3C;text-shadow:0 0 12px rgba(184,255,60,.35)}
 .lqb-cap #lqb-say{flex-basis:100%}
 #lqb-say span{color:rgba(232,238,233,.62);transition:color .35s ease}
-#lqb-say span.lit{color:var(--beat-text,#9fd8cc)}
+#lqb-say span.lit{color:#B8FF3C;text-shadow:0 0 12px rgba(184,255,60,.35)}
 .sf-beats i[data-v=Targets].on{background:#c0661c;border-color:#c0661c;color:#1a1208}
 .sf-beats i[data-v=Signals].on{background:#f0b828;border-color:#f0b828;color:#1a1208}
 .sf-beats i[data-v=Repeats].on{background:#fff27a;border-color:#fff27a;color:#1a1208}
@@ -842,7 +842,7 @@ footer{border-top:1px solid var(--rule);padding-block:2rem}
 #dfs-sim .sf-inset canvas{background:#0d2a2a}
 #dfs-sim .tag{color:#cfe0f0}
 #dfs-say span{color:rgba(232,238,233,.62);transition:color .35s ease}
-#dfs-say span.lit{color:var(--beat-text,#9fd8cc)}
+#dfs-say span.lit{color:#B8FF3C;text-shadow:0 0 12px rgba(184,255,60,.35)}
 .dfs-cap #dfs-say{flex-basis:100%}
 .sf-beats i[data-v=Senses].on{background:#c0661c;border-color:#c0661c;color:#1a1208}
 .sf-beats i[data-v=Shifts].on{background:#f0b828;border-color:#f0b828;color:#1a1208}
@@ -852,7 +852,7 @@ footer{border-top:1px solid var(--rule);padding-block:2rem}
 #dsb-sim .sf-inset canvas{background:#2a1d0e}
 #dsb-sim .tag{color:#cfe0f0}
 #dsb-say span{color:rgba(232,238,233,.62);transition:color .35s ease}
-#dsb-say span.lit{color:var(--beat-text,#9fd8cc)}
+#dsb-say span.lit{color:#B8FF3C;text-shadow:0 0 12px rgba(184,255,60,.35)}
 .dsb-cap #dsb-say{flex-basis:100%}
 .sf-beats i[data-v=Starts].on{background:#c0661c;border-color:#c0661c;color:#1a1208}
 .sf-beats i[data-v=Spreads].on{background:#f0b828;border-color:#f0b828;color:#1a1208}
@@ -862,7 +862,7 @@ footer{border-top:1px solid var(--rule);padding-block:2rem}
 #unb-sim .sf-inset canvas{background:#1c130b}
 #unb-sim .tag{color:#cfe3dc}
 #unb-say span{color:rgba(232,238,233,.62);transition:color .35s ease}
-#unb-say span.lit{color:var(--beat-text,#9fd8cc)}
+#unb-say span.lit{color:#B8FF3C;text-shadow:0 0 12px rgba(184,255,60,.35)}
 .unb-cap #unb-say{flex-basis:100%}
 .sf-beats i[data-v=Connects].on{background:#c0661c;border-color:#c0661c;color:#1a1208}
 .sf-beats i[data-v=Moves].on{background:#f0b828;border-color:#f0b828;color:#1a1208}

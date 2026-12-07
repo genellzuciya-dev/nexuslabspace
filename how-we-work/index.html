@@ -26,6 +26,31 @@
 </header>
 <main id="top">
 <style>
+.op-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:720px!important}
+.op-q{pointer-events:none;opacity:0;transition:opacity .4s .5s}
+.op-oy[aria-pressed="true"] .op-q{opacity:1}
+.op-ghosts circle{fill:url(#pearlSheen);stroke:#2E787A;stroke-width:1;opacity:0;transform-box:view-box;transform-origin:160.1px 227.7px}
+.op-oy[aria-pressed="true"] .op-ghosts circle{animation:opGhost 3.6s ease-in-out infinite}
+.op-ghosts .g1{--gx:-50px;--gy:-55px}.op-ghosts .g2{--gx:42px;--gy:-70px;animation-delay:-.9s!important}.op-ghosts .g3{--gx:70px;--gy:-20px;animation-delay:-1.8s!important}.op-ghosts .g4{--gx:-62px;--gy:-8px;animation-delay:-2.7s!important}
+@keyframes opGhost{0%{opacity:0;transform:translate(0,0) scale(.6)}35%{opacity:.85}60%{opacity:.55;transform:translate(var(--gx),var(--gy)) scale(1)}100%{opacity:0;transform:translate(0,0) scale(.6)}}
+.op-ring{fill:none;stroke:#7fd400;stroke-width:2.4;opacity:0;transform-box:view-box;transform-origin:160.1px 227.7px}
+.op-oy[aria-pressed="true"] .op-ring{animation:opRing 2.8s ease-out infinite}
+.op-ring.r2{stroke:#2E787A;animation-delay:-.93s!important}.op-ring.r3{stroke:#E4532C;animation-delay:-1.86s!important}
+@keyframes opRing{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(3.2)}}
+.op-wave{fill:none;stroke:#2E787A;stroke-width:2;stroke-linecap:round;stroke-dasharray:4 6;opacity:.85}
+.op-oy[aria-pressed="true"] .op-wave{animation:opWave 1.6s linear infinite}
+.op-wave.w2{stroke:#7fd400;opacity:.8;animation-direction:reverse!important}
+@keyframes opWave{to{stroke-dashoffset:-40}}
+.op-sparks circle{fill:#B8FF3C;stroke:#2E787A;stroke-width:.6;opacity:0}
+.op-oy[aria-pressed="true"] .op-sparks circle{animation:opSpark 2.2s ease-in-out infinite}
+.op-sparks circle:nth-child(2){animation-delay:-.4s!important}.op-sparks circle:nth-child(3){animation-delay:-.9s!important}.op-sparks circle:nth-child(4){animation-delay:-1.3s!important}.op-sparks circle:nth-child(5){animation-delay:-1.7s!important}
+@keyframes opSpark{0%,100%{opacity:0}50%{opacity:1}}
+.op-oy[data-k="call"][aria-pressed="true"] .op-pearl{animation:opFlicker 3.6s ease-in-out infinite}
+@keyframes opFlicker{0%,100%{opacity:1}30%{opacity:.55}45%{opacity:1}70%{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.op-q *{animation:none!important}.op-ghosts circle{opacity:.35}}
+</style>
+
+<style>
 /* hero carousel */
 .hc-hero{padding-block:clamp(1.6rem,3vw,2.6rem) clamp(1.6rem,3vw,2.4rem)}
 .hc-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1rem,4vw,3.5rem);align-items:end;margin-bottom:clamp(1rem,2.2vw,1.6rem)}
@@ -316,15 +341,6 @@
               <ellipse cx="153.1" cy="220.7" rx="5.5" ry="3.5" fill="#fff" opacity=".85"/>
             </g></g><g class="op-top"><use href="#oyTopShape"/></g></svg>
           <span class="op-name">Talks and workshops</span>
-        </button><button type="button" class="op-oy" data-k="hikes" aria-pressed="false" aria-controls="op-hikes">
-          <svg viewBox="30 20 290 270" aria-hidden="true"><use class="op-bot" href="#oyBotShape"/><g class="op-pearl"><circle class="oy-glow" cx="160.1" cy="227.7" r="40" fill="url(#pearlGlow)"/>
-            <g class="oy-pearl">
-              <circle cx="160.1" cy="227.7" r="20" fill="url(#pearlBase)"/>
-              <circle class="oy-sheen" cx="160.1" cy="227.7" r="20" fill="url(#pearlSheen)"/>
-              <circle cx="160.1" cy="227.7" r="20" fill="none" stroke="var(--accent)" stroke-width="1.1"/>
-              <ellipse cx="153.1" cy="220.7" rx="5.5" ry="3.5" fill="#fff" opacity=".85"/>
-            </g></g><g class="op-top"><use href="#oyTopShape"/></g></svg>
-          <span class="op-name">Guided nature hikes</span>
         </button><button type="button" class="op-oy" data-k="call" aria-pressed="false" aria-controls="op-call">
           <svg viewBox="30 20 290 270" aria-hidden="true"><use class="op-bot" href="#oyBotShape"/><g class="op-pearl"><circle class="oy-glow" cx="160.1" cy="227.7" r="40" fill="url(#pearlGlow)"/>
             <g class="oy-pearl">
@@ -332,10 +348,15 @@
               <circle class="oy-sheen" cx="160.1" cy="227.7" r="20" fill="url(#pearlSheen)"/>
               <circle cx="160.1" cy="227.7" r="20" fill="none" stroke="var(--accent)" stroke-width="1.1"/>
               <ellipse cx="153.1" cy="220.7" rx="5.5" ry="3.5" fill="#fff" opacity=".85"/>
-            </g></g><g class="op-top"><use href="#oyTopShape"/></g></svg>
-          <span class="op-name">Held in Superposition calls</span>
+            </g></g><g class="op-top"><use href="#oyTopShape"/></g><g class="op-q" aria-hidden="true">
+            <g class="op-ghosts"><circle cx="160.1" cy="227.7" r="17" class="g1"/><circle cx="160.1" cy="227.7" r="17" class="g2"/><circle cx="160.1" cy="227.7" r="17" class="g3"/><circle cx="160.1" cy="227.7" r="17" class="g4"/></g>
+            <circle class="op-ring r1" cx="160.1" cy="227.7" r="24"/><circle class="op-ring r2" cx="160.1" cy="227.7" r="24"/><circle class="op-ring r3" cx="160.1" cy="227.7" r="24"/>
+            <path class="op-wave" d="M120 200 C135 170 150 230 165 190 S195 160 210 185"/><path class="op-wave w2" d="M110 215 C130 185 150 245 170 205 S205 175 225 200"/>
+            <g class="op-sparks"><circle cx="130" cy="170" r="2.2"/><circle cx="196" cy="160" r="1.8"/><circle cx="210" cy="205" r="2"/><circle cx="118" cy="205" r="1.6"/><circle cx="175" cy="140" r="2.4"/></g>
+          </g></svg>
+          <span class="op-name">One-on-one superpositioning calls</span>
         </button></div>
-    <div class="op-details" aria-live="polite"><p class="op-hint">Three ways to explore with me without a project: talks and workshops, guided nature hikes and one-on-one calls.</p><div class="op-detail" id="op-talks" data-k="talks" hidden><div class="op-dh"><h3>Talks and workshops</h3></div><p class="op-for"><b>For</b> schools · companies and teams · nature centers · conferences</p><p>The same process, compressed into a session. I frame the question with your group, then we ask nature together and explore it hands-on, as a presentation or a hands-on workshop. For all ages.</p><ol class="op-steps"><li><span>01</span>Frame the question</li><li><span>02</span>Ask nature together</li><li><span>03</span>Experience it</li></ol><p class="op-cta"><a class="btn btn-primary" href="../contact/">Ask about a talk</a></p></div><div class="op-detail" id="op-hikes" data-k="hikes" hidden><div class="op-dh"><h3>Guided nature hikes</h3><span class="op-soon">In development</span></div><p>We follow your curiosity and learn from nature&rsquo;s examples in your own backyard and beyond, often exploring several of nature&rsquo;s functions in one walk.</p><p class="op-cta"><a class="btn btn-primary" href="mailto:info@nexuslabspace.com?subject=Guided%20nature%20hikes">Tell me when hikes open</a></p></div><div class="op-detail" id="op-call" data-k="call" hidden><div class="op-dh"><h3>Held in Superposition calls</h3></div><p class="op-for"><b>60 minutes</b> · written follow-up in 1 to 2 weeks · for anyone curious, teams and founders</p><p>Bring the questions you&rsquo;re holding about an idea, a product or a system. On the call I answer what I can right away. Then I keep your questions open for one to two weeks, the way a quantum system holds several possible states before it&rsquo;s measured, and send you a written follow-up with both my first answers and my considered ones.</p><ol class="op-steps"><li><span>01</span>A 60-minute call</li><li><span>02</span>I hold your questions</li><li><span>03</span>Your written follow-up</li></ol><p class="op-cta"><a class="btn btn-primary" href="mailto:info@nexuslabspace.com?subject=Held%20in%20Superposition%20call">Book a call</a></p></div></div>
+    <div class="op-details" aria-live="polite"><p class="op-hint">Two ways to explore with me without a project: talks and workshops, and one-on-one superpositioning calls.</p><div class="op-detail" id="op-talks" data-k="talks" hidden><div class="op-dh"><h3>Talks and workshops</h3></div><p class="op-for"><b>For</b> schools · companies and teams · nature centers · conferences</p><p>The same process, compressed into a session. I frame the question with your group, then we ask nature together and explore it hands-on, as a presentation or a hands-on workshop. For all ages.</p><ol class="op-steps"><li><span>01</span>Frame the question</li><li><span>02</span>Ask nature together</li><li><span>03</span>Experience it</li></ol><p class="op-cta"><a class="btn btn-primary" href="../contact/">Ask about a talk</a></p></div><div class="op-detail" id="op-call" data-k="call" hidden><div class="op-dh"><h3>One-on-one superpositioning calls</h3></div><p class="op-for"><b>60 minutes</b> · written follow-up in 1 to 2 weeks · for anyone curious, teams and founders</p><p>Bring the questions you&rsquo;re holding about an idea, a product or a system. On the call I answer what I can right away. Then I keep your questions open for one to two weeks, the way a quantum system holds several possible states before it&rsquo;s measured, and send you a written follow-up with both my first answers and my considered ones.</p><ol class="op-steps"><li><span>01</span>A 60-minute call</li><li><span>02</span>I hold your questions</li><li><span>03</span>Your written follow-up</li></ol><p class="op-cta"><a class="btn btn-primary" href="mailto:info@nexuslabspace.com?subject=One-on-one%20superpositioning%20call">Book a call</a></p></div></div>
   </div>
 </section>
 

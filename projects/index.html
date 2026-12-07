@@ -30,6 +30,17 @@
 @media (max-width:560px){.lede-row .lede{max-width:none}.me-orb{width:128px}.me-orb .me-tag{left:auto;right:0;transform:none;font-size:9px}}
 @media (prefers-reduced-motion:reduce){.me-orb .me-ring,.me-orb .me-img{animation:none}}
 </style>
+<style>
+.pj-switch{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(18,22,26,.14);box-shadow:0 8px 20px -14px rgba(18,22,26,.45);margin-bottom:.4rem}
+.pj-switch button{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;padding:.6rem 1rem;border-radius:999px;border:0;background:transparent;color:#3B454A;cursor:pointer;transition:background .2s,color .2s}
+.pj-switch button:hover{color:#12161A}
+.pj-switch button[aria-selected="true"]{background:#12161A;color:#B8FF3C}
+.pj-view[hidden]{display:none!important}
+.proj-band{border-top:0!important}
+.lede-col{flex:1 1 0;min-width:0}.lede-col .lede{max-width:26ch}
+.pj-go{margin:1.1rem 0 0}.pj-to{white-space:nowrap}.pj-switch{width:max-content;max-width:100%}
+@media (max-width:420px){.pj-switch button{padding:.55rem .7rem;font-size:11px;letter-spacing:.08em}}
+</style>
 </head>
 <body>
 
@@ -138,20 +149,20 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ab-wc"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="38"/></filter></svg>
 
 
-  <div class="hero-band">
+  <div class="hero-band pj-view" id="insights" data-view="insights">
   <canvas id="nlsCanvas" aria-hidden="true"></canvas>
   <div class="wrap hero">
     <div class="hero-grid">
         <div>
-          <span class="label">In-field insights</span>
+          <div class="pj-switch" role="tablist" aria-label="Choose a view"><button type="button" role="tab" data-view="insights" aria-selected="true">In-field insights</button><button type="button" role="tab" data-view="applied" aria-selected="false">Applied projects</button></div>
           <h1>Living systems already solved it.</h1>
-          <div class="lede-row"><p class="lede">My field notes from nature: what I observed, how it works, and the strategy I took away. Below, see the projects where I&rsquo;ve applied it.</p>
+          <div class="lede-row"><div class="lede-col"><p class="lede">My field notes from nature: what I observed, how it works, and the strategies I learned.</p><p class="pj-go"><button type="button" class="btn btn-primary pj-to" data-view="applied">Applied projects</button></p></div>
           <figure class="me-orb" aria-label="Genell in the field" hidden><span class="me-ring" aria-hidden="true"></span><img class="me-img" src="../img/genell-cattle.jpg" alt="Genell smiling between two Highland cattle at their feeding rail in a barn." data-shot="2"><figcaption class="me-tag">Scotland</figcaption></figure></div>
           <div class="hp ni" id="ni">
             <p class="hp-sub">Biomimicry in the field · what I learned from nature</p>
             <div class="hp-list ni-list"><button type="button" class="hp-item ni-item" data-i="0" data-thumb="../img/hummingbird.jpg" aria-pressed="false" style="--lc:#3E8BFF"><span class="hp-th"><img src="../img/hummingbird.jpg" alt="" loading="lazy"></span><span class="hp-tx"><b>Hummingbird</b><em>Structural color</em></span><i class="hp-lens">Light</i></button><button type="button" class="hp-item ni-item" data-i="1" data-thumb="../img/whaleshark-poster.jpg" aria-pressed="false" style="--lc:#B8FF3C"><span class="hp-th"><img src="../img/whaleshark-poster.jpg" alt="" loading="lazy"></span><span class="hp-tx"><b>Whale shark</b><em>Filter feeding</em></span><i class="hp-lens">Systems</i></button><button type="button" class="hp-item ni-item" data-i="2" data-thumb="../img/cattle-field.jpg" aria-pressed="false" style="--lc:#FFB23E"><span class="hp-th"><img src="../img/cattle-field.jpg" alt="" loading="lazy"></span><span class="hp-tx"><b>Highland cattle</b><em>Insulation</em></span><i class="hp-lens">Energy</i></button></div>
           </div>
-          <div class="actions"><a class="btn btn-primary" href="#projects">See the applied projects</a></div>
+          
         </div>
         <div class="deck hdeck" id="deck" aria-roledescription="carousel" aria-label="In-field insights from nature"><div class="hd-heads" aria-live="polite"></div>
       <figure class="plate deck-card" data-i="0" aria-label="Slide 1 of 3: Example from nature, Hummingbird"><header class="sf-head"><h3>Materials</h3><h4>Bioinspiration from <em>HUMMINGBIRD</em></h4><small>Example from nature</small></header>
@@ -225,14 +236,14 @@
     </div>
   </div>
   </div>
-<section class="proj-band ab-paper" id="projects" aria-labelledby="ap-h">
+<section class="proj-band ab-paper pj-view" id="projects" data-view="applied" aria-labelledby="ap-h" hidden>
   <span class="wc wc-teal" style="width:420px;height:360px;left:-120px;top:40px"></span>
   <span class="wc wc-coral" style="width:320px;height:280px;right:-80px;bottom:-40px"></span>
   <div class="wrap hero">
     <div class="hero-grid">
       <div>
         
-          <span class="label">Applied projects</span>
+          <div class="pj-switch" role="tablist" aria-label="Choose a view"><button type="button" role="tab" data-view="insights" aria-selected="false">In-field insights</button><button type="button" role="tab" data-view="applied" aria-selected="true">Applied projects</button></div>
           <h2 class="ap-h" id="ap-h">I help you build it.</h2>
         <p class="lede">Four projects where I&rsquo;ve put nature&rsquo;s strategies to work, from concept to working prototype. Looking for tools you can use today? See the <a href="../field-kit/">Field Kits</a>.</p>
           <div class="hp" id="hp">
@@ -419,6 +430,15 @@ var orb=document.querySelector('.me-orb');if(!orb)return;var img=orb.querySelect
 function sync(){var on=document.querySelector('#deck .deck-card:not(.is-off)');var i=on?on.getAttribute('data-i'):null;var s=i&&shots[i];
 if(s){if(img.getAttribute('src')!==s.src){img.src=s.src;img.alt=s.alt}tag.textContent=s.tag;orb.classList.toggle('rect',s.shape==='rect');orb.hidden=false;orb.classList.add('on')}else{orb.classList.remove('on');orb.hidden=true}}
 var mo=new MutationObserver(sync);document.querySelectorAll('#deck .deck-card').forEach(function(c){mo.observe(c,{attributes:true,attributeFilter:['class']})});sync();})();
+</script>
+<script>
+(function(){var views=[].slice.call(document.querySelectorAll('.pj-view'));if(views.length<2)return;
+function show(v,scroll){views.forEach(function(el){el.hidden=el.dataset.view!==v});document.querySelectorAll('.pj-switch button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===v?'true':'false')});
+window.dispatchEvent(new Event('resize'));if(scroll){var el=document.querySelector('.pj-view[data-view="'+v+'"]');var top=el.getBoundingClientRect().top+scrollY-90;if(scrollY>top)window.scrollTo({top:Math.max(0,top),behavior:'smooth'})}}
+document.querySelectorAll('.pj-switch button,.pj-to').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view,true);history.replaceState(null,'',b.dataset.view==='applied'?'#projects':location.pathname)})});
+function fromHash(){var h=location.hash;if(h==='#projects'||h==='#applied'||/^#slide-/.test(h))show('applied');else if(/^#insight-/.test(h)||h==='#insights')show('insights')}
+fromHash();window.addEventListener('hashchange',fromHash);
+document.querySelectorAll('a[href="#projects"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show('applied',true);history.replaceState(null,'','#projects')})});})();
 </script>
 </body>
 </html>

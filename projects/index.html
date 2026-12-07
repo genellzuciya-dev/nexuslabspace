@@ -42,6 +42,11 @@
 @media (max-width:420px){.pj-switch button{padding:.55rem .7rem;font-size:11px;letter-spacing:.08em}}
 </style>
 <style>.cs-demo{margin:1rem 0 1.4rem}.cs-demo video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#12191B}.cs-demo figcaption{margin-top:.4rem;font-size:.85rem;color:#4a5358}</style>
+<style>
+#insights.ab-paper{background-color:#F4F7F8!important;background-image:linear-gradient(rgba(46,120,122,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(46,120,122,.10) 1px,transparent 1px)!important;background-size:22px 22px!important}
+#insights #nlsCanvas{display:none}
+#insights .hero h1{font-family:Fraunces,Georgia,"Times New Roman",serif!important;font-weight:400!important;text-transform:none!important;letter-spacing:-.022em!important;line-height:1.02!important;color:#1D2326!important;font-size:clamp(2.2rem,1.4rem + 2.6vw,3.6rem)!important;margin:.6rem 0 1.2rem!important}
+</style>
 </head>
 <body>
 
@@ -150,7 +155,9 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ab-wc"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="38"/></filter></svg>
 
 
-  <div class="hero-band pj-view" id="insights" data-view="insights">
+  <div class="hero-band ab-paper pj-view" id="insights" data-view="insights">
+  <span class="wc wc-teal" style="width:420px;height:360px;left:-120px;top:40px"></span>
+  <span class="wc wc-coral" style="width:320px;height:280px;right:-80px;bottom:-40px"></span>
   <canvas id="nlsCanvas" aria-hidden="true"></canvas>
   <div class="wrap hero">
     <div class="hero-grid">

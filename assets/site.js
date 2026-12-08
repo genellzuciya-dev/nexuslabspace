@@ -570,13 +570,17 @@ function lqBuild(host, svg){
     controls.minPolarAngle=.35; controls.maxPolarAngle=1.25; controls.target.set(0,.05,.05); controls.autoRotate=false; controls.update(); var userAt=-1e9; controls.addEventListener('start',function(){userAt=performance.now();}); }
   else camera.lookAt(0,.1,0);
 
+  var hz=host.id==='lq3d-hero'?1:0, lastR=null;
+  function heroView(){ var r=lastR; if(!r) return; // device sits in the left part of the frame during the story; during the opening preview (hz=1) it fills the frame, centered
+    var wide=r.width>400, ox=(wide?r.width*.2:0)*(1-hz), oy=(wide?r.height*.08:r.height*.12)*(1-hz)+r.height*.05*hz;
+    camera.zoom=1+hz*(wide?.72:0); camera.setViewOffset(r.width,r.height,ox,oy,r.width,r.height); camera.updateProjectionMatrix(); }
   function size(){ var r=host.getBoundingClientRect(); if(!r.width) return; renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height;
-    camera.fov=r.width<480?40:32; if(host.id==='lq3d-hero'){ // device sits in the left part of the frame, above the caption, clear of the bee view at top right
-      if(r.width>400) camera.setViewOffset(r.width,r.height,r.width*.2,r.height*.08,r.width,r.height); else camera.setViewOffset(r.width,r.height,0,r.height*.12,r.width,r.height); } camera.updateProjectionMatrix(); }
+    camera.fov=r.width<480?40:32; if(host.id==='lq3d-hero'){ lastR=r; heroView(); return; } camera.updateProjectionMatrix(); }
   size(); if('ResizeObserver' in window) new ResizeObserver(function(){size();if(reduce)renderer.render(scene,camera);}).observe(host);
   var visible=true; if('IntersectionObserver' in window) new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(host);
   var t0=performance.now();
   function frame(now){ requestAnimationFrame(frame); if(!visible||(deckCard&&deckCard.classList.contains('is-off'))) return;
+    if(host.id==='lq3d-hero'){ var hzT=host.closest('.nl-pre')?1:0; if(Math.abs(hzT-hz)>.002){ hz+=(hzT-hz)*.05; heroView(); } }
     var t=(now-t0)/1000, lt=t%7; if(host.lqScene==='repeats'){ var u=host.lqU||0; dialScene(u); lights(t,u>=LAND?1.8+(u-LAND):0); } else { dialPivot.visible=false; place(lt); lights(t,lt); }
     if(controls&&now-userAt>4000){ var off=camera.position.clone().sub(controls.target), sp=new THREE.Spherical().setFromVector3(off);
       sp.theta=.38*Math.sin(t*.22); off.setFromSpherical(sp); camera.position.copy(controls.target).add(off); camera.lookAt(controls.target); }

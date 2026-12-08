@@ -30,6 +30,8 @@
 @keyframes meZoom{from{transform:scale(1)}to{transform:scale(1.05)}}
 @media (max-width:560px){.lede-row .lede{max-width:none}.me-orb{width:128px}.me-orb .me-tag{left:auto;right:0;transform:none;font-size:9px}}
 @media (prefers-reduced-motion:reduce){.me-orb .me-ring,.me-orb .me-img{animation:none}}
+#unb-sim .un-clips video.un-scan{left:0!important;top:0!important;right:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:30% 50%!important}
+#unb-sim.un-pre .sf-inset{opacity:0;transition:opacity .4s}
 </style>
 <style>
 .pj-switch{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(18,22,26,.14);box-shadow:0 8px 20px -14px rgba(18,22,26,.45);margin-bottom:.4rem}
@@ -185,9 +187,9 @@
         <header class="sf-head"><h3>Collaborative Civic Planning</h3><h4>Bioinspiration from <em>FAIRY CIRCLES</em></h4><p><i>Stipagrostis</i> grasslands of the Namib Desert</p><small>Grass and bare sand self-organize into evenly spaced circles</small></header>
         <div class="specimen sim sf-sim un-sim" id="unb-sim">
           <div class="un-clips" id="unb-clips" aria-label="Screen recordings of the Urban Nexus platform: the civic planner workspace and the community chatbot.">
-            <video class="on" data-step="1" src="../img/un-clip-planner.mp4" poster="../img/un-clip-planner.jpg" muted playsinline preload="metadata"></video>
-            <video data-step="3" src="../img/un-clip-lenses.mp4" poster="../img/un-clip-lenses.jpg" muted playsinline preload="metadata"></video>
-            <video data-step="5" src="../img/un-clip-chatbot.mp4" poster="../img/un-clip-chatbot.jpg" muted playsinline preload="metadata"></video>
+            <video class="on un-scan" data-step="0" src="../img/un-clip-scan.mp4" poster="../img/un-clip-scan.jpg" muted playsinline preload="auto"></video><video data-step="2" src="../img/un-clip-planner.mp4" poster="../img/un-clip-planner.jpg" muted playsinline preload="metadata"></video>
+            <video data-step="4" src="../img/un-clip-lenses.mp4" poster="../img/un-clip-lenses.jpg" muted playsinline preload="metadata"></video>
+            <video data-step="6" src="../img/un-clip-chatbot.mp4" poster="../img/un-clip-chatbot.jpg" muted playsinline preload="metadata"></video>
           </div>
           <span class="tag"><i></i><span id="unb-tag">04a · Namib fairy circles · modeled</span></span>
           <figure class="inset sf-inset"><canvas id="unb-fun" aria-hidden="true"></canvas><span>04a · Fairy circles</span></figure>
@@ -196,7 +198,7 @@
         </div>
         <div class="control sf-ctl">
           <label for="unb-t">Story</label>
-          <input id="unb-t" type="range" min="0" max="54" step=".1" value="0">
+          <input id="unb-t" type="range" min="0" max="59" step=".1" value="0">
           <span id="unb-ro">Fairy circles · organizes</span>
           <button type="button" class="sf-pause" id="unb-pause" aria-pressed="false" aria-label="Pause the story"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="ic-pause" d="M3 2v8M9 2v8"/><path class="ic-play" d="M3 2l7 4-7 4z"/></svg></button>
         </div>
@@ -400,7 +402,7 @@
 <div class="cur" id="cur" aria-hidden="true"></div><div class="cur-ring" id="curRing" aria-hidden="true"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="../assets/site.js?v=20261208b"></script>
+<script src="../assets/site.js?v=20261208c"></script>
 <script>
 (function(){var views=[].slice.call(document.querySelectorAll('.pj-view'));if(views.length<2)return;
 function show(v,scroll){views.forEach(function(el){el.hidden=el.dataset.view!==v});document.querySelectorAll('.pj-switch button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===v?'true':'false')});

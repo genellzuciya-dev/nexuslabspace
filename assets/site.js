@@ -1094,15 +1094,16 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     if(mv>0){ c.strokeStyle='rgba(184,255,60,.9)'; c.lineWidth=Math.max(2,s*.3); c.strokeRect(lx,ly+3*s*1.9,s*1.1,s*1.1); c.fillStyle='rgba(220,235,230,.85)'; c.fillText('Resources thin',lx+s*1.6,ly+3*s*1.9+s*.95); }
     if(rs>0){ c.strokeStyle='rgba(159,232,255,.9)'; c.beginPath(); c.arc(lx+s*.55,ly+4*s*1.9+s*.55,s*.55,0,7); c.stroke(); c.fillStyle='rgba(220,235,230,.85)'; c.fillText('Resident input',lx+s*1.6,ly+4*s*1.9+s*.95); }
     c.fillStyle='rgba(159,216,204,.7)'; c.fillText('Block groups (stylized)',lx,ly-s*1.6); }
-  var BEAT={Organizes:'#DFA387',Shares:'#5FC9C0',Responds:'#B8FF3C'}, BEATTXT={Organizes:'#FF8A78',Shares:'#5FC9C0',Responds:'#B8FF3C'};
+  var BEAT={Preview:'#B8FF3C',Organizes:'#DFA387',Shares:'#5FC9C0',Responds:'#B8FF3C'}, BEATTXT={Preview:'#B8FF3C',Organizes:'#FF8A78',Shares:'#5FC9C0',Responds:'#B8FF3C'};
   var STEPS=[
+    {who:'Urban Nexus',verb:'Preview',say:'Urban Nexus sweeps across Albuquerque and stacks real public data for each of its 376 block groups.'},
     {who:'Fairy circles',verb:'Organizes',fun:1,say:'In the Namib Desert, grass and bare sand self-organize into a repeating pattern: bare circles about 10 m apart, most with six neighbors.'},
     {who:'Urban Nexus',verb:'Organizes',say:'Urban Nexus organizes environmental, economic, and community data for all 376 block groups in Albuquerque into one shared frame.'},
     {who:'Fairy circles',verb:'Shares',fun:1,say:'Grasses at the edge extend their roots into the bare center, where the sand holds moisture as a reservoir for the surrounding grass.'},
     {who:'Urban Nexus',verb:'Shares',say:'Civic planners switch between economic, ecology, and life-centered lenses to see where shared resources are thin, block by block. It does not rank places or suggest what to build.'},
     {who:'Fairy circles',verb:'Responds',fun:1,say:'The pattern follows the rain. Less rain widens the gaps and more rain closes them, so no clump sits closer to the water than its neighbors.'},
     {who:'Urban Nexus',verb:'Responds',say:'A community chatbot, now in development, answers residents only from verified data about their city, and what they ask feeds back to planners.'}];
-  var B=[0,9,17,26,34,43,51], END=54;
+  var B=[0,5,14,22,31,39,48,56], END=59;
   var capEl=box.querySelector('.sf-cap'), beatEls=[].slice.call(box.querySelectorAll('.sf-beats i')), flashEl=document.getElementById('unb-flash'), verbEl=document.getElementById('unb-verb'), sayEl=document.getElementById('unb-say'), whoEl=document.getElementById('unb-who'), tagEl=document.getElementById('unb-tag'), roEl=document.getElementById('unb-ro'), slider=document.getElementById('unb-t');
   var T=0, lastUser=-1e9, shown=-1, full=null, words=[], litN=-1, paused=false;
   function stepAt(T){ for(var i=B.length-2;i>=0;i--) if(T>=B[i]) return i; return 0; }
@@ -1112,10 +1113,10 @@ lqBuild(document.getElementById('lq3d-hero'), null);
       if(flashEl&&!reduce){ flashEl.textContent=st.verb; flashEl.style.color=tcol; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); }
       sayEl.textContent=''; var ws=st.say.split(' '); words=ws.map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<ws.length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; roEl.textContent=st.who+' · '+st.verb.toLowerCase(); }
     var span=(B[i+1]||END)-B[i], f=clamp((T-B[i])/(span*.8)), n=Math.min(words.length,Math.floor(f*words.length+.0001)+(f>0?1:0)); if(n!==litN){ litN=n; words.forEach(function(e,k){ e.classList.toggle('lit',k<n); }); }
-    var isFull=!!st.fun&&!(T>(B[i+1]||END)-.6); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'04a · Namib fairy circles · modeled':(i===5?'04b · Urban Nexus · community chatbot · screen recording':'04b · Urban Nexus · civic planner · screen recording'); }
-    var cn=clamp(T/8), mv=clamp((T-17)/8)*(T<34?1:clamp(1-(T-34)/4)), rs=clamp((T-34)/8); fairy(cn,mv,rs,t);
+    var isFull=!!st.fun&&!(T>(B[i+1]||END)-.6); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'04a · Namib fairy circles · modeled':(i===0?'04b · Urban Nexus · city scan · sizzle reel':i===6?'04b · Urban Nexus · community chatbot · screen recording':'04b · Urban Nexus · civic planner · screen recording'); }
+    var cn=clamp((T-5)/8), mv=clamp((T-22)/8)*(T<39?1:clamp(1-(T-39)/4)), rs=clamp((T-39)/8); fairy(cn,mv,rs,t);
     // platform footage for the Urban Nexus steps
-    var ci=isFull?Math.min(i+1,5):i; if(ci%2===0) ci=Math.max(1,ci-1); var want=null; clips.forEach(function(v){ if(+v.getAttribute('data-step')===ci) want=v; });
+    box.classList.toggle('un-pre',i===0); var ci; if(i===0) ci=0; else { var j=i-1; ci=isFull?Math.min(j+1,5):j; if(ci%2===0) ci=Math.max(1,ci-1); ci+=1; } var want=null; clips.forEach(function(v){ if(+v.getAttribute('data-step')===ci) want=v; });
     if(want!==clipOn){ clips.forEach(function(v){ v.classList.toggle('on',v===want); if(v!==want) v.pause(); }); if(want) want._key=null; clipOn=want; }
     // play each clip once per step; seek only when the step starts or the visitor scrubs, and hold the last frame at the end
     if(want&&!isFull&&!reduce){ var dur=want.duration||9, target=Math.min(Math.max(0,T-B[i]),dur-.05), key=i+':'+Math.round(lastUser);
@@ -1137,7 +1138,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
   var pb=document.getElementById('unb-pause'), deckPause=card&&card.closest('.deck')&&card.closest('.deck').querySelector('.deck-pause'), weStopped=false;
   if(pb) pb.addEventListener('click',function(){ paused=!paused; pb.setAttribute('aria-pressed',paused?'true':'false'); pb.setAttribute('aria-label',paused?'Play the story':'Pause the story');
     if(deckPause){ var ds=deckPause.getAttribute('aria-pressed')==='true'; if(paused&&!ds){ deckPause.click(); weStopped=true; } else if(!paused&&weStopped&&ds){ deckPause.click(); weStopped=false; } } });
-  if(reduce){ T=46; step(0); } else requestAnimationFrame(frame);
+  if(reduce){ T=51; step(0); } else requestAnimationFrame(frame);
 })();
 /* Drone show concept: giant honeybee shimmering alternating with a drone formation where light travels neighbor to neighbor */
 (function(){

@@ -1,3 +1,4 @@
+window.nlTitleCard=function(box,name){var el=document.createElement('div');el.className='nl-title';el.setAttribute('aria-hidden','true');el.innerHTML='<span>Inspiration from nature</span><b>'+name+'</b>';box.appendChild(el);return el;};
 /* Nexus Lab Space site script bundle (built Nov 22 2026). Each block is isolated so a page without its element skips it quietly. */
 var NLSB=document.documentElement.getAttribute('data-base')||'';
 /* local preview only: folder links open their index.html when the site is opened from disk */
@@ -861,6 +862,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
   var flashEl=document.getElementById('sf-flash');
   var verbEl=document.getElementById('sf-verb'), sayEl=document.getElementById('sf-say'), whoEl=document.getElementById('sf-who'), tagEl=document.getElementById('sf-tag'), outEl=document.getElementById('sf-ro-d2');
   var STEPS=[
+    {who:'Storm Fuel',verb:'',pre:1,v3d:'Spreads',say:'Storm Fuel is a community biofuel center for Slidell, Louisiana that turns storm debris into fuel neighbors can carry home.'},
     {who:'Mold',verb:'Breaks down',mold:1,say:'Mold secretes enzymes onto soaked wood and paper, breaking them down outside its body into simple sugars.'},
     {who:'Mold',verb:'Absorbs',mold:1,say:'It then absorbs those small molecules through its hyphae.'},
     {who:'Community · after the storm',verb:'Breaks down',say:'The community does the same. Neighbors bring spoiled food, lumber waste, and other debris the hurricane left behind, and the center breaks it down into simple fuel components.'},
@@ -871,18 +873,18 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     {who:'Community · the next hurricane',verb:'Spreads',say:'When the next storm hits, neighbors fill their own canisters and carry the energy out to generators, boats, and chainsaws.'},
     {who:'Community · the cycle repeats',verb:'Breaks down',say:'The debris from this storm goes back to the center to be broken down, and the cycle starts again.'}];
   // story clock in seconds: mold, then community, at each beat (breaks down and absorbs, stores, spreads), then the cycle repeats
-  var B=[0,4.5,9,16,23,31,43,51,65,73], END=76;
+  var B=[0,7,11.5,16,23,30,38,50,58,72,80], END=83; var titleEl=window.nlTitleCard(box,'Mold');
   function stepAt(T){ for(var i=B.length-2;i>=0;i--) if(T>=B[i]) return i; return 0; }
-  function dayAt(T){ if(T<9) return 2.2; if(T<23) return 2.2+(T-9)/14*3.8; if(T<31) return 6; if(T<43) return 6+(T-31)/12*2.6; if(T<51) return 8.6; if(T<65) return 8.6+(T-51)/14*3.8; if(T<73) return 12.4+(T-65)/8*1.6; return 14; }
+  function dayAt(T){ if(T<0) return 10;  if(T<9) return 2.2; if(T<23) return 2.2+(T-9)/14*3.8; if(T<31) return 6; if(T<43) return 6+(T-31)/12*2.6; if(T<51) return 8.6; if(T<65) return 8.6+(T-51)/14*3.8; if(T<73) return 12.4+(T-65)/8*1.6; return 14; }
   function moldAt(T){ return [clamp((T-4.5)/3.5), clamp((T-23)/7), clamp((T-43)/7), clamp(T/2)*(1-smooth(T,4.4,5.4))]; }
   var T=0, lastUser=-1e9, shown=-1, full=null, words=[], litN=-1;
   function step(t,dt){
     var i=Math.min(stepAt(T),STEPS.length-1), st=STEPS[i];
-    if(i!==shown){ shown=i; var col=BEAT[st.verb]||'#9fd8cc', tcol=BEATTXT[st.verb]||'#9fd8cc'; capEl.style.setProperty('--beat',col); capEl.style.setProperty('--beat-text',tcol); beatEls.forEach(function(e){ e.classList.toggle('on',e.getAttribute('data-v')===st.verb); }); verbEl.textContent=st.verb; if(st.verb&&flashEl){ flashEl.textContent=st.verb; flashEl.style.color=tcol; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); } sayEl.textContent=''; words=st.say.split(' ').map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<st.say.split(' ').length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; outEl.textContent=st.who.split(' · ')[0]+(st.verb?' · '+st.verb.toLowerCase():''); }
+    if(i!==shown){ shown=i; var col=BEAT[st.verb]||'#9fd8cc', tcol=BEATTXT[st.verb]||'#9fd8cc'; capEl.style.setProperty('--beat',col); capEl.style.setProperty('--beat-text',tcol); beatEls.forEach(function(e){ e.classList.toggle('on',e.getAttribute('data-v')===st.verb); }); verbEl.textContent=st.verb; if(st.verb&&flashEl&&i!==1){ flashEl.textContent=st.verb; flashEl.style.color=tcol; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); } sayEl.textContent=''; words=st.say.split(' ').map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<st.say.split(' ').length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; outEl.textContent=st.who.split(' · ')[0]+(st.verb?' · '+st.verb.toLowerCase():''); }
     var span=(B[i+1]||END)-B[i], f=clamp((T-B[i])/(span*.8)), n=Math.min(words.length,Math.floor(f*words.length+.0001)+ (f>0?1:0)); if(n!==litN){ litN=n; words.forEach(function(e,k){ e.classList.toggle('lit',k<n); }); }
     var nxM=STEPS[i+1]&&STEPS[i+1].mold, isFull=!!st.mold&&!(T>(B[i+1]||END)-.6&&!nxM); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'03a · Mold, magnified · modeled':'03b · Community · modeled live · 3D'; }
-    var mp=moldAt(T); mold2d(mp[0],mp[1],mp[2],t,mp[3]);
-    if(!isFull||(!nxM&&T>(B[i+1]||END)-1.6)){ var vi=i; if(isFull){ vi=i+1; while(STEPS[vi]&&STEPS[vi].mold) vi++; } apply3d(dayAt(T),t,dt,STEPS[Math.min(vi,STEPS.length-1)].verb); render(t); }
+    titleEl.classList.toggle('on',i===0&&T>B[1]-2&&!reduce); box.classList.toggle('nl-pre',i===0); var mp=moldAt(T-7); mold2d(mp[0],mp[1],mp[2],t,mp[3]);
+    if(!isFull||(!nxM&&T>(B[i+1]||END)-1.6)){ var vi=i; if(isFull){ vi=i+1; while(STEPS[vi]&&STEPS[vi].mold) vi++; } var sv=STEPS[Math.min(vi,STEPS.length-1)]; apply3d(dayAt(T-7),t,dt,sv.v3d||sv.verb); render(t); }
     if(document.activeElement!==slider) slider.value=T.toFixed(1); }
   function sizeAll(){ size3d(); if(mcv){ var r=mcv.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2); if(r.width){ mcv.width=Math.round(r.width*dpr); mcv.height=Math.round(r.height*dpr); } } }
   sizeAll(); if('ResizeObserver' in window){ var rob=new ResizeObserver(function(){ sizeAll(); if(reduce) step(0,0); }); rob.observe(box); if(mcv) rob.observe(mcv); }
@@ -897,7 +899,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
   var sfPause=document.getElementById('sf-pause'), deckPause=card&&card.closest('.deck')&&card.closest('.deck').querySelector('.deck-pause'), paused=false, weStopped=false;
   if(sfPause) sfPause.addEventListener('click',function(){ paused=!paused; sfPause.setAttribute('aria-pressed',paused?'true':'false'); sfPause.setAttribute('aria-label',paused?'Play the story':'Pause the story');
     if(deckPause){ var deckStopped=deckPause.getAttribute('aria-pressed')==='true'; if(paused&&!deckStopped){ deckPause.click(); weStopped=true; } else if(!paused&&weStopped&&deckStopped){ deckPause.click(); weStopped=false; } } });
-  if(reduce){ T=58; step(0,0); } else requestAnimationFrame(frame);
+  if(reduce){ T=65; step(0,0); } else requestAnimationFrame(frame);
 })();
 /* LeafQuest hero: honeybee waggle dance alternating with the LeafQuest model */
 (function(){
@@ -950,24 +952,25 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     if(rp>0){ var lab='followers '+n+(flown?' · '+flown+' flew out':''); c.font=Math.round(s*.6)+'px ui-monospace,monospace'; var lw=c.measureText(lab).width; c.fillStyle='rgba(20,12,4,.6)'; c.fillRect(W-lw-s*1.2,H*.17,lw+s*.8,s*1.5); c.fillStyle='#B8FF3C'; c.textAlign='left'; c.fillText(lab,W-lw-s*.8,H*.17+s*1); } }
   var BEAT={Preview:'#B8FF3C',Targets:'#FF6F61',Signals:'#5FC9C0',Repeats:'#B8FF3C'}, BEATTXT={Preview:'#B8FF3C',Targets:'#FF8A78',Signals:'#5FC9C0',Repeats:'#B8FF3C'};
   var STEPS=[
-    {who:'LeafQuest',verb:'Preview',say:'LeafQuest is a hands-on leaf-matching game. Place two leaf cards, turn the dial, and the device answers with light and sound.'},
+    {who:'LeafQuest',verb:'',pre:1,say:'LeafQuest is a hands-on leaf-matching game. Place two leaf cards, turn the dial, and the device answers with light and sound.'},
     {who:'Honeybee',verb:'Targets',bee:1,say:'A forager finds one rich food source and returns to the hive with one clear goal: lead others to it.'},
     {who:'LeafQuest',verb:'Targets',say:'LeafQuest keeps the lesson just as narrow: one leaf at a time, and three traits that change across ecosystems: shape, margin, and venation.'},
     {who:'Honeybee',verb:'Signals',bee:1,say:'Her waggle dance sends sound, electric fields, and scent at once. The angle of the run gives direction and its length gives distance.'},
     {who:'LeafQuest',verb:'Signals',say:'On the shape round, a star-shaped leaf and a lance-shaped leaf do not match. The ring blinks red and a wrong tone plays, using tones players already know.'},
     {who:'Honeybee',verb:'Repeats',bee:1,say:'She repeats the waggle run many times, more for a richer source, and the followers who track it fly out to the source.'},
     {who:'LeafQuest',verb:'Repeats',say:'The player turns the dial to the next trait, margin. Both leaves have finely toothed edges, so the ring lights green, a correct tone plays, and the lesson sticks.'}];
-  var B=[0,6,15,23,32,40,49,57], END=60;
+  var B=[0,8,17,25,34,42,51,59], END=62; var titleEl=window.nlTitleCard(box,'Honeybees');
   var capEl=box.querySelector('.sf-cap'), beatEls=[].slice.call(box.querySelectorAll('.sf-beats i')), flashEl=document.getElementById('lqb-flash'), verbEl=document.getElementById('lqb-verb'), sayEl=document.getElementById('lqb-say'), whoEl=document.getElementById('lqb-who'), tagEl=document.getElementById('lqb-tag'), roEl=document.getElementById('lqb-ro'), slider=document.getElementById('lqb-t'), cardsEl=document.getElementById('lqb-cards');
   var T=0, lastUser=-1e9, shown=-1, full=null, words=[], litN=-1, paused=false;
   function stepAt(T){ for(var i=B.length-2;i>=0;i--) if(T>=B[i]) return i; return 0; }
   function step(t){ var i=Math.min(stepAt(T),STEPS.length-1), st=STEPS[i];
     if(i!==shown){ shown=i; var col=BEAT[st.verb], tcol=BEATTXT[st.verb]; capEl.style.setProperty('--beat',col); capEl.style.setProperty('--beat-text',tcol); beatEls.forEach(function(e){ e.classList.toggle('on',e.getAttribute('data-v')===st.verb); }); verbEl.textContent=st.verb;
-      if(flashEl&&!reduce){ flashEl.textContent=st.verb; flashEl.style.color=tcol; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); }
-      sayEl.textContent=''; var ws=st.say.split(' '); words=ws.map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<ws.length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; roEl.textContent=st.who+' · '+st.verb.toLowerCase(); }
+      if(flashEl&&!reduce&&st.verb&&i!==1){ flashEl.textContent=st.verb; flashEl.style.color=tcol; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); }
+      sayEl.textContent=''; var ws=st.say.split(' '); words=ws.map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<ws.length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; roEl.textContent=st.verb?st.who+' · '+st.verb.toLowerCase():st.who; }
+    titleEl.classList.toggle('on',i===0&&T>B[1]-2&&!reduce); box.classList.toggle('nl-pre',i===0);
     var span=(B[i+1]||END)-B[i], f=clamp((T-B[i])/(span*.8)), n=Math.min(words.length,Math.floor(f*words.length+.0001)+(f>0?1:0)); if(n!==litN){ litN=n; words.forEach(function(e,k){ e.classList.toggle('lit',k<n); }); }
     var isFull=!!st.bee&&!(i>0&&T>(B[i+1]||END)-.6); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'02a · Honeybee waggle dance · modeled':'02b · LeafQuest · concept model · 3D'; }
-    draw(clamp((T-6)/8),clamp((T-23)/8),clamp((T-40)/8),t);
+    draw(clamp((T-8)/8),clamp((T-25)/8),clamp((T-42)/8),t);
     var lqh=document.getElementById('lq3d-hero'); if(lqh){ if(i===6){ lqh.lqScene='repeats'; lqh.lqU=T-B[6]; } else if(i===0){ lqh.lqScene='repeats'; lqh.lqU=2.4+T; } else { lqh.lqScene=null; if(lqh.lqRound) lqh.lqRound('SHAPE'); } }
     // LeafQuest Targets: show the two cards up close, front then back, instead of the device
     var cardsOn=i===2&&!isFull; cardsEl.classList.toggle('on',cardsOn); cardsEl.classList.toggle('flip',cardsOn&&T-B[2]>3.4); if(lqh) lqh.style.opacity=(i===1||i===2)?0:1; if(!isFull){ var tg2=i===2?'02b · LeafQuest · leaf cards, front and back':'02b · LeafQuest · concept model · 3D'; if(tagEl.textContent!==tg2) tagEl.textContent=tg2; }
@@ -986,7 +989,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
   var pb=document.getElementById('lqb-pause'), deckPause=card&&card.closest('.deck')&&card.closest('.deck').querySelector('.deck-pause'), weStopped=false;
   if(pb) pb.addEventListener('click',function(){ paused=!paused; pb.setAttribute('aria-pressed',paused?'true':'false'); pb.setAttribute('aria-label',paused?'Play the story':'Pause the story');
     if(deckPause){ var ds=deckPause.getAttribute('aria-pressed')==='true'; if(paused&&!ds){ deckPause.click(); weStopped=true; } else if(!paused&&weStopped&&ds){ deckPause.click(); weStopped=false; } } });
-  if(reduce){ T=43; step(0); } else requestAnimationFrame(frame);
+  if(reduce){ T=45; step(0); } else requestAnimationFrame(frame);
 })();
 /* Urban Nexus hero: Namib fairy circles alternating with a block-group map of Albuquerque (stylized) */
 (function(){
@@ -1096,25 +1099,26 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     c.fillStyle='rgba(159,216,204,.7)'; c.fillText('Block groups (stylized)',lx,ly-s*1.6); }
   var BEAT={Preview:'#B8FF3C',Organizes:'#DFA387',Shares:'#5FC9C0',Responds:'#B8FF3C'}, BEATTXT={Preview:'#B8FF3C',Organizes:'#FF8A78',Shares:'#5FC9C0',Responds:'#B8FF3C'};
   var STEPS=[
-    {who:'Urban Nexus',verb:'Preview',say:'Urban Nexus sweeps across Albuquerque and stacks real public data for each of its 376 block groups.'},
+    {who:'Urban Nexus',verb:'',pre:1,say:'Urban Nexus sweeps across Albuquerque and stacks real public data for each of its 376 block groups.'},
     {who:'Fairy circles',verb:'Organizes',fun:1,say:'In the Namib Desert, grass and bare sand self-organize into a repeating pattern: bare circles about 10 m apart, most with six neighbors.'},
     {who:'Urban Nexus',verb:'Organizes',say:'Urban Nexus organizes environmental, economic, and community data for all 376 block groups in Albuquerque into one shared frame.'},
     {who:'Fairy circles',verb:'Shares',fun:1,say:'Grasses at the edge extend their roots into the bare center, where the sand holds moisture as a reservoir for the surrounding grass.'},
     {who:'Urban Nexus',verb:'Shares',say:'Civic planners switch between economic, ecology, and life-centered lenses to see where shared resources are thin, block by block. It does not rank places or suggest what to build.'},
     {who:'Fairy circles',verb:'Responds',fun:1,say:'The pattern follows the rain. Less rain widens the gaps and more rain closes them, so no clump sits closer to the water than its neighbors.'},
     {who:'Urban Nexus',verb:'Responds',say:'A community chatbot, now in development, answers residents only from verified data about their city, and what they ask feeds back to planners.'}];
-  var B=[0,5,14,22,31,39,48,56], END=59;
+  var B=[0,7,16,24,33,41,50,58], END=61; var titleEl=window.nlTitleCard(box,'Fairy circles');
   var capEl=box.querySelector('.sf-cap'), beatEls=[].slice.call(box.querySelectorAll('.sf-beats i')), flashEl=document.getElementById('unb-flash'), verbEl=document.getElementById('unb-verb'), sayEl=document.getElementById('unb-say'), whoEl=document.getElementById('unb-who'), tagEl=document.getElementById('unb-tag'), roEl=document.getElementById('unb-ro'), slider=document.getElementById('unb-t');
   var T=0, lastUser=-1e9, shown=-1, full=null, words=[], litN=-1, paused=false;
   function stepAt(T){ for(var i=B.length-2;i>=0;i--) if(T>=B[i]) return i; return 0; }
   function now_user(){ return performance.now()-lastUser<6000; }
   function step(t){ var i=Math.min(stepAt(T),STEPS.length-1), st=STEPS[i];
     if(i!==shown){ shown=i; var col=BEAT[st.verb], tcol=BEATTXT[st.verb]; capEl.style.setProperty('--beat',col); capEl.style.setProperty('--beat-text',tcol); beatEls.forEach(function(e){ e.classList.toggle('on',e.getAttribute('data-v')===st.verb); }); verbEl.textContent=st.verb;
-      if(flashEl&&!reduce){ flashEl.textContent=st.verb; flashEl.style.color=tcol; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); }
-      sayEl.textContent=''; var ws=st.say.split(' '); words=ws.map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<ws.length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; roEl.textContent=st.who+' · '+st.verb.toLowerCase(); }
+      if(flashEl&&!reduce&&st.verb&&i!==1){ flashEl.textContent=st.verb; flashEl.style.color=tcol; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); }
+      sayEl.textContent=''; var ws=st.say.split(' '); words=ws.map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<ws.length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; roEl.textContent=st.verb?st.who+' · '+st.verb.toLowerCase():st.who; }
+    titleEl.classList.toggle('on',i===0&&T>B[1]-2&&!reduce); box.classList.toggle('nl-pre',i===0);
     var span=(B[i+1]||END)-B[i], f=clamp((T-B[i])/(span*.8)), n=Math.min(words.length,Math.floor(f*words.length+.0001)+(f>0?1:0)); if(n!==litN){ litN=n; words.forEach(function(e,k){ e.classList.toggle('lit',k<n); }); }
     var isFull=!!st.fun&&!(T>(B[i+1]||END)-.6); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'04a · Namib fairy circles · modeled':(i===0?'04b · Urban Nexus · city scan · sizzle reel':i===6?'04b · Urban Nexus · community chatbot · screen recording':'04b · Urban Nexus · civic planner · screen recording'); }
-    var cn=clamp((T-5)/8), mv=clamp((T-22)/8)*(T<39?1:clamp(1-(T-39)/4)), rs=clamp((T-39)/8); fairy(cn,mv,rs,t);
+    var cn=clamp((T-7)/8), mv=clamp((T-24)/8)*(T<41?1:clamp(1-(T-41)/4)), rs=clamp((T-41)/8); fairy(cn,mv,rs,t);
     // platform footage for the Urban Nexus steps
     box.classList.toggle('un-pre',i===0); var ci; if(i===0) ci=0; else { var j=i-1; ci=isFull?Math.min(j+1,5):j; if(ci%2===0) ci=Math.max(1,ci-1); ci+=1; } var want=null; clips.forEach(function(v){ if(+v.getAttribute('data-step')===ci) want=v; });
     if(want!==clipOn){ clips.forEach(function(v){ v.classList.toggle('on',v===want); if(v!==want) v.pause(); }); if(want) want._key=null; clipOn=want; }
@@ -1138,7 +1142,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
   var pb=document.getElementById('unb-pause'), deckPause=card&&card.closest('.deck')&&card.closest('.deck').querySelector('.deck-pause'), weStopped=false;
   if(pb) pb.addEventListener('click',function(){ paused=!paused; pb.setAttribute('aria-pressed',paused?'true':'false'); pb.setAttribute('aria-label',paused?'Play the story':'Pause the story');
     if(deckPause){ var ds=deckPause.getAttribute('aria-pressed')==='true'; if(paused&&!ds){ deckPause.click(); weStopped=true; } else if(!paused&&weStopped&&ds){ deckPause.click(); weStopped=false; } } });
-  if(reduce){ T=51; step(0); } else requestAnimationFrame(frame);
+  if(reduce){ T=53; step(0); } else requestAnimationFrame(frame);
 })();
 /* Drone show concept: giant honeybee shimmering alternating with a drone formation where light travels neighbor to neighbor */
 (function(){
@@ -1317,24 +1321,26 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     if(ho>0){ c.fillStyle='rgba(255,242,122,'+clamp(ho*2)+')'; c.fillText('formation holds',lx,ly+s*7); } }
   var BEAT={Senses:'#c0661c',Shifts:'#f0b828',Holds:'#fff27a'}, BEATTXT={Senses:'#ec9a5c',Shifts:'#f6c445',Holds:'#fff27a'};
   var STEPS=[
+    {who:'Drone show',verb:'',pre:1,say:'Drone show safety: a concept for keeping every drone in a formation on a clear radio link. I prototype the formations in Blender.'},
     {who:'Electric fish',verb:'Senses',fish:1,say:'Each glass knifefish surrounds itself with a weak electric field to sense its surroundings. When a neighbor’s signal is close to its own frequency, the two jam each other.'},
     {who:'Drone show',verb:'Senses',say:'Each drone keeps a radio link to the ground station. When neighboring drones share a crowded channel or meet interference, their links start to drop.'},
     {who:'Electric fish',verb:'Shifts',fish:1,say:'Both fish shift away from each other. The one with the higher frequency goes higher and the lower one goes lower, so neither has to negotiate.'},
     {who:'Drone show',verb:'Shifts',say:'Neighboring drones move to radio channels further apart, in opposite directions, using a simple shared rule instead of waiting for the ground station.'},
     {who:'Electric fish',verb:'Holds',fish:1,say:'With their frequencies apart, each fish senses its surroundings clearly again, even with neighbors close by.'},
     {who:'Drone show',verb:'Holds',say:'Links stay clear, every drone holds its place, and the formation stays safe for the audience.'}];
-  var B=[0,9,17,26,34,43,51], END=54;
+  var B=[0,7,16,24,33,41,50,58], END=61; var titleEl=window.nlTitleCard(box,'Electric fish'); var pv=document.createElement('video'); pv.className='nl-pv'; pv.src=NLSB+'img/drone-preview.mp4'; pv.muted=true; pv.playsInline=true; pv.setAttribute('playsinline',''); pv.preload='auto'; box.appendChild(pv);
   var capEl=box.querySelector('.sf-cap'), beatEls=[].slice.call(box.querySelectorAll('.sf-beats i')), flashEl=document.getElementById('dfs-flash'), verbEl=document.getElementById('dfs-verb'), sayEl=document.getElementById('dfs-say'), whoEl=document.getElementById('dfs-who'), tagEl=document.getElementById('dfs-tag'), roEl=document.getElementById('dfs-ro'), slider=document.getElementById('dfs-t');
   var T=0, lastUser=-1e9, shown=-1, full=null, words=[], litN=-1, paused=false;
   function stepAt(T){ for(var i=B.length-2;i>=0;i--) if(T>=B[i]) return i; return 0; }
   function step(t){ var i=Math.min(stepAt(T),STEPS.length-1), st=STEPS[i];
     if(i!==shown){ shown=i; var col=BEAT[st.verb], tcol=BEATTXT[st.verb]; capEl.style.setProperty('--beat',col); capEl.style.setProperty('--beat-text',tcol); beatEls.forEach(function(e){ e.classList.toggle('on',e.getAttribute('data-v')===st.verb); }); verbEl.textContent=st.verb;
-      if(flashEl&&!reduce){ flashEl.textContent=st.verb; flashEl.style.color=tcol; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); }
-      sayEl.textContent=''; var ws=st.say.split(' '); words=ws.map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<ws.length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; roEl.textContent=st.who+' · '+st.verb.toLowerCase(); }
+      if(flashEl&&!reduce&&st.verb&&i!==1){ flashEl.textContent=st.verb; flashEl.style.color=tcol; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); }
+      sayEl.textContent=''; var ws=st.say.split(' '); words=ws.map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<ws.length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; roEl.textContent=st.verb?st.who+' · '+st.verb.toLowerCase():st.who; }
+    titleEl.classList.toggle('on',i===0&&T>B[1]-2&&!reduce); box.classList.toggle('nl-pre',i===0); var pon=i===0&&!reduce; pv.classList.toggle('on',pon); if(pon){ var tg=Math.min(T,(pv.duration||5)-.05); if(paused||performance.now()-lastUser<6000){ pv.pause(); if(Math.abs(pv.currentTime-tg)>.3) try{pv.currentTime=tg;}catch(e){} } else if(pv.paused&&!pv.ended&&T<(pv.duration||5)){ if(Math.abs(pv.currentTime-tg)>.4) try{pv.currentTime=tg;}catch(e){} var pr=pv.play(); if(pr&&pr.catch) pr.catch(function(){}); } } else if(!pv.paused) pv.pause();
     var span=(B[i+1]||END)-B[i], f=clamp((T-B[i])/(span*.8)), n=Math.min(words.length,Math.floor(f*words.length+.0001)+(f>0?1:0)); if(n!==litN){ litN=n; words.forEach(function(e,k){ e.classList.toggle('lit',k<n); }); }
-    var isFull=!!st.fish&&!(T>(B[i+1]||END)-.6); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'01a · Electric fish jamming avoidance · modeled':'01b · Drone show safety · concept'; }
-    fish(clamp(T/6),clamp((T-17)/8),clamp((T-34)/8),t);
-    if(!isFull||T>(B[i+1]||END)-1.2) sky(clamp((T-9)/6),clamp((T-26)/7),clamp((T-43)/7),t);
+    var isFull=!!st.fish&&!(T>(B[i+1]||END)-.6); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'01a · Electric fish jamming avoidance · modeled':(i===0?'01b · Drone show · Blender prototype':'01b · Drone show safety · concept'); }
+    fish(clamp((T-7)/6),clamp((T-24)/8),clamp((T-41)/8),t);
+    if(!isFull||T>(B[i+1]||END)-1.2) sky(clamp((T-16)/6),clamp((T-33)/7),clamp((T-50)/7),t);
     if(document.activeElement!==slider) slider.value=T.toFixed(1); }
   function size(){ [fcv,scv].forEach(function(cv){ var r=cv.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2); if(r.width){ cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr); } }); }
   size(); if('ResizeObserver' in window){ new ResizeObserver(function(){ size(); if(reduce) step(0); }).observe(box); new ResizeObserver(size).observe(fcv); }
@@ -1350,7 +1356,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
   var pb=document.getElementById('dfs-pause'), deckPause=card&&card.closest('.deck')&&card.closest('.deck').querySelector('.deck-pause'), weStopped=false;
   if(pb) pb.addEventListener('click',function(){ paused=!paused; pb.setAttribute('aria-pressed',paused?'true':'false'); pb.setAttribute('aria-label',paused?'Play the story':'Pause the story');
     if(deckPause){ var ds=deckPause.getAttribute('aria-pressed')==='true'; if(paused&&!ds){ deckPause.click(); weStopped=true; } else if(!paused&&weStopped&&ds){ deckPause.click(); weStopped=false; } } });
-  if(reduce){ T=46; step(0); } else requestAnimationFrame(frame);
+  if(reduce){ T=53; step(0); } else requestAnimationFrame(frame);
 })();
 /* hero card links: open the matching Work panel and scroll to it */
 document.querySelectorAll('.see-work').forEach(function(a){ a.addEventListener('click',function(e){ var d=document.getElementById(a.getAttribute('data-open')); if(!d) return; e.preventDefault(); d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); history.replaceState(null,'','#'+d.id); }); });

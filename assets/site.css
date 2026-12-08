@@ -3476,3 +3476,11 @@ html body .page-head.page-head{position:relative;overflow:hidden;background-colo
 .page-head::after{content:"";position:absolute;width:340px;height:280px;right:6%;top:-60px;border-radius:46% 54% 60% 40%/50% 42% 58% 50%;background:radial-gradient(circle at 45% 45%,rgba(184,255,60,.55),rgba(184,255,60,.18) 55%,transparent 72%);filter:blur(18px);mix-blend-mode:multiply;pointer-events:none}
 .page-head .wrap{position:relative;z-index:1}
 @media (max-width:560px){header.top .brand-tag{max-width:none!important;white-space:nowrap!important;font-size:.5rem!important;letter-spacing:.03em!important}header.top .brand-cat{display:none!important}}
+
+.nl-title{position:absolute;inset:0;z-index:7;display:grid;place-content:center;gap:.5rem;text-align:center;background:rgba(9,14,16,.9);color:#fff;opacity:0;pointer-events:none;transition:opacity .5s ease;border-radius:inherit}
+.nl-title.on{opacity:1}
+.nl-title span{font:600 .78rem 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#B8FF3C}
+.nl-title b{font-family:var(--serif,'Fraunces',Georgia,serif);font-weight:400;font-size:clamp(1.8rem,4vw,3rem);line-height:1.05}
+.nl-pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .4s ease;background:#000;pointer-events:none}
+.nl-pv.on{opacity:1}
+.nl-pre .sf-inset{opacity:0!important;visibility:hidden}

@@ -433,10 +433,14 @@
 })();
 </script>
 <script>
-(function(){var shots={"0":{src:"../img/genell-costa-rica.jpg",alt:"Genell smiling on a Costa Rican rainforest trail beside a huge buttressed tree, binoculars around her neck and a field folder in hand.",tag:"Costa Rica"},"1":{src:"../img/genell-la-paz.jpg",alt:"Genell smiling in a wetsuit and life vest on a boat in La Paz before swimming with whale sharks.",tag:"La Paz",shape:"rect"},"2":{src:"../img/genell-cattle.jpg",alt:"Genell smiling between two Highland cattle at their feeding rail in a barn.",tag:"Scotland"}};
+(function(){var shots={"0":{src:"../img/genell-costa-rica.jpg",alt:"Genell smiling on a Costa Rican rainforest trail beside a huge buttressed tree, binoculars around her neck and a field folder in hand.",tag:"Costa Rica",more:[{src:"../img/genell-costa-rica-2.jpg",alt:"Genell smiling on a Costa Rican mountainside above cloud forest, with red torch lilies and red-roofed cabins behind her."}]},"1":{src:"../img/genell-la-paz.jpg",alt:"Genell smiling in a wetsuit and life vest on a boat in La Paz before swimming with whale sharks.",tag:"La Paz",shape:"rect"},"2":{src:"../img/genell-cattle.jpg",alt:"Genell smiling between two Highland cattle at their feeding rail in a barn.",tag:"Scotland"}};
 var orb=document.querySelector('.me-orb');if(!orb)return;var img=orb.querySelector('.me-img'),tag=orb.querySelector('.me-tag');
+var cyc=null,cur=null,k=0;img.style.transition='opacity .6s ease';
+function put(src,alt){img.style.opacity=0;setTimeout(function(){img.src=src;img.alt=alt;img.style.opacity=1},600)}
 function sync(){var on=document.querySelector('#deck .deck-card:not(.is-off)');var i=on?on.getAttribute('data-i'):null;var s=i&&shots[i];
-if(s){if(img.getAttribute('src')!==s.src){img.src=s.src;img.alt=s.alt}tag.textContent=s.tag;orb.classList.toggle('rect',s.shape==='rect');orb.hidden=false;orb.classList.add('on')}else{orb.classList.remove('on');orb.hidden=true}}
+if(s){if(cur!==i){cur=i;k=0;clearInterval(cyc);cyc=null;img.src=s.src;img.alt=s.alt;img.style.opacity=1;
+  if(s.more&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var all=[{src:s.src,alt:s.alt}].concat(s.more);cyc=setInterval(function(){k=(k+1)%all.length;put(all[k].src,all[k].alt)},5000)}}
+ tag.textContent=s.tag;orb.classList.toggle('rect',s.shape==='rect');orb.hidden=false;orb.classList.add('on')}else{cur=null;clearInterval(cyc);cyc=null;orb.classList.remove('on');orb.hidden=true}}
 var mo=new MutationObserver(sync);document.querySelectorAll('#deck .deck-card').forEach(function(c){mo.observe(c,{attributes:true,attributeFilter:['class']})});sync();})();
 </script>
 <script>

@@ -14,6 +14,12 @@
 .lede-row{display:flex;align-items:center;gap:clamp(1rem,2.5vw,2rem)}
 .lede-row .lede{flex:1 1 0;max-width:26ch;margin:0}
 .me-orb[hidden]{display:block!important;visibility:hidden}
+.me-stack{position:relative;flex:none;width:clamp(240px,22vw,300px);height:clamp(300px,27vw,360px)}
+.me-stack .me-orb{position:absolute;left:0;top:0;margin:0}
+.me-stack .me-orb2{left:auto;top:auto;right:0;bottom:26px;z-index:2}
+.me-stack.pair .me-orb:not(.me-orb2) .me-tag{display:none}
+@media (max-width:560px){.me-stack{width:200px;height:250px}}
+
 .me-orb{position:relative;flex:none;width:clamp(170px,16vw,230px);aspect-ratio:1;margin:0 0 26px}
 .me-orb .me-img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);border-radius:50%;object-fit:cover;object-position:50% 45%;border:5px solid #F4F7F8;box-shadow:0 20px 40px -20px rgba(18,22,26,.7);animation:meZoom 12s ease-in-out infinite alternate}
 .me-orb .me-ring{position:absolute;inset:0;border-radius:50%;border:2px dashed #2E787A;animation:meSpin 18s linear infinite}
@@ -165,7 +171,7 @@
         <div>
           <p class="crumb"><a href="../">Nexus Lab Space</a> · Insights</p><h1>3.8 billion years of R&amp;D, right in your backyard.</h1>
           <div class="lede-row"><div class="lede-col"><p class="lede">My field notes from nature: what I observed, how it works, and the strategies I learned.</p></div>
-          <figure class="me-orb" aria-label="Genell in the field" hidden><span class="me-ring" aria-hidden="true"></span><img class="me-img" src="../img/genell-cattle.jpg" alt="Genell smiling between two Highland cattle at their feeding rail in a barn." data-shot="2"><figcaption class="me-tag">Scotland</figcaption></figure></div>
+          <div class="me-stack"><figure class="me-orb" aria-label="Genell in the field" hidden><span class="me-ring" aria-hidden="true"></span><img class="me-img" src="../img/genell-cattle.jpg" alt="Genell smiling between two Highland cattle at their feeding rail in a barn." data-shot="2"><figcaption class="me-tag">Scotland</figcaption></figure><figure class="me-orb rect wide me-orb2" aria-label="Genell in Costa Rica" hidden><span class="me-ring" aria-hidden="true"></span><img class="me-img" src="../img/genell-costa-rica-2.jpg?v=2" alt="Genell smiling on a Costa Rican mountainside above cloud forest, with red torch lilies and red-roofed cabins behind her." loading="lazy"><figcaption class="me-tag">Costa Rica</figcaption></figure></div></div>
           <div class="hp ni" id="ni">
             <p class="hp-sub">Biomimicry in the field · what I learned from nature</p>
             <div class="hp-list ni-list"><button type="button" class="hp-item ni-item" data-i="0" data-thumb="../img/hummingbird.jpg" aria-pressed="false" style="--lc:#3E8BFF"><span class="hp-th"><img src="../img/hummingbird.jpg" alt="" loading="lazy"></span><span class="hp-tx"><b>Hummingbird</b><em>Structural color</em></span><i class="hp-lens">Light</i></button><button type="button" class="hp-item ni-item" data-i="1" data-thumb="../img/whaleshark-poster.jpg" aria-pressed="false" style="--lc:#B8FF3C"><span class="hp-th"><img src="../img/whaleshark-poster.jpg" alt="" loading="lazy"></span><span class="hp-tx"><b>Whale shark</b><em>Filter feeding</em></span><i class="hp-lens">Systems</i></button><button type="button" class="hp-item ni-item" data-i="2" data-thumb="../img/cattle-field.jpg" aria-pressed="false" style="--lc:#FFB23E"><span class="hp-th"><img src="../img/cattle-field.jpg" alt="" loading="lazy"></span><span class="hp-tx"><b>Highland cattle</b><em>Insulation</em></span><i class="hp-lens">Energy</i></button></div>
@@ -312,15 +318,12 @@
 })();
 </script>
 <script>
-(function(){var shots={"0":{src:"../img/genell-costa-rica.jpg",alt:"Genell smiling on a Costa Rican rainforest trail beside a huge buttressed tree, binoculars around her neck and a field folder in hand.",tag:"Costa Rica",more:[{shape:"wide",src:"../img/genell-costa-rica-2.jpg?v=2",alt:"Genell smiling on a Costa Rican mountainside above cloud forest, with red torch lilies and red-roofed cabins behind her."}]},"1":{src:"../img/genell-la-paz.jpg",alt:"Genell smiling in a wetsuit and life vest on a boat in La Paz before swimming with whale sharks.",tag:"La Paz",shape:"rect"},"2":{src:"../img/genell-cattle.jpg",alt:"Genell smiling between two Highland cattle at their feeding rail in a barn.",tag:"Scotland"}};
-var orb=document.querySelector('.me-orb');if(!orb)return;var img=orb.querySelector('.me-img'),tag=orb.querySelector('.me-tag');
-var cyc=null,cur=null,k=0;img.style.transition='opacity .6s ease';
+(function(){var shots={"0":{src:"../img/genell-costa-rica.jpg",alt:"Genell smiling on a Costa Rican rainforest trail beside a huge buttressed tree, binoculars around her neck and a field folder in hand.",tag:"Costa Rica",pair:true},"1":{src:"../img/genell-la-paz.jpg",alt:"Genell smiling in a wetsuit and life vest on a boat in La Paz before swimming with whale sharks.",tag:"La Paz",shape:"rect"},"2":{src:"../img/genell-cattle.jpg",alt:"Genell smiling between two Highland cattle at their feeding rail in a barn.",tag:"Scotland"}};
+var orb=document.querySelector('.me-orb');if(!orb)return;var orb2=document.querySelector('.me-orb2');var img=orb.querySelector('.me-img'),tag=orb.querySelector('.me-tag');
 function shape(sh){orb.classList.toggle('rect',sh==='rect'||sh==='wide');orb.classList.toggle('wide',sh==='wide')}
-function put(p){img.style.opacity=0;setTimeout(function(){img.src=p.src;img.alt=p.alt;shape(p.shape);img.style.opacity=1},600)}
 function sync(){var on=document.querySelector('#deck .deck-card:not(.is-off)');var i=on?on.getAttribute('data-i'):null;var s=i&&shots[i];
-if(s){if(cur!==i){cur=i;k=0;clearInterval(cyc);cyc=null;img.src=s.src;img.alt=s.alt;img.style.opacity=1;
-  if(s.more&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var all=[{src:s.src,alt:s.alt,shape:s.shape}].concat(s.more);cyc=setInterval(function(){k=(k+1)%all.length;put(all[k])},5000)}}
- tag.textContent=s.tag;if(k===0)shape(s.shape);orb.hidden=false;orb.classList.add('on')}else{cur=null;clearInterval(cyc);cyc=null;orb.classList.remove('on');orb.hidden=true}}
+if(s){img.src=s.src;img.alt=s.alt;tag.textContent=s.tag;shape(s.shape);orb.hidden=false;orb.classList.add('on');if(orb2){orb2.hidden=!s.pair;orb2.classList.toggle('on',!!s.pair);orb.parentNode.classList.toggle('pair',!!s.pair)}}
+else{orb.classList.remove('on');orb.hidden=true;if(orb2){orb2.hidden=true;orb2.classList.remove('on')}}}
 var mo=new MutationObserver(sync);document.querySelectorAll('#deck .deck-card').forEach(function(c){mo.observe(c,{attributes:true,attributeFilter:['class']})});sync();})();
 </script>
 <script>

@@ -948,15 +948,16 @@ lqBuild(document.getElementById('lq3d-hero'), null);
       bee(fx,fy,Math.atan2(y-fy,x-fx)+Math.PI/2,s*.9,Math.sin(t*6+k)*.05,.95); }
     bee(x,y,ang,s*1.1,wag,1);
     if(rp>0){ var lab='followers '+n+(flown?' · '+flown+' flew out':''); c.font=Math.round(s*.6)+'px ui-monospace,monospace'; var lw=c.measureText(lab).width; c.fillStyle='rgba(20,12,4,.6)'; c.fillRect(W-lw-s*1.2,H*.17,lw+s*.8,s*1.5); c.fillStyle='#B8FF3C'; c.textAlign='left'; c.fillText(lab,W-lw-s*.8,H*.17+s*1); } }
-  var BEAT={Targets:'#FF6F61',Signals:'#5FC9C0',Repeats:'#B8FF3C'}, BEATTXT={Targets:'#FF8A78',Signals:'#5FC9C0',Repeats:'#B8FF3C'};
+  var BEAT={Preview:'#B8FF3C',Targets:'#FF6F61',Signals:'#5FC9C0',Repeats:'#B8FF3C'}, BEATTXT={Preview:'#B8FF3C',Targets:'#FF8A78',Signals:'#5FC9C0',Repeats:'#B8FF3C'};
   var STEPS=[
+    {who:'LeafQuest',verb:'Preview',say:'LeafQuest is a hands-on leaf-matching game. Place two leaf cards, turn the dial, and the device answers with light and sound.'},
     {who:'Honeybee',verb:'Targets',bee:1,say:'A forager finds one rich food source and returns to the hive with one clear goal: lead others to it.'},
     {who:'LeafQuest',verb:'Targets',say:'LeafQuest keeps the lesson just as narrow: one leaf at a time, and three traits that change across ecosystems: shape, margin, and venation.'},
     {who:'Honeybee',verb:'Signals',bee:1,say:'Her waggle dance sends sound, electric fields, and scent at once. The angle of the run gives direction and its length gives distance.'},
     {who:'LeafQuest',verb:'Signals',say:'On the shape round, a star-shaped leaf and a lance-shaped leaf do not match. The ring blinks red and a wrong tone plays, using tones players already know.'},
     {who:'Honeybee',verb:'Repeats',bee:1,say:'She repeats the waggle run many times, more for a richer source, and the followers who track it fly out to the source.'},
     {who:'LeafQuest',verb:'Repeats',say:'The player turns the dial to the next trait, margin. Both leaves have finely toothed edges, so the ring lights green, a correct tone plays, and the lesson sticks.'}];
-  var B=[0,9,17,26,34,43,51], END=54;
+  var B=[0,6,15,23,32,40,49,57], END=60;
   var capEl=box.querySelector('.sf-cap'), beatEls=[].slice.call(box.querySelectorAll('.sf-beats i')), flashEl=document.getElementById('lqb-flash'), verbEl=document.getElementById('lqb-verb'), sayEl=document.getElementById('lqb-say'), whoEl=document.getElementById('lqb-who'), tagEl=document.getElementById('lqb-tag'), roEl=document.getElementById('lqb-ro'), slider=document.getElementById('lqb-t'), cardsEl=document.getElementById('lqb-cards');
   var T=0, lastUser=-1e9, shown=-1, full=null, words=[], litN=-1, paused=false;
   function stepAt(T){ for(var i=B.length-2;i>=0;i--) if(T>=B[i]) return i; return 0; }
@@ -966,10 +967,10 @@ lqBuild(document.getElementById('lq3d-hero'), null);
       sayEl.textContent=''; var ws=st.say.split(' '); words=ws.map(function(w,k){ var e=document.createElement('span'); e.textContent=w+(k<ws.length-1?' ':''); sayEl.appendChild(e); return e; }); litN=-1; whoEl.textContent=st.who; roEl.textContent=st.who+' · '+st.verb.toLowerCase(); }
     var span=(B[i+1]||END)-B[i], f=clamp((T-B[i])/(span*.8)), n=Math.min(words.length,Math.floor(f*words.length+.0001)+(f>0?1:0)); if(n!==litN){ litN=n; words.forEach(function(e,k){ e.classList.toggle('lit',k<n); }); }
     var isFull=!!st.bee&&!(i>0&&T>(B[i+1]||END)-.6); if(isFull!==full){ full=isFull; box.classList.toggle('sf-full',isFull); tagEl.textContent=isFull?'02a · Honeybee waggle dance · modeled':'02b · LeafQuest · concept model · 3D'; }
-    draw(clamp(T/8),clamp((T-17)/8),clamp((T-34)/8),t);
-    var lqh=document.getElementById('lq3d-hero'); if(lqh){ if(i===5){ lqh.lqScene='repeats'; lqh.lqU=T-B[5]; } else { lqh.lqScene=null; if(lqh.lqRound) lqh.lqRound('SHAPE'); } }
+    draw(clamp((T-6)/8),clamp((T-23)/8),clamp((T-40)/8),t);
+    var lqh=document.getElementById('lq3d-hero'); if(lqh){ if(i===6){ lqh.lqScene='repeats'; lqh.lqU=T-B[6]; } else if(i===0){ lqh.lqScene='repeats'; lqh.lqU=2.4+T; } else { lqh.lqScene=null; if(lqh.lqRound) lqh.lqRound('SHAPE'); } }
     // LeafQuest Targets: show the two cards up close, front then back, instead of the device
-    var cardsOn=i===1&&!isFull; cardsEl.classList.toggle('on',cardsOn); cardsEl.classList.toggle('flip',cardsOn&&T-B[1]>3.4); if(lqh) lqh.style.opacity=(i<=1)?0:1; if(!isFull){ var tg2=i===1?'02b · LeafQuest · leaf cards, front and back':'02b · LeafQuest · concept model · 3D'; if(tagEl.textContent!==tg2) tagEl.textContent=tg2; }
+    var cardsOn=i===2&&!isFull; cardsEl.classList.toggle('on',cardsOn); cardsEl.classList.toggle('flip',cardsOn&&T-B[2]>3.4); if(lqh) lqh.style.opacity=(i===1||i===2)?0:1; if(!isFull){ var tg2=i===2?'02b · LeafQuest · leaf cards, front and back':'02b · LeafQuest · concept model · 3D'; if(tagEl.textContent!==tg2) tagEl.textContent=tg2; }
     if(document.activeElement!==slider) slider.value=T.toFixed(1); }
   function size(){ var r=cv.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2); if(r.width){ cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr); } }
   size(); if('ResizeObserver' in window){ new ResizeObserver(function(){ size(); if(reduce) step(0); }).observe(cv); new ResizeObserver(size).observe(box); }
@@ -985,7 +986,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
   var pb=document.getElementById('lqb-pause'), deckPause=card&&card.closest('.deck')&&card.closest('.deck').querySelector('.deck-pause'), weStopped=false;
   if(pb) pb.addEventListener('click',function(){ paused=!paused; pb.setAttribute('aria-pressed',paused?'true':'false'); pb.setAttribute('aria-label',paused?'Play the story':'Pause the story');
     if(deckPause){ var ds=deckPause.getAttribute('aria-pressed')==='true'; if(paused&&!ds){ deckPause.click(); weStopped=true; } else if(!paused&&weStopped&&ds){ deckPause.click(); weStopped=false; } } });
-  if(reduce){ T=38; step(0); } else requestAnimationFrame(frame);
+  if(reduce){ T=43; step(0); } else requestAnimationFrame(frame);
 })();
 /* Urban Nexus hero: Namib fairy circles alternating with a block-group map of Albuquerque (stylized) */
 (function(){

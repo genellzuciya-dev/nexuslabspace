@@ -72,6 +72,39 @@
 .tf-ref{font-size:.88rem;padding-left:1.4rem}.tf-ref li{margin:.45rem 0;line-height:1.45}
 .tf-ref a,.tf-cred a{color:inherit}
 .tf-cred{font-size:.85rem;color:var(--ink-soft)}
+
+.tf-people{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:.8rem}
+.tf-person{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--tb);border-radius:12px;padding:.8rem}
+.tf-av{display:inline-block;white-space:nowrap;align-self:flex-start;font:600 .72rem "IBM Plex Mono",monospace;letter-spacing:.06em;background:#1D2326;color:#fff;border-radius:999px;padding:.25rem .6rem;margin-bottom:.2rem}
+.tf-b{display:block;font-size:.82rem;font-weight:600;padding:.45rem .6rem;border-radius:8px;background:color-mix(in srgb,var(--c) 22%,#fff);border-left:5px solid var(--c)}
+.tf-pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:.7rem}
+.tf-pil{display:flex;flex-direction:column;gap:6px;border-radius:12px;padding:.6rem;background:color-mix(in srgb,var(--c) 12%,#fff);border-top:5px solid var(--c)}
+.tf-pil b{font:600 .78rem "IBM Plex Mono",monospace;text-align:center;color:#1D2326;margin-bottom:.15rem}
+.tf-sb{display:block;font-size:.74rem;line-height:1.25;padding:.4rem .45rem;border-radius:7px;background:color-mix(in srgb,var(--c) 30%,#fff);text-align:center}
+.tf-sb.gen{color:transparent;background:color-mix(in srgb,var(--c) 18%,#fff);min-height:1.9em}
+.tf-roles{margin-top:1rem;padding-top:.8rem;border-top:1px dashed var(--tb)}
+.tf-roles>div{display:flex;flex-wrap:wrap;gap:10px;margin-top:.5rem}
+.tf-role{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:6px;background:#fff;border:1px solid var(--tb);border-radius:999px;padding:.3rem .5rem .3rem .3rem}
+.tf-role .tf-av{margin:0}
+.tf-role i{font-style:normal;font-size:.76rem;font-weight:600;padding:.2rem .5rem;border-radius:999px;background:color-mix(in srgb,var(--c) 26%,#fff);border:1px solid var(--c)}
+@media (max-width:700px){.tf-people{grid-template-columns:1fr}.tf-pillars{grid-template-columns:repeat(2,1fr)}}
+.tf-car{background:#fff;border:2px solid #12161A;border-radius:18px;box-shadow:8px 8px 0 #2E787A;padding:1.2rem 1.3rem;margin-top:1rem}
+.tf-stage{display:grid}
+.tf-slide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1.3rem;align-items:start}
+.tf-slide[hidden]{display:grid!important;visibility:hidden}
+.tf-slide .tf-bio{display:block;margin:0}
+.tf-slide figure{margin:0}.tf-slide img{width:100%;height:240px;object-fit:cover;border-radius:12px;background:#E4E7E5}
+.tf-slide figcaption{font-size:.72rem;color:var(--ink-soft);margin-top:.35rem}
+.tf-st h3{margin:.3rem 0 0}.tf-st p{margin:.3rem 0 .8rem}
+.tf-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:1rem}
+.tf-tab{position:relative;overflow:hidden;text-align:left;font:600 .78rem/1.25 var(--brandfont,inherit);padding:.6rem .7rem;border:1.5px solid #12161A;border-radius:10px;background:#fff;cursor:pointer;color:#12161A}
+.tf-tab span{display:block;font:500 .68rem "IBM Plex Mono",monospace;color:#2E787A}
+.tf-tab[aria-pressed="true"]{background:#12393A;color:#fff}.tf-tab[aria-pressed="true"] span{color:#B8FF3C}
+.tf-tab i{position:absolute;left:0;bottom:0;height:3px;width:0;background:#B8FF3C}
+.tf-tab[aria-pressed="true"] i{animation:tfProg 9s linear forwards}
+.tf-car.paused .tf-tab i,.tf-car.still .tf-tab i{animation-play-state:paused}
+@keyframes tfProg{to{width:100%}}
+@media (max-width:700px){.tf-slide{grid-template-columns:1fr}.tf-slide img{height:180px}.tf-tabs{grid-template-columns:repeat(2,1fr)}}
 .tf-back{display:inline-block;margin:1.4rem 0 2.5rem;font:500 .85rem "IBM Plex Mono",monospace;color:var(--ink)}
 </style>
 <div class="wrap">
@@ -87,70 +120,46 @@
     <span class="label">The challenge</span>
     <p>As a board member of Santa Fe TradFest, I provided pro bono strategic advisory support to help reorganize the festival&rsquo;s board and volunteer responsibilities.</p>
     <p>Like many volunteer-led organizations, the festival relied on a small group of dedicated individuals whose responsibilities extended across multiple functional areas. As board members began transitioning out of their roles, I saw an opportunity to rethink how responsibilities were organized and shared.</p>
-    <span class="label" style="display:block;margin-top:1.4rem">The strategy</span>
-    <p>I helped map the festival&rsquo;s operational functions into clearly defined areas of responsibility, creating a structure intended to distribute workloads, support leadership transitions and maintain continuity as the organization evolves.</p>
-    <p>The goal was to create a structure that could adapt alongside the people who sustain it, rather than one that depended on any single individual.</p>
-    <span class="label" style="display:block;margin-top:1.4rem">The deliverable</span>
-    <p>An organizational framework and functional responsibility mapping. The restructuring separated functions such as grants, fundraising and sponsorships, ticketing and admissions, financial oversight, programming, hospitality, communications, and technology into defined functional areas.</p>
-    <p>The focus was to make responsibilities identifiable and transferable through board transitions, while preserving coordination between them. The framework is a strategy for continuity, not a claim that specific resilience outcomes have been measured.</p>
     <div class="tf-q"><b>THE FUNCTIONAL QUESTION</b><p>How does nature maintain collective function as individual members enter, leave or change roles within a system?</p></div>
   </section>
 
   <section>
-    <span class="label">Organizational design</span>
+    <span class="label">The strategy</span>
     <h2>Designing for continuity</h2>
     <p>The challenge was not a lack of individual capability. It was that the festival had become dependent on a few people covering multiple unrelated functions. If one person stepped away, several functions risked losing continuity at once.</p>
-    <div class="tf-dia"><b>BEFORE · PERSON-DEPENDENT RESPONSIBILITIES</b>
-      <svg viewBox="0 0 800 230" role="img" aria-label="Three members, each linked to several of five functions, with lines crossing between them.">
-        <g stroke="#B98A64" stroke-width="2" fill="none">
-          <line x1="145" y1="70" x2="80" y2="170"/><line x1="145" y1="70" x2="240" y2="170"/><line x1="145" y1="70" x2="400" y2="170"/><line x1="145" y1="70" x2="720" y2="170"/>
-          <line x1="400" y1="70" x2="80" y2="170"/><line x1="400" y1="70" x2="240" y2="170"/><line x1="400" y1="70" x2="400" y2="170"/><line x1="400" y1="70" x2="720" y2="170"/>
-          <line x1="655" y1="70" x2="560" y2="170"/><line x1="655" y1="70" x2="720" y2="170"/><line x1="655" y1="70" x2="240" y2="170"/><line x1="655" y1="70" x2="560" y2="170"/>
-        </g>
-        <g font-family="IBM Plex Mono,monospace" font-size="15" font-weight="600" text-anchor="middle" fill="#1d2326">
-          <circle cx="145" cy="45" r="34" fill="#E3B6A6" stroke="#B05C46" stroke-width="2"/><text x="145" y="50">1</text>
-          <circle cx="400" cy="45" r="34" fill="#DDE9DA" stroke="#6E8E72" stroke-width="2"/><text x="400" y="50">2</text>
-          <circle cx="655" cy="45" r="34" fill="#DDE9DA" stroke="#6E8E72" stroke-width="2"/><text x="655" y="50">3</text>
-          <g fill="#EADCD0"><rect x="20" y="170" width="120" height="50" rx="10"/><rect x="180" y="170" width="120" height="50" rx="10"/><rect x="340" y="170" width="120" height="50" rx="10"/><rect x="500" y="170" width="120" height="50" rx="10"/><rect x="660" y="170" width="120" height="50" rx="10"/></g>
-          <text x="80" y="200">Function 1</text><text x="240" y="200">Function 2</text><text x="400" y="200">Function 3</text><text x="560" y="200">Function 4</text><text x="720" y="200">Function 5</text>
-        </g>
-      </svg>
-      <p class="tf-cap">Members 1 to 3 each cover several functions. When one person leaves, the effect can spread across multiple unrelated functions.</p>
+    <div class="tf-dia"><b>BEFORE &middot; PERSON-DEPENDENT RESPONSIBILITIES</b>
+      <div class="tf-people"><div class="tf-person"><span class="tf-av is-0">Member 1</span><span class="tf-b" style="--c:#2E9E5B">Grants</span><span class="tf-b" style="--c:#7B5CD6">Programming</span><span class="tf-b" style="--c:#E0A526">Hospitality</span><span class="tf-b" style="--c:#2F7FC1">Technology</span></div><div class="tf-person"><span class="tf-av is-1">Member 2</span><span class="tf-b" style="--c:#2E9E5B">Fundraising and sponsorships</span><span class="tf-b" style="--c:#E8664F">Communications</span><span class="tf-b" style="--c:#2F7FC1">Ticketing and admissions</span></div><div class="tf-person"><span class="tf-av is-2">Member 3</span><span class="tf-b" style="--c:#2E9E5B">Financial oversight</span><span class="tf-b" style="--c:#E0A526">Hospitality</span><span class="tf-b" style="--c:#E8664F">Communications</span><span class="tf-b" style="--c:#7B5CD6">Programming</span></div></div>
+      <p class="tf-cap">Each person carried a mix of unrelated functions. When one person leaves, several pillars lose coverage at once.</p>
     </div>
-    <div class="tf-dia"><b>AFTER · FUNCTION-CENTERED RESPONSIBILITIES</b>
-      <div class="tf-top">Board oversight</div>
-      <div class="tf-org"><div>Finance<i>&#9679;&#9679;&#9679;</i></div><div>Program<i>&#9679;&#9679;&#9679;</i></div><div>Hospitality<i>&#9679;&#9679;&#9679;</i></div><div>Operations<i>&#9679;&#9679;&#9679;</i></div><div>Communications<i>&#9679;&#9679;&#9679;</i></div></div>
-      <p class="tf-cap"><b>Functions remain identifiable as contributors change.</b><br>An illustration of functional continuity and potential shared capacity, not the actual TradFest chart or staffing model.</p>
+    <p>I helped map the festival&rsquo;s operational functions into clearly defined areas of responsibility, creating a structure intended to distribute workloads, support leadership transitions and maintain continuity as the organization evolves. The goal was a structure that could adapt alongside the people who sustain it, rather than one that depended on any single individual.</p>
+    <div class="tf-dia"><b>AFTER &middot; FUNCTION-CENTERED PILLARS</b>
+      <div class="tf-top">Board oversight</div><div class="tf-pillars"><div class="tf-pil" style="--c:#2E9E5B"><b>Finance</b><span class="tf-sb">Grants</span><span class="tf-sb">Fundraising and sponsorships</span><span class="tf-sb">Financial oversight</span></div><div class="tf-pil" style="--c:#7B5CD6"><b>Program</b><span class="tf-sb">Programming</span><span class="tf-sb gen">Subcommittee</span><span class="tf-sb gen">Subcommittee</span></div><div class="tf-pil" style="--c:#E0A526"><b>Hospitality</b><span class="tf-sb">Hospitality</span><span class="tf-sb gen">Subcommittee</span><span class="tf-sb gen">Subcommittee</span></div><div class="tf-pil" style="--c:#2F7FC1"><b>Operations</b><span class="tf-sb">Ticketing and admissions</span><span class="tf-sb">Technology</span><span class="tf-sb gen">Subcommittee</span></div><div class="tf-pil" style="--c:#E8664F"><b>Communications</b><span class="tf-sb">Communications</span><span class="tf-sb gen">Subcommittee</span><span class="tf-sb gen">Subcommittee</span></div></div><div class="tf-roles"><span class="tf-k">Each person holds no more than 2 to 3 cross-pillar responsibilities</span><div><span class="tf-role"><span class="tf-av is-0">Member 1</span><i style="--c:#2E9E5B">Finance</i><i style="--c:#7B5CD6">Program</i></span><span class="tf-role"><span class="tf-av is-1">Member 2</span><i style="--c:#2F7FC1">Operations</i><i style="--c:#E8664F">Communications</i><i style="--c:#E0A526">Hospitality</i></span><span class="tf-role"><span class="tf-av is-2">Member 3</span><i style="--c:#2E9E5B">Finance</i><i style="--c:#E0A526">Hospitality</i></span></div></div>
+      <p class="tf-cap"><b>Functions remain identifiable as contributors change.</b><br>An illustration of the approach, not the actual TradFest chart or staffing model.</p>
     </div>
     <p><b>The key distinction:</b> eliminate fragile dependencies while preserving useful overlap. Clearly defined areas of ownership and shared knowledge can coexist.</p>
+  </section>
+
+  <section>
+    <span class="label">The deliverable</span>
+    <p>An organizational framework and functional responsibility mapping. The restructuring separated functions such as grants, fundraising and sponsorships, ticketing and admissions, financial oversight, programming, hospitality, communications, and technology into defined functional areas.</p>
+    <p>The focus was to make responsibilities identifiable and transferable through board transitions, while preserving coordination between them. The framework is a strategy for continuity, not a claim that specific resilience outcomes have been measured.</p>
   </section>
 
   <section>
     <span class="label">Biomimicry reflection</span>
     <h2>From nature to strategy</h2>
     <p>These biological connections are a retrospective reflection on the original organizational strategy. They are not a claim that the organisms informed the original engagement.</p>
-
-    <span class="tf-k">01 · FUNCTIONAL REDUNDANCY</span>
-    <h3>Inner Mongolian grasslands</h3><p class="tf-sci">Perennial rhizomatous grasses and perennial bunchgrasses</p>
-    <div class="tf-bio"><figure><img src="../../img/tradfest/grassland.jpg" alt="Horses grazing on a grassland above an eroded riverbank in Hulunbuir, Inner Mongolia." loading="lazy" width="900" height="468"><figcaption>Hulunbuir grasslands (regional illustration). Sergio Tittarini, CC BY 2.0.</figcaption></figure><p>A long-term grassland experiment found that these two plant groups could compensate for one another&rsquo;s loss. Ecosystem functions declined substantially when both groups were removed, while the presence of either group mitigated those effects. [1]</p></div>
-    <div class="tf-pr"><p><b>Abstracted design principle ·</b> Maintain overlapping capabilities across distinct functional groups to support continuity when a contributor is lost.</p><p><b>TradFest application ·</b> Share essential knowledge and capabilities, rather than concentrating them in a single board member.</p></div>
-
-    <span class="tf-k" style="display:block;margin-top:1.8rem">02 · MODULAR ORGANIZATION</span>
-    <h3>Staghorn coral</h3><p class="tf-sci">Acropora cervicornis</p>
-    <div class="tf-bio"><figure><img src="../../img/tradfest/coral.jpg" alt="Branching staghorn coral underwater." loading="lazy" width="320" height="408" style="object-fit:contain"><figcaption>NOAA, U.S. public domain.</figcaption></figure><p>A coral colony is composed of repeated living units. Loss of some tissue or polyps does not automatically mean the death of the entire colony; more extensive loss can still impair growth and survival. [2, 3]</p></div>
-    <div class="tf-pr"><p><b>Abstracted design principle ·</b> Organize interconnected units so that localized disruptions need not compromise the entire system.</p><p><b>TradFest application ·</b> Group related responsibilities into coherent functional committees.</p></div>
-
-    <span class="tf-k" style="display:block;margin-top:1.8rem">03 · DISTRIBUTED RESPONSIBILITY</span>
-    <h3>Rock ants</h3><p class="tf-sci">Temnothorax albipennis</p>
-    <div class="tf-bio"><figure><img src="../../img/tradfest/rock-ant.jpg" alt="Museum specimen photo of a rock ant in side view." loading="lazy" width="700" height="612" style="object-fit:contain"><figcaption>April Nobile, from www.AntWeb.org, CC BY 4.0.</figcaption></figure><p>Workers in rock ant colonies respond to changing demands for foraging and brood care. Individual characteristics and encounters with tasks influence how workers shift effort. [4]</p></div>
-    <div class="tf-pr"><p><b>Abstracted design principle ·</b> Distribute responsibility so contributors can respond to local demands while supporting the collective.</p><p><b>TradFest application ·</b> Give committees ownership of their functions while maintaining coordination across the festival.</p></div>
-
-    <span class="tf-k" style="display:block;margin-top:1.8rem">04 · ADAPTIVE ROLE ALLOCATION</span>
-    <h3>Lake Tanganyika cichlids</h3><p class="tf-sci">Neolamprologus pulcher</p>
-    <div class="tf-bio"><figure><img src="../../img/tradfest/cichlid.jpg" alt="A small group of pale cichlid fish in an aquarium." loading="lazy" width="583" height="634" style="object-fit:contain"><figcaption>Karin Schneeberger, CC BY-SA 4.0.</figcaption></figure><p>In this cooperatively breeding fish, helpers contribute to brood care, territorial defense and maintenance. Experiments found partial compensation when help declined, but a field study found reduced offspring survival after helpers were removed. [5, 6]</p></div>
-    <div class="tf-pr"><p><b>Abstracted design principle ·</b> Enable contributors to adjust roles while recognizing limits on their ability to compensate.</p><p><b>TradFest application ·</b> Support role transitions, knowledge transfer and manageable workloads rather than absorbing every vacated responsibility.</p></div>
+    <div class="tf-car" aria-roledescription="carousel" aria-label="Four strategies from living systems"><div class="tf-stage"><article class="tf-slide" data-i="0" aria-roledescription="slide" aria-label="1 of 4: Functional redundancy"><div class="tf-st"><span class="tf-k">01 · FUNCTIONAL REDUNDANCY</span><h3>Inner Mongolian grasslands</h3><p class="tf-sci">Perennial rhizomatous grasses and perennial bunchgrasses</p><p>A long-term grassland experiment found that these two plant groups could compensate for one another&rsquo;s loss. Ecosystem functions declined substantially when both groups were removed, while the presence of either group mitigated those effects. [1]</p><div class="tf-pr"><p><b>Abstracted design principle ·</b> Maintain overlapping capabilities across distinct functional groups to support continuity when a contributor is lost.</p><p><b>TradFest application ·</b> Share essential knowledge and capabilities, rather than concentrating them in a single board member.</p></div></div><div class="tf-bio"><figure><img src="../../img/tradfest/grassland.jpg" alt="Horses grazing on a grassland above an eroded riverbank in Hulunbuir, Inner Mongolia." loading="lazy" width="900" height="468"><figcaption>Hulunbuir grasslands (regional illustration). Sergio Tittarini, CC BY 2.0.</figcaption></figure></div></article><article class="tf-slide" data-i="1" hidden aria-roledescription="slide" aria-label="2 of 4: Modular organization"><div class="tf-st"><span class="tf-k">02 · MODULAR ORGANIZATION</span><h3>Staghorn coral</h3><p class="tf-sci">Acropora cervicornis</p><p>A coral colony is composed of repeated living units. Loss of some tissue or polyps does not automatically mean the death of the entire colony; more extensive loss can still impair growth and survival. [2, 3]</p><div class="tf-pr"><p><b>Abstracted design principle ·</b> Organize interconnected units so that localized disruptions need not compromise the entire system.</p><p><b>TradFest application ·</b> Group related responsibilities into coherent functional committees.</p></div></div><div class="tf-bio"><figure><img src="../../img/tradfest/coral.jpg" alt="Branching staghorn coral underwater." loading="lazy" width="320" height="408" style="object-fit:contain"><figcaption>NOAA, U.S. public domain.</figcaption></figure></div></article><article class="tf-slide" data-i="2" hidden aria-roledescription="slide" aria-label="3 of 4: Distributed responsibility"><div class="tf-st"><span class="tf-k">03 · DISTRIBUTED RESPONSIBILITY</span><h3>Rock ants</h3><p class="tf-sci">Temnothorax albipennis</p><p>Workers in rock ant colonies respond to changing demands for foraging and brood care. Individual characteristics and encounters with tasks influence how workers shift effort. [4]</p><div class="tf-pr"><p><b>Abstracted design principle ·</b> Distribute responsibility so contributors can respond to local demands while supporting the collective.</p><p><b>TradFest application ·</b> Give committees ownership of their functions while maintaining coordination across the festival.</p></div></div><div class="tf-bio"><figure><img src="../../img/tradfest/rock-ant.jpg" alt="Museum specimen photo of a rock ant in side view." loading="lazy" width="700" height="612" style="object-fit:contain"><figcaption>April Nobile, from www.AntWeb.org, CC BY 4.0.</figcaption></figure></div></article><article class="tf-slide" data-i="3" hidden aria-roledescription="slide" aria-label="4 of 4: Adaptive role allocation"><div class="tf-st"><span class="tf-k">04 · ADAPTIVE ROLE ALLOCATION</span><h3>Lake Tanganyika cichlids</h3><p class="tf-sci">Neolamprologus pulcher</p><p>In this cooperatively breeding fish, helpers contribute to brood care, territorial defense and maintenance. Experiments found partial compensation when help declined, but a field study found reduced offspring survival after helpers were removed. [5, 6]</p><div class="tf-pr"><p><b>Abstracted design principle ·</b> Enable contributors to adjust roles while recognizing limits on their ability to compensate.</p><p><b>TradFest application ·</b> Support role transitions, knowledge transfer and manageable workloads rather than absorbing every vacated responsibility.</p></div></div><div class="tf-bio"><figure><img src="../../img/tradfest/cichlid.jpg" alt="A small group of pale cichlid fish in an aquarium." loading="lazy" width="583" height="634" style="object-fit:contain"><figcaption>Karin Schneeberger, CC BY-SA 4.0.</figcaption></figure></div></article></div><div class="tf-tabs" role="group" aria-label="Show a strategy"><button type="button" class="tf-tab" data-i="0" aria-pressed="true"><span>01</span>Functional redundancy<i></i></button><button type="button" class="tf-tab" data-i="1" aria-pressed="false"><span>02</span>Modular organization<i></i></button><button type="button" class="tf-tab" data-i="2" aria-pressed="false"><span>03</span>Distributed responsibility<i></i></button><button type="button" class="tf-tab" data-i="3" aria-pressed="false"><span>04</span>Adaptive role allocation<i></i></button></div></div>
     <p style="margin-top:1rem"><b>Adaptability is not unlimited capacity.</b> Asking someone to take on more work may temporarily sustain a function without making the system resilient.</p>
   </section>
+<script>
+(function(){var car=document.querySelector('.tf-car');if(!car)return;var sl=[].slice.call(car.querySelectorAll('.tf-slide')),tb=[].slice.call(car.querySelectorAll('.tf-tab')),cur=0,tm=null,MS=9000;
+function go(i){cur=(i+sl.length)%sl.length;sl.forEach(function(s,k){s.hidden=k!==cur});tb.forEach(function(b,k){b.setAttribute('aria-pressed',k===cur?'true':'false');var p=b.querySelector('i');p.style.animation='none';void p.offsetWidth;p.style.animation=''})}
+function play(){clearInterval(tm);if(matchMedia('(prefers-reduced-motion: reduce)').matches){car.classList.add('still');return}tm=setInterval(function(){if(!car.classList.contains('paused'))go(cur+1)},MS)}
+tb.forEach(function(b,k){b.addEventListener('click',function(){go(k);play()})});
+car.addEventListener('mouseenter',function(){car.classList.add('paused')});car.addEventListener('mouseleave',function(){car.classList.remove('paused')});
+go(0);play();})();
+</script>
 
   <section>
     <span class="label">Synthesis</span>

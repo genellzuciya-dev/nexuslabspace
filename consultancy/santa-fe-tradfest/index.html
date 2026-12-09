@@ -35,12 +35,13 @@
 .tfh-live{margin:0;background:#12393A;color:#fff;border:2px solid #12161A;border-radius:22px;box-shadow:10px 10px 0 #B8FF3C;padding:1rem 1.1rem 1.1rem;position:relative;overflow:hidden}
 .tfh-top{display:flex;justify-content:space-between;align-items:center;font:600 .7rem "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
 .tfh-k{color:#B8FF3C}.tfh-n{color:rgba(255,255,255,.6)}
-#tfh-cv{display:block;width:100%;height:auto;aspect-ratio:640/420;margin:.6rem 0 .4rem;border-radius:14px;background:#0E2C2D}
+#tfh-cv{display:block;width:100%;height:auto;aspect-ratio:640/440;margin:.6rem 0 .4rem;border-radius:14px;background:#0E2C2D}
 .tfh-live figcaption{display:grid;gap:.15rem;min-height:5.2em}
 .tfh-fn{font:600 .7rem "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#B8FF3C}
 .tfh-live figcaption b{font-family:var(--serif,"Fraunces",Georgia,serif);font-weight:400;font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.1}
 .tfh-line{font-size:.92rem;line-height:1.45;color:rgba(255,255,255,.85)}
 .tfh-live figcaption>*{transition:opacity .45s}.tfh-live.swap figcaption>*{opacity:0}
+.tfh-cr{font:400 .66rem "IBM Plex Mono",monospace;color:rgba(255,255,255,.5);margin-top:.15rem}
 .tfh-dots{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.7rem}
 .tfh-dots button{font:600 .7rem "IBM Plex Mono",monospace;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:.3rem .65rem;cursor:pointer}
 .tfh-dots button[aria-pressed="true"]{background:#B8FF3C;border-color:#B8FF3C;color:#12161A}
@@ -134,8 +135,8 @@
     </div>
     <figure class="tfh-live" aria-label="Animated models of four living systems that share strategies with the TradFest plan: grassland plant groups, staghorn coral, rock ants and cooperatively breeding cichlids.">
       <div class="tfh-top"><span class="tfh-k">Strategies from living systems</span><span class="tfh-n" id="tfh-n">01 / 04</span></div>
-      <canvas id="tfh-cv" width="640" height="420" aria-hidden="true"></canvas>
-      <figcaption><span class="tfh-fn" id="tfh-fn">Functional redundancy</span><b id="tfh-who">Inner Mongolian grasslands</b><span class="tfh-line" id="tfh-line">When one plant group is removed, the other keeps the grassland working.</span></figcaption>
+      <canvas id="tfh-cv" width="640" height="440" aria-hidden="true"></canvas>
+      <figcaption><span class="tfh-fn" id="tfh-fn">Functional redundancy</span><b id="tfh-who">Inner Mongolian grasslands</b><span class="tfh-line" id="tfh-line">Two plant groups do overlapping work. When one is removed, the other keeps the grassland working.</span><small class="tfh-cr" id="tfh-cr">Photo: Hulunbuir grasslands. Sergio Tittarini, CC BY 2.0</small></figcaption>
       <div class="tfh-dots" role="group" aria-label="Choose a living system"><button type="button" aria-pressed="true" data-i="0" aria-label="Grassland">01</button><button type="button" aria-pressed="false" data-i="1" aria-label="Staghorn coral">02</button><button type="button" aria-pressed="false" data-i="2" aria-label="Rock ants">03</button><button type="button" aria-pressed="false" data-i="3" aria-label="Cichlids">04</button><a href="#nature" class="tfh-go">See how each one shaped the plan &darr;</a></div>
     </figure>
   </header>
@@ -233,65 +234,140 @@ go(0);play();})();
 <script src="../../assets/site.js?v=20261208e"></script>
 <script>
 (function(){
-var cv=document.getElementById('tfh-cv');if(!cv)return;var c=cv.getContext('2d'),W=640,H=420,fig=cv.closest('.tfh-live');
+var cv=document.getElementById('tfh-cv');if(!cv)return;var c=cv.getContext('2d'),W=640,H=440,fig=cv.closest('.tfh-live');
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var SC=[{fn:'Functional redundancy',who:'Inner Mongolian grasslands',line:'When one plant group is removed, the other keeps the grassland working.'},
-{fn:'Modular organization',who:'Staghorn coral',line:'A colony of repeated polyps. Losing a few does not end the whole colony.'},
-{fn:'Distributed responsibility',who:'Rock ants',line:'Workers shift between foraging and brood care as the colony&rsquo;s needs change.'},
-{fn:'Adaptive role allocation',who:'Lake Tanganyika cichlids',line:'Helpers guard, clean and care for the brood. When one leaves, the rest cover only part of the gap.'}];
-var DUR=8,cur=0,t0=performance.now(),hold=false,last=0;
-function rnd(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);}
-function ease(x){return x<0?0:x>1?1:x*x*(3-2*x);}
-// phase for "loss then response" within a scene: 0..1 ramps between 2.2s and 4s, holds, recovers after 6.6s
-function loss(t){return ease((t-2.2)/1.6)*(1-ease((t-6.6)/1.2));}
-function bg(top,bot){var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bot);c.fillStyle=g;c.fillRect(0,0,W,H);}
-function label(txt,x,y,col){c.font='600 13px "IBM Plex Mono",monospace';c.fillStyle=col||'rgba(255,255,255,.75)';c.fillText(txt,x,y);}
-// 1 grassland
-function grass(t){bg('#16454a','#0e2c2d');var L=loss(t),gy=H-70;
- c.fillStyle='#24584a';c.fillRect(0,gy,W,70);
- // rhizome runners
- c.strokeStyle='rgba(184,255,60,.5)';c.lineWidth=2;c.beginPath();c.moveTo(20,gy+18);for(var x=20;x<W;x+=40)c.quadraticCurveTo(x+20,gy+26,x+40,gy+18);c.stroke();
- for(var i=0;i<46;i++){var x=14+i*13.6,isBunch=i%3===1,h=60+rnd(i)*40,sw=Math.sin(t*1.6+i*.5)*6;
-  if(isBunch){var a=1-L;if(a<.02)continue;c.globalAlpha=a;c.strokeStyle='#c9b458';c.lineWidth=2;for(var k=-2;k<=2;k++){c.beginPath();c.moveTo(x,gy);c.quadraticCurveTo(x+k*5,gy-h*.6,x+k*9+sw,gy-h);c.stroke();}c.globalAlpha=1;}
-  else{var hh=h*(1+L*.35);c.strokeStyle='#8fd6a8';c.lineWidth=3;c.beginPath();c.moveTo(x,gy+18);c.quadraticCurveTo(x+2,gy-hh*.5,x+sw*1.4,gy-hh);c.stroke();}}
- label('BUNCHGRASS',24,40,'#e3cf72');label('RHIZOMATOUS GRASS',24,62,'#8fd6a8');
- var cov=Math.round(100-L*18);c.fillStyle='rgba(255,255,255,.12)';c.fillRect(W-210,26,180,10);c.fillStyle='#B8FF3C';c.fillRect(W-210,26,180*cov/100,10);label('ECOSYSTEM FUNCTION',W-210,58);}
-// 2 coral
-var CB=null;function coralBuild(){CB=[];function br(x,y,a,len,d){var x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;CB.push({x:x,y:y,x2:x2,y2:y2,d:d});if(d<4){br(x2,y2,a-.42-rnd(x)*.2,len*.8,d+1);br(x2,y2,a+.38+rnd(y)*.2,len*.8,d+1);}}br(W/2,H-30,-Math.PI/2,90,0);}
-function coral(t){bg('#123f52','#0b2733');if(!CB)coralBuild();var L=loss(t);
- for(var i=0;i<14;i++){var y=(H-((t*30+i*60)%H));c.fillStyle='rgba(255,255,255,.08)';c.beginPath();c.arc(40+rnd(i)*560,y,2+rnd(i+3)*2,0,7);c.fill();}
- CB.forEach(function(b,j){c.strokeStyle='#d9a983';c.lineWidth=Math.max(3,12-b.d*2.2);c.lineCap='round';c.beginPath();c.moveTo(b.x,b.y);c.lineTo(b.x2,b.y2);c.stroke();
-  var lost=b.x2>W/2+40&&b.d>=2,n=4;for(var k=1;k<=n;k++){var px=b.x+(b.x2-b.x)*k/n,py=b.y+(b.y2-b.y)*k/n,pulse=1+.35*Math.sin(t*3+j+k),dead=lost?L:0;
-   c.fillStyle=dead>.5?'rgba(230,230,220,'+(.35+.4*dead)+')':'rgba(184,255,60,'+(.85-.6*dead)+')';c.beginPath();c.arc(px,py,(2.6*pulse)*(1-dead*.5),0,7);c.fill();}});
- label('LIVING POLYPS',24,40,'#B8FF3C');if(L>.2)label('TISSUE LOSS ON ONE BRANCH',W-270,40,'#f0e9dc');}
-// 3 ants
-var ANTS=null;function antsBuild(){ANTS=[];for(var i=0;i<30;i++)ANTS.push({x:W/2+(rnd(i)-.5)*80,y:H/2+(rnd(i+9)-.5)*80,s:.6+rnd(i+4)*.8,j:i});}
-function ants(t){bg('#2c3a2c','#1b241b');if(!ANTS)antsBuild();var L=loss(t);
- var F={x:120,y:H/2},B={x:W-120,y:H/2};
- c.fillStyle='rgba(201,180,88,.25)';c.beginPath();c.arc(F.x,F.y,90,0,7);c.fill();c.fillStyle='rgba(255,194,166,.25)';c.beginPath();c.arc(B.x,B.y,90,0,7);c.fill();
- var brood=6+Math.round(L*10);for(var k=0;k<brood;k++){c.fillStyle='#fff3e6';c.beginPath();c.ellipse(B.x-30+(k%5)*15,B.y-14+Math.floor(k/5)*14,5,3.4,0,0,7);c.fill();}
- for(var k=0;k<5;k++){c.fillStyle='#d9c25c';c.beginPath();c.arc(F.x-24+k*12,F.y+((k%2)*14-7),4,0,7);c.fill();}
- var toBrood=Math.round(ANTS.length*(.35+.35*L));
- ANTS.forEach(function(a,i){var goal=i<toBrood?B:F,ang=t*a.s+i,tx=goal.x+Math.cos(ang)*48,ty=goal.y+Math.sin(ang*1.3)*40;a.x+=(tx-a.x)*.02;a.y+=(ty-a.y)*.02;
-  c.fillStyle='#e9e4d6';c.beginPath();c.ellipse(a.x,a.y,6,3.4,ang,0,7);c.fill();c.beginPath();c.arc(a.x+Math.cos(ang)*7.5,a.y+Math.sin(ang)*7.5,3,0,7);c.fill();});
- label('FORAGING',F.x-36,F.y+100,'#e3cf72');label('BROOD CARE',B.x-44,B.y+100,'#ffc2a6');label('BROOD '+brood,B.x-30,B.y-86,'rgba(255,255,255,.7)');}
-// 4 cichlids
-function fish(x,y,a,col,s){c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);c.fillStyle=col;c.beginPath();c.ellipse(0,0,16,6.5,0,0,7);c.fill();c.beginPath();c.moveTo(-14,0);c.lineTo(-24,-7);c.lineTo(-24,7);c.closePath();c.fill();c.fillStyle='#0b2733';c.beginPath();c.arc(9,-1.5,1.6,0,7);c.fill();c.restore();}
-function cichlids(t){bg('#1d4f63','#0e2c38');var L=loss(t),cx=W/2,cy=H-120;
- c.fillStyle='#6f6a5c';c.beginPath();c.ellipse(cx,H-40,210,40,0,Math.PI,0);c.fill();c.fillStyle='#4f4a40';c.beginPath();c.ellipse(cx,cy+40,70,36,0,Math.PI,0);c.fill();
- for(var k=0;k<9;k++){c.fillStyle='#ffd9a8';c.beginPath();c.arc(cx-28+(k%5)*14,cy+30-Math.floor(k/5)*10,4,0,7);c.fill();}
- fish(cx-40+Math.sin(t)*6,cy-8,0,'#e8dfc8',1.25);fish(cx+42+Math.sin(t+1)*6,cy-12,Math.PI,'#e8dfc8',1.2);
- var n=4;for(var h=0;h<n;h++){var gone=h===3?L:0;if(gone>.98)continue;var r=120+h*16+(h<3?L*26:0),a=t*(.55+h*.07)+h*1.6,x=cx+Math.cos(a)*r,y=cy-40+Math.sin(a)*r*.42;
-  c.globalAlpha=1-gone;fish(x,y,a+Math.PI/2,'#bfe6ee',1.15);c.globalAlpha=1;}
- label('BREEDERS + BROOD',24,40,'#ffd9a8');label('HELPERS',24,62,'#bfe6ee');if(L>.2)label('ONE HELPER REMOVED',W-210,40,'#ffc2a6');}
-var DRAW=[grass,coral,ants,cichlids];
-var nEl=document.getElementById('tfh-n'),fnEl=document.getElementById('tfh-fn'),whoEl=document.getElementById('tfh-who'),lnEl=document.getElementById('tfh-line'),dots=[].slice.call(fig.querySelectorAll('.tfh-dots button'));
-function go(i){cur=(i+4)%4;t0=performance.now();fig.classList.add('swap');setTimeout(function(){fnEl.textContent=SC[cur].fn;whoEl.textContent=SC[cur].who;lnEl.innerHTML=SC[cur].line;nEl.textContent='0'+(cur+1)+' / 04';fig.classList.remove('swap');},300);dots.forEach(function(d,k){d.setAttribute('aria-pressed',k===cur?'true':'false');});ANTS=null;}
+var SC=[{fn:'Functional redundancy',who:'Inner Mongolian grasslands',line:'Two plant groups do overlapping work. When one is removed, the other keeps the grassland working.',img:'../../img/tradfest/grassland.jpg',cr:'Hulunbuir grasslands. Sergio Tittarini, CC BY 2.0'},
+{fn:'Modular organization',who:'Staghorn coral',line:'A colony of repeated polyps. Losing tissue on one branch does not end the whole colony.',img:'../../img/tradfest/coral.jpg',cr:'Staghorn coral. NOAA, public domain'},
+{fn:'Distributed responsibility',who:'Rock ants',line:'Workers shift between foraging and brood care as the colony&rsquo;s needs change.',img:'../../img/tradfest/rock-ant.jpg',cr:'Temnothorax albipennis. April Nobile, AntWeb.org, CC BY 4.0'},
+{fn:'Adaptive role allocation',who:'Lake Tanganyika cichlids',line:'Helpers guard, clean and care for the brood. When one leaves, the rest cover only part of the gap.',img:'../../img/tradfest/cichlid.jpg',cr:'Neolamprologus pulcher. Karin Schneeberger, CC BY-SA 4.0'}];
+var IMG=SC.map(function(s){var im=new Image();im.src=s.img;return im;});
+var DUR=10,cur=0,t0=performance.now(),hold=false,dpr=1,k=1;
+function size(){var r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.width*H/W*dpr);k=cv.width/W;}
+size();if('ResizeObserver' in window)new ResizeObserver(size).observe(cv);
+function R(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+function E(x){return x<0?0:x>1?1:x*x*(3-2*x);}
+function loss(t){return E((t-2.6)/1.8)*(1-E((t-8.2)/1.4));}
+function mono(txt,x,y,col,al){c.font='500 11.5px "IBM Plex Mono",monospace';c.textAlign=al||'left';c.fillStyle=col||'rgba(255,255,255,.72)';c.fillText(txt,x,y);c.textAlign='left';}
+function glow(x,y,r,col,a){var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col.replace('A',a));g.addColorStop(1,col.replace('A',0));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();}
+function rays(t,col){c.save();c.globalCompositeOperation='lighter';for(var i=0;i<7;i++){var x=60+i*95+Math.sin(t*.3+i)*20;var g=c.createLinearGradient(x,0,x+80,H*.8);g.addColorStop(0,col.replace('A',.10));g.addColorStop(1,col.replace('A',0));c.fillStyle=g;c.beginPath();c.moveTo(x,0);c.lineTo(x+38,0);c.lineTo(x+140,H*.8);c.lineTo(x+70,H*.8);c.closePath();c.fill();}c.restore();}
+function readout(a,b,d){var g=c.createLinearGradient(0,H-40,0,H);g.addColorStop(0,'rgba(5,15,16,0)');g.addColorStop(1,'rgba(5,15,16,.85)');c.fillStyle=g;c.fillRect(0,H-40,W,40);mono(a,14,H-13);mono(b,W/2,H-13,null,'center');mono(d,W-14,H-13,null,'right');}
+function inset(i,tag){var im=IMG[i],w=150,h=96,x=W-w-12,y=12;c.save();c.fillStyle='#000';c.fillRect(x-1,y-1,w+2,h+2);if(im.complete&&im.naturalWidth){var s=Math.max(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);}c.restore();mono(tag+' · OBSERVED',W-12,y+h+16,'rgba(255,255,255,.85)','right');}
+
+/* ---------- 1 grassland: two plant groups, one removed ---------- */
+function grass(t){var L=loss(t),gy=300;
+ var g=c.createLinearGradient(0,0,0,gy);g.addColorStop(0,'#1d4a57');g.addColorStop(.7,'#3d6f6a');g.addColorStop(1,'#7c8f62');c.fillStyle=g;c.fillRect(0,0,W,gy);
+ glow(470,120,140,'rgba(255,214,150,A)',.35);
+ c.fillStyle='#4f6f55';c.beginPath();c.moveTo(0,gy-40);for(var x=0;x<=W;x+=20)c.lineTo(x,gy-40-Math.sin(x*.012)*14-Math.sin(x*.031)*6);c.lineTo(W,gy);c.lineTo(0,gy);c.fill();
+ c.fillStyle='#5f7f57';c.beginPath();c.moveTo(0,gy-14);for(x=0;x<=W;x+=20)c.lineTo(x,gy-14-Math.sin(x*.02+1)*6);c.lineTo(W,gy);c.lineTo(0,gy);c.fill();
+ var sg=c.createLinearGradient(0,gy,0,H);sg.addColorStop(0,'#4a3826');sg.addColorStop(1,'#241a12');c.fillStyle=sg;c.fillRect(0,gy,W,H-gy);
+ for(var i=0;i<120;i++){c.fillStyle='rgba(255,230,190,'+(.05+R(i)*.08)+')';c.fillRect(R(i+1)*W,gy+6+R(i+2)*(H-gy-50),2,2);}
+ // rhizomes: horizontal stems with nodes
+ c.strokeStyle='#d9c08a';c.lineWidth=3.2;c.lineCap='round';c.beginPath();c.moveTo(-10,gy+30);for(x=-10;x<W+20;x+=60)c.bezierCurveTo(x+20,gy+40,x+40,gy+22,x+60,gy+30);c.stroke();
+ c.strokeStyle='#bfa774';c.lineWidth=2;c.beginPath();c.moveTo(-10,gy+62);for(x=-10;x<W+20;x+=70)c.bezierCurveTo(x+25,gy+70,x+45,gy+54,x+70,gy+62);c.stroke();
+ var nodes=[];for(x=20;x<W;x+=30)nodes.push(x);
+ // bunchgrass tufts with fibrous root balls
+ var tufts=[60,150,250,340,430,530,600];var a=1-L;
+ tufts.forEach(function(tx,j){c.globalAlpha=Math.max(a,.0);if(a>.01){c.strokeStyle='rgba(200,170,110,.7)';c.lineWidth=1;for(var r=0;r<14;r++){c.beginPath();c.moveTo(tx,gy);c.quadraticCurveTo(tx+(R(j*20+r)-.5)*40,gy+20,tx+(R(j*30+r)-.5)*36,gy+34+R(r+j)*26);c.stroke();}
+  for(var b=0;b<26;b++){var hh=70+R(j*40+b)*55,ang=(b/25-.5)*1.3,sw=Math.sin(t*1.7+tx*.02+b*.2)*7*(hh/120);var bx=tx+(b-13)*.9;
+   c.strokeStyle=b%3?'#cdb862':'#a99645';c.lineWidth=1.6;c.beginPath();c.moveTo(bx,gy);c.quadraticCurveTo(bx+ang*hh*.35,gy-hh*.55,bx+ang*hh*.7+sw,gy-hh);c.stroke();}}
+  c.globalAlpha=1;
+  if(L>.3){c.strokeStyle='rgba(255,194,166,'+(L*.8)+')';c.setLineDash([3,4]);c.lineWidth=1.2;c.beginPath();c.ellipse(tx,gy-2,20,6,0,0,7);c.stroke();c.setLineDash([]);}});
+ // rhizomatous shoots from nodes, more emerge when bunchgrass is gone
+ nodes.forEach(function(nx,j){var gap=tufts.some(function(tx){return Math.abs(tx-nx)<22;});var grow=gap?E((L-.25)/.6):1;if(grow<=0)return;
+  for(var b=0;b<4;b++){var hh=(65+R(j*9+b)*50)*grow*(1+L*.15),sw=Math.sin(t*1.5+nx*.03+b)*6*(hh/110),bx=nx+(b-1.5)*3;
+   var gg=c.createLinearGradient(0,gy,0,gy-hh);gg.addColorStop(0,'#4f8f6a');gg.addColorStop(1,'#a8e3b8');c.strokeStyle=gg;c.lineWidth=2.4;c.beginPath();c.moveTo(nx,gy+30);c.lineTo(bx,gy);c.quadraticCurveTo(bx+(b-1.5)*4,gy-hh*.6,bx+(b-1.5)*8+sw,gy-hh);c.stroke();}
+  c.fillStyle='#f0dca0';c.beginPath();c.arc(nx,gy+30,2.6,0,7);c.fill();});
+ mono('bunchgrass',14,24,'#e3cf72');mono('rhizomatous grass',14,42,'#a8e3b8');mono('rhizomes and roots',14,gy+20,'rgba(255,230,190,.7)');
+ if(L>.3)mono('bunchgrass removed',14,60,'rgba(255,194,166,'+L+')');
+ inset(0,'01a');
+ var groups=L>.5?1:2,cover=Math.round(100-L*14);readout('plant groups '+groups+' of 2','ground cover '+cover+'%','simplified');}
+
+/* ---------- 2 coral: modular polyps, local loss ---------- */
+var CB=null;function coralBuild(){CB=[];function br(x,y,a,len,w,d,id){var x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;var b={x:x,y:y,x2:x2,y2:y2,w:w,d:d,p:[]};var n=Math.round(len/9);for(var i=1;i<=n;i++){var s=i/n;b.p.push({s:s,side:(i%2?1:-1),ph:R(id*31+i)*6});}CB.push(b);
+  if(d<4){var sp=.45+R(id)*.2;br(x2,y2,a-sp,len*(.72+R(id+1)*.12),w*.72,d+1,id*2+1);br(x2,y2,a+sp*.9,len*(.7+R(id+2)*.12),w*.72,d+1,id*2+2);if(d===1)br(x2,y2,a+.05,len*.6,w*.66,d+2,id*3+7);}}
+ br(240,410,-Math.PI/2-.12,92,17,0,1);br(420,412,-Math.PI/2+.2,80,15,0,5);}
+function coral(t){if(!CB)coralBuild();var L=loss(t);
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1f6f86');g.addColorStop(.6,'#124459');g.addColorStop(1,'#0a2532');c.fillStyle=g;c.fillRect(0,0,W,H);rays(t,'rgba(200,245,255,A)');
+ var sg=c.createLinearGradient(0,380,0,H);sg.addColorStop(0,'#c9b48a');sg.addColorStop(1,'#7d6c4e');c.fillStyle=sg;c.beginPath();c.moveTo(0,392);for(var x=0;x<=W;x+=16)c.lineTo(x,392-Math.sin(x*.03)*4);c.lineTo(W,H);c.lineTo(0,H);c.fill();
+ for(var i=0;i<60;i++){var y=(H-((t*14+i*37)%H)),px=R(i)*W+Math.sin(t+i)*8;glow(px,y,4+R(i+5)*4,'rgba(220,255,200,A)',.35);}
+ var alive=0,total=0;
+ CB.forEach(function(b,j){var lost=b.x2>430&&b.d>=1&&b.y2<330;var f=lost?L:0;
+  var col=f>0?'rgb('+Math.round(214+30*f)+','+Math.round(160+80*f)+','+Math.round(122+110*f)+')':'#d6a07a';
+  c.strokeStyle=col;c.lineCap='round';c.lineWidth=b.w;c.beginPath();c.moveTo(b.x,b.y);c.lineTo(b.x2,b.y2);c.stroke();
+  c.strokeStyle='rgba(255,230,200,.25)';c.lineWidth=b.w*.3;c.beginPath();c.moveTo(b.x-b.w*.2,b.y);c.lineTo(b.x2-b.w*.2,b.y2);c.stroke();
+  var dx=b.x2-b.x,dy=b.y2-b.y,ln=Math.hypot(dx,dy),nx=-dy/ln,ny=dx/ln;
+  b.p.forEach(function(p){total++;var px=b.x+dx*p.s+nx*p.side*b.w*.45,py=b.y+dy*p.s+ny*p.side*b.w*.45;if(f>.6){c.fillStyle='rgba(255,255,245,.6)';c.beginPath();c.arc(px,py,1.6,0,7);c.fill();return;}alive++;
+   var open=.55+.45*Math.sin(t*2.2+p.ph),r=(3+open*3.2)*(1-f*.6);c.strokeStyle='rgba(205,255,150,'+(.85-f)+')';c.lineWidth=1;for(var q=0;q<8;q++){var an=q/8*6.283+t*.3;c.beginPath();c.moveTo(px,py);c.lineTo(px+Math.cos(an)*r,py+Math.sin(an)*r);c.stroke();}
+   c.fillStyle='#f6d08a';c.beginPath();c.arc(px,py,1.6,0,7);c.fill();});});
+ mono('living polyps',14,24,'#cdff96');if(L>.2)mono('tissue loss on one branch',14,42,'rgba(255,244,230,'+L+')');
+ inset(1,'02a');readout('polyps alive '+alive+' / '+total,'colony '+(alive>total*.5?'alive':'at risk'),'simplified');}
+
+/* ---------- 3 rock ants: workers shift tasks ---------- */
+var ANTS=null;function antsBuild(){ANTS=[];for(var i=0;i<30;i++)ANTS.push({x:320+(R(i)-.5)*200,y:250+(R(i+9)-.5)*60,a:R(i+3)*6,sp:.7+R(i+4)*.6,ph:R(i+8)*6,task:i<12?1:0});}
+function ant(x,y,a,t,ph,col){c.save();c.translate(x,y);c.rotate(a);c.strokeStyle=col;c.lineWidth=1;var lg=Math.sin(t*14+ph)*2.4;
+ for(var s=-1;s<=1;s+=2){c.beginPath();c.moveTo(1,0);c.lineTo(-3+lg,s*6);c.moveTo(3,0);c.lineTo(4-lg,s*6.5);c.moveTo(-1,0);c.lineTo(-6-lg,s*5.5);c.stroke();}
+ c.fillStyle=col;c.beginPath();c.ellipse(-6,0,4.2,3,0,0,7);c.fill();c.beginPath();c.ellipse(0,0,2.8,1.8,0,0,7);c.fill();c.beginPath();c.ellipse(5,0,2.6,2.4,0,0,7);c.fill();
+ c.beginPath();c.moveTo(7,-1);c.lineTo(10,-4);c.moveTo(7,1);c.lineTo(10,4);c.stroke();c.restore();}
+function ants(t){if(!ANTS)antsBuild();var L=loss(t);
+ c.fillStyle='#2b2620';c.fillRect(0,0,W,H);
+ // two rock slabs with a thin crevice nest between them
+ function slab(y0,y1,seed){var g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#6b6357');g.addColorStop(1,'#4a443b');c.fillStyle=g;c.beginPath();c.moveTo(0,y0);for(var x=0;x<=W;x+=24)c.lineTo(x,y0+Math.sin(x*.02+seed)*5);c.lineTo(W,y1);c.lineTo(0,y1);c.fill();
+  for(var i=0;i<90;i++){c.fillStyle='rgba(255,255,255,'+(.03+R(i+seed)*.05)+')';c.fillRect(R(i*3+seed)*W,y0+R(i*7+seed)*(y1-y0),3,2);}}
+ slab(0,170,1);c.save();c.scale(1,-1);c.translate(0,-H);slab(0,120,4);c.restore();
+ var ng=c.createLinearGradient(0,170,0,320);ng.addColorStop(0,'#1a1612');ng.addColorStop(1,'#14110e');c.fillStyle=ng;c.fillRect(0,170,W,150);
+ // entrance and outside foraging area on the left
+ c.fillStyle='rgba(201,180,88,.10)';c.fillRect(0,170,170,150);c.strokeStyle='rgba(255,230,190,.25)';c.setLineDash([4,5]);c.beginPath();c.moveTo(170,176);c.lineTo(170,314);c.stroke();c.setLineDash([]);
+ for(var f=0;f<7;f++){c.fillStyle='#d9c25c';c.beginPath();c.arc(40+R(f)*100,200+R(f+3)*100,3.2,0,7);c.fill();}
+ // brood pile: eggs, larvae, pupae; grows with demand
+ var bx=470,by=250,brood=10+Math.round(L*14);
+ for(var b=0;b<brood;b++){var ang=b*2.4,rr=6+Math.sqrt(b)*9,x=bx+Math.cos(ang)*rr*1.4,y=by+Math.sin(ang)*rr*.8,kind=b%3;
+  c.fillStyle=kind===0?'#fff6e8':kind===1?'#f4e6c8':'#e9d3a8';c.beginPath();if(kind===0)c.ellipse(x,y,2.6,1.8,ang,0,7);else if(kind===1)c.ellipse(x,y,4.4,3.2,ang,0,7);else c.ellipse(x,y,5.4,2.8,ang,0,7);c.fill();}
+ glow(bx,by,90,'rgba(255,194,166,A)',.12);
+ var need=Math.round(12+L*8);ANTS.forEach(function(a,i){a.task=i<need?1:0;
+  var tx,ty;if(a.task){var an=t*a.sp*.6+a.ph;tx=bx+Math.cos(an)*(50+R(i)*40);ty=by+Math.sin(an)*30;}else{var an2=t*a.sp*.5+a.ph;tx=85+Math.cos(an2)*60;ty=245+Math.sin(an2*1.3)*55;}
+  var dx=tx-a.x,dy=ty-a.y,d=Math.hypot(dx,dy)||1,v=Math.min(1.6,d*.05);var ta=Math.atan2(dy,dx);var da=((ta-a.a+9.42)%6.283)-3.14;a.a+=da*.12;a.x+=Math.cos(a.a)*v;a.y+=Math.sin(a.a)*v;a.y=Math.max(180,Math.min(310,a.y));
+  ant(a.x,a.y,a.a,t,a.ph,a.task?'#e8b98a':'#c9a96a');});
+ var nb=ANTS.filter(function(a){return a.task;}).length;
+ mono('rock surface',14,24);mono('outside: foraging',14,190,'#e3cf72');mono('nest crevice: brood care',W-14,190,'#ffc2a6','right');
+ inset(2,'03a');readout('foraging '+(30-nb)+' · brood care '+nb,'brood items '+brood,'simplified');}
+
+/* ---------- 4 cichlids: helpers at the nest, one removed ---------- */
+function fish(x,y,a,s,body,isHelper,t,ph){c.save();c.translate(x,y);c.scale(Math.cos(a)<0?-s:s,s);var tw=Math.sin(t*8+ph)*.25;
+ c.fillStyle='rgba(230,240,235,.55)';c.beginPath();c.moveTo(-14,0);c.quadraticCurveTo(-24,-10+tw*8,-30,-12+tw*10);c.lineTo(-24,0);c.lineTo(-30,12+tw*10);c.quadraticCurveTo(-24,10+tw*8,-14,0);c.fill();
+ c.beginPath();c.moveTo(-8,-6);c.quadraticCurveTo(2,-14,12,-6);c.fill();c.beginPath();c.moveTo(-6,6);c.quadraticCurveTo(0,11,8,6);c.fill();
+ var g=c.createLinearGradient(0,-8,0,8);g.addColorStop(0,body[0]);g.addColorStop(1,body[1]);c.fillStyle=g;c.beginPath();c.ellipse(0,0,18,7.2,0,0,7);c.fill();
+ c.strokeStyle='rgba(60,70,80,.55)';c.lineWidth=1.2;c.beginPath();c.moveTo(13,-3);c.lineTo(17,1);c.stroke();
+ c.fillStyle='#ffd27a';c.beginPath();c.arc(12,-2,2.4,0,7);c.fill();c.fillStyle='#0b1f2a';c.beginPath();c.arc(12.4,-2,1.2,0,7);c.fill();
+ c.strokeStyle='rgba(120,190,255,.6)';c.lineWidth=.8;c.beginPath();c.moveTo(-14,-11);c.quadraticCurveTo(-24,-12,-30,-12);c.moveTo(-14,11);c.quadraticCurveTo(-24,12,-30,12);c.stroke();c.restore();}
+function cichlids(t){var L=loss(t),cx=320,cy=322;
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2f7d8e');g.addColorStop(.55,'#185366');g.addColorStop(1,'#0c2b38');c.fillStyle=g;c.fillRect(0,0,W,H);rays(t,'rgba(210,250,255,A)');
+ for(var i=0;i<40;i++){var y=(H-((t*10+i*29)%H)),px=R(i+2)*W;c.fillStyle='rgba(255,255,255,.12)';c.beginPath();c.arc(px,y,1.2+R(i)*1.6,0,7);c.fill();}
+ // rocky bottom and shelter
+ var sg=c.createLinearGradient(0,360,0,H);sg.addColorStop(0,'#9c8f72');sg.addColorStop(1,'#5c5340');c.fillStyle=sg;c.beginPath();c.moveTo(0,375);for(var x=0;x<=W;x+=20)c.lineTo(x,375-Math.sin(x*.025)*5);c.lineTo(W,H);c.lineTo(0,H);c.fill();
+ for(i=0;i<12;i++){var rx=R(i+40)*W,rr=10+R(i+50)*22;var rg=c.createRadialGradient(rx-rr*.3,380-rr*.5,2,rx,380,rr);rg.addColorStop(0,'#a59c86');rg.addColorStop(1,'#5a5242');c.fillStyle=rg;c.beginPath();c.ellipse(rx,384,rr,rr*.6,0,Math.PI,0);c.fill();}
+ var shg=c.createRadialGradient(cx-30,cy-30,10,cx,cy,110);shg.addColorStop(0,'#8a806b');shg.addColorStop(1,'#4b4436');c.fillStyle=shg;c.beginPath();c.moveTo(cx-120,375);c.quadraticCurveTo(cx-110,cy-70,cx,cy-74);c.quadraticCurveTo(cx+110,cy-70,cx+120,375);c.fill();
+ c.fillStyle='#1b2a2c';c.beginPath();c.ellipse(cx,370,46,30,0,Math.PI,0);c.fill();
+ for(i=0;i<14;i++){c.fillStyle='#ffcf8a';c.beginPath();c.arc(cx-30+(i%7)*10,358-Math.floor(i/7)*8,3.2,0,7);c.fill();glow(cx-30+(i%7)*10,358-Math.floor(i/7)*8,6,'rgba(255,207,138,A)',.25);}
+ // breeders at the shelter
+ fish(cx-26+Math.sin(t*.9)*5,cy+24,0,1.25,['#f2ead6','#c8bfa6'],false,t,0);fish(cx+30+Math.sin(t*.8+1)*5,cy+16,Math.PI,1.15,['#f2ead6','#c8bfa6'],false,t,1);
+ // helpers patrol the territory; one is removed, the others widen their range
+ var cover=0;for(var h=0;h<4;h++){var gone=h===3?L:0;if(gone>.97)continue;var r=95+h*22+(h<3?L*30:0),sp=.5+h*.06,a=t*sp+h*1.57,x=cx+Math.cos(a)*r*1.35,y=cy-30+Math.sin(a)*r*.5;
+  c.globalAlpha=1-gone;fish(x,y,a+Math.PI/2,.95,['#e4f2ef','#a9c9c4'],true,t,h);c.globalAlpha=1;cover+=1-gone;}
+ var pct=Math.round(100-L*(1-.55)*25);
+ mono('breeders + brood',14,24,'#ffd9a8');mono('helpers',14,42,'#cfeee8');if(L>.2)mono('one helper removed',14,60,'rgba(255,194,166,'+L+')');
+ inset(3,'04a');readout('helpers '+Math.round(cover)+' of 4','brood care covered '+pct+'%','simplified');}
+
+var DRAW=[grass,coral,ants,cichlids],TAGS=['01a','02a','03a','04a'];
+var nEl=document.getElementById('tfh-n'),fnEl=document.getElementById('tfh-fn'),whoEl=document.getElementById('tfh-who'),lnEl=document.getElementById('tfh-line'),crEl=document.getElementById('tfh-cr'),dots=[].slice.call(fig.querySelectorAll('.tfh-dots button'));
+function go(i){cur=(i+4)%4;t0=performance.now();fig.classList.add('swap');setTimeout(function(){fnEl.textContent=SC[cur].fn;whoEl.textContent=SC[cur].who;lnEl.innerHTML=SC[cur].line;crEl.textContent='Photo: '+SC[cur].cr;nEl.textContent='0'+(cur+1)+' / 04';fig.classList.remove('swap');},300);dots.forEach(function(d,j){d.setAttribute('aria-pressed',j===cur?'true':'false');});ANTS=null;if(reduce)setTimeout(still,320);}
 dots.forEach(function(d){d.addEventListener('click',function(){hold=true;go(+d.dataset.i);});});
+function draw(t){c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);DRAW[cur](t);}
+function still(){draw(5.5);}
 var vis=true;if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(cv);
-function frame(now){requestAnimationFrame(frame);if(!vis)return;var t=(now-t0)/1000;if(!hold&&t>DUR){go(cur+1);t=0;}DRAW[cur](reduce?4:t%DUR);
- var fade=Math.min(1,t/.5);if(fade<1){c.fillStyle='rgba(14,44,45,'+(1-fade)+')';c.fillRect(0,0,W,H);}}
-if(reduce){DRAW[0](4);dots.forEach(function(d){d.addEventListener('click',function(){setTimeout(function(){DRAW[cur](4);},320);});});}else requestAnimationFrame(frame);
+function frame(now){requestAnimationFrame(frame);if(!vis)return;var t=(now-t0)/1000;if(!hold&&t>DUR){go(cur+1);t=0;}draw(t%DUR);
+ var fade=Math.min(1,t/.6);if(fade<1){c.fillStyle='rgba(10,30,32,'+(1-fade)+')';c.fillRect(0,0,W,H);}}
+IMG.forEach(function(im){im.onload=function(){if(reduce)still();};});
+if(reduce)still();else requestAnimationFrame(frame);
 })();
 </script>
 </body>

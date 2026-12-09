@@ -58,6 +58,18 @@
 .tfh-dots button[aria-pressed="true"]{background:#B8FF3C;border-color:#B8FF3C;color:#12161A}
 .tfh-go{margin-left:auto;font:500 .78rem "IBM Plex Mono",monospace;color:#fff}
 @media (max-width:860px){.tf-hero{grid-template-columns:1fr}.tfh-go{margin-left:0;flex-basis:100%;margin-top:.3rem}}
+/* desktop: the card matches the text column, from the crumb to the bottom of the meta box */
+@media (min-width:861px){
+.tf-hero{align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tfh-text>:first-child{margin-top:0}.tfh-text>:last-child{margin-bottom:0}
+.tfh-live{height:0;min-height:100%;display:flex;flex-direction:column;padding:.85rem 1rem .9rem}
+.tfh-stage{flex:1 1 auto;min-height:0;aspect-ratio:auto;margin:.5rem 0 .45rem}
+.tfh-live figcaption{min-height:0;gap:.1rem}
+.tfh-live figcaption b{font-size:clamp(1.15rem,1.8vw,1.4rem)}
+.tfh-line{font-size:.84rem;line-height:1.4}
+.tfh-dots{margin-top:.5rem}
+.tfh-note{margin-top:.5rem;font-size:.68rem;line-height:1.4}
+}
 .tf-hero h1{font-family:var(--serif,"Fraunces",Georgia,serif);font-weight:400;font-size:clamp(2.3rem,5vw,3.4rem);line-height:1.05;margin:.6rem 0 .3rem}
 .tf-sub{font-family:var(--serif,"Fraunces",Georgia,serif);font-size:clamp(1.25rem,2.6vw,1.6rem);color:var(--tg);margin:0 0 1.2rem}
 .tf-meta{background:var(--tl);border-radius:14px;padding:1rem 1.2rem}

@@ -11,6 +11,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=IBM+Plex+Mono:wght@300;400;500&family=Source+Serif+4:wght@400;600&display=swap">
 <style>
 body{margin:0}
+/* Dec 2026: hero flows straight into the three-layer diagram, no hard break */
+.lp-hero{padding-bottom:28px!important}
+.lp-journey{border-top:0!important;background:linear-gradient(180deg,rgba(244,247,248,0) 0,#F4F7F8 160px)!important}
+.lp-journey-in{padding-top:36px!important}
+@media (max-width:700px){.lp-hero{padding-bottom:12px!important}.lp-journey-in{padding-top:20px!important}}
 a{color:#1D2326}a:hover{color:#FF5C4D}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.12)}}
 @keyframes scan{from{top:0%}to{top:100%}}
@@ -220,7 +225,7 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
   </header>
 
   <!-- 1 · HOOK: specimen orbit -->
-  <section style="position: relative; max-width: 1200px; margin: 0 auto; padding: 40px 32px 90px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px; align-items: center">
+  <section class="lp-hero" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 40px 32px 90px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px; align-items: center">
     <div style="position: relative; z-index: 2">
       <p style="display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; background: #B8FF3C; padding: 6px 10px; margin: 0 0 24px">STRATEGY · BIOMIMICRY · INVENTION</p>
       <h1 class="lp-h1" style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 52px; line-height: 1.06; letter-spacing: -.01em; margin: 0"><span class="ht-final">SOME FUTURES IMAGINE TECHNOLOGY OUTRUNNING LIFE.<br><span style="color: #FF5C4D">I BUILD TECHNOLOGY THAT LEARNS FROM LIFE.</span></span><span class="ht-stage" aria-hidden="true"><span class="ht-g">WHAT IF THE CHALLENGES WE FACE TODAY<br><span class="ht-c">HAVE ALREADY BEEN SOLVED IN NATURE?</span></span><span class="ht-g">WHAT COULD WE CREATE<br><span class="ht-c">THAT WE HAVEN’T YET IMAGINED?</span></span><span class="ht-g">SOME FUTURES IMAGINE TECHNOLOGY OUTRUNNING LIFE.<br><span class="ht-c">I BUILD TECHNOLOGY THAT LEARNS FROM LIFE.</span></span><span class="ht-live"></span></span></h1>
@@ -244,44 +249,9 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
     </div></div>
   </section>
 
-  <!-- 2b · THREE PRACTICE AREAS -->
-  <section class="sv" aria-labelledby="sv-h">
-    <div class="sv-wrap">
-      <p class="sv-k">THREE PRACTICE AREAS</p>
-      <h2 id="sv-h">Strategy. Biomimicry. Invention.</h2>
-      <p class="sv-lede"><a href="about/" style="color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px">I&rsquo;m Genell Zuciya</a>, and Nexus Lab Space is my independent innovation hub, exploring what becomes possible when we learn from life. I develop strategies, invent technologies and create experiences that expand how people interact with their environments and one another, across scales, from an individual object to an entire community.</p>
-      <div class="sv-grid">
-        <a class="sv-card" href="lab/#case-urban-nexus" style="--sc:#2E787A">
-          <span class="sv-n">01</span>
-          <span class="sv-t">Strategy</span>
-          <span class="sv-q">What possibilities haven&rsquo;t we considered?</span>
-          <span class="sv-d">Challenge framing, systems mapping, spatial strategy, social innovation and strategic advisory.</span>
-          <span class="sv-p">PROOF · URBAN NEXUS &#8599;</span>
-        </a>
-        <a class="sv-card" href="lab/#case-storm-fuel" style="--sc:#2E9E5B">
-          <span class="sv-n">02</span>
-          <span class="sv-t">Biomimicry</span>
-          <span class="sv-s">Nature-inspired design</span>
-          <span class="sv-q">What can we learn from living systems?</span>
-          <span class="sv-d">Biological research, functional analysis, life-centered design and bioinspired strategies.</span>
-          <span class="sv-p">PROOF · STORM FUEL &#8599;</span>
-        </a>
-        <a class="sv-card" href="lab/#case-leafquest" style="--sc:#FF6F61">
-          <span class="sv-n">03</span>
-          <span class="sv-t">Invention</span>
-          <span class="sv-q">How can we bring an idea to life?</span>
-          <span class="sv-d">Creative technology, AI, physical and digital products, immersive experiences and prototyping.</span>
-          <span class="sv-p">PROOF · LEAFQUEST &#8599;</span>
-        </a>
-      </div>
-      <p class="sv-note">These aren&rsquo;t sequential steps. You can bring me in for one of them, or a project can use all three.</p>
-      <a class="sv-more" href="consultancy/">Partner with me &rarr;</a>
-    </div>
-  </section>
-
   <!-- 2 · THREE LAYERS -->
-  <section style="background: #F4F7F8; border-top: 1px solid #C8D1D4; border-bottom: 1px solid #C8D1D4">
-    <div style="max-width: 1200px; margin: 0 auto; padding: 90px 32px; display: grid; grid-template-columns: minmax(0, 1fr) 730px; gap: 40px; align-items: start" class="lp-tl">
+  <section class="lp-journey" style="background: #F4F7F8; border-top: 1px solid #C8D1D4; border-bottom: 1px solid #C8D1D4">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 90px 32px; display: grid; grid-template-columns: minmax(0, 1fr) 730px; gap: 40px; align-items: start" class="lp-tl lp-journey-in">
       <div class="lp-tl-copy" style="position: sticky; top: 32px; padding-top: 8px">
         <p style="font: 12px 'IBM Plex Mono', monospace; letter-spacing: .14em; color: #FF5C4D; margin: 0 0 16px">READ ANY PROJECT IN THREE LAYERS</p>
         <h2 style="font-family: 'Source Serif 4', serif; font-weight: 600; font-size: 44px; line-height: 1.08; margin: 0">An organism.<br>A strategy.<br>A thing I built.</h2>
@@ -472,6 +442,41 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
         <figure style="position: absolute; left: 444px; top: 836px; width: 266px; margin: 0"><div style="position: relative; height: 110px; border: 1px solid #2E787A; background: #12191B url(img/drone-blender.jpg) center / cover"><span style="position: absolute; left: 6px; top: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: #1D2326; background: #B8FF3C; padding: 2px 6px">IN PROGRESS</span></div><figcaption style="margin-top: 6px; font-size: 11px; line-height: 1.35; color: #3B454A">Blender prototype of the drone grid. Channel shifting is added next, before any flight testing.</figcaption></figure>
       </div></div>
       </div>
+    </div>
+  </section>
+
+  <!-- 2b · THREE PRACTICE AREAS -->
+  <section class="sv" aria-labelledby="sv-h">
+    <div class="sv-wrap">
+      <p class="sv-k">THREE PRACTICE AREAS</p>
+      <h2 id="sv-h">Strategy. Biomimicry. Invention.</h2>
+      <p class="sv-lede"><a href="about/" style="color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px">I&rsquo;m Genell Zuciya</a>, and Nexus Lab Space is my independent innovation hub, exploring what becomes possible when we learn from life. I develop strategies, invent technologies and create experiences that expand how people interact with their environments and one another, across scales, from an individual object to an entire community.</p>
+      <div class="sv-grid">
+        <a class="sv-card" href="lab/#case-urban-nexus" style="--sc:#2E787A">
+          <span class="sv-n">01</span>
+          <span class="sv-t">Strategy</span>
+          <span class="sv-q">What possibilities haven&rsquo;t we considered?</span>
+          <span class="sv-d">Challenge framing, systems mapping, spatial strategy, social innovation and strategic advisory.</span>
+          <span class="sv-p">PROOF · URBAN NEXUS &#8599;</span>
+        </a>
+        <a class="sv-card" href="lab/#case-storm-fuel" style="--sc:#2E9E5B">
+          <span class="sv-n">02</span>
+          <span class="sv-t">Biomimicry</span>
+          <span class="sv-s">Nature-inspired design</span>
+          <span class="sv-q">What can we learn from living systems?</span>
+          <span class="sv-d">Biological research, functional analysis, life-centered design and bioinspired strategies.</span>
+          <span class="sv-p">PROOF · STORM FUEL &#8599;</span>
+        </a>
+        <a class="sv-card" href="lab/#case-leafquest" style="--sc:#FF6F61">
+          <span class="sv-n">03</span>
+          <span class="sv-t">Invention</span>
+          <span class="sv-q">How can we bring an idea to life?</span>
+          <span class="sv-d">Creative technology, AI, physical and digital products, immersive experiences and prototyping.</span>
+          <span class="sv-p">PROOF · LEAFQUEST &#8599;</span>
+        </a>
+      </div>
+      <p class="sv-note">These aren&rsquo;t sequential steps. You can bring me in for one of them, or a project can use all three.</p>
+      <a class="sv-more" href="consultancy/">Partner with me &rarr;</a>
     </div>
   </section>
 

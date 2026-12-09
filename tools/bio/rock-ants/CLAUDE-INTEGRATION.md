@@ -1,0 +1,4 @@
+
+## v0.2 integration — Distributed responsibility
+Read README.md, organism.json, VALIDATION.md and demo.html. Use illustration.svg; scope every ID, URL and CSS per instance. Preserve named groups, painter order and anatomy.svg. Explicit view enum: normal, demand, reserve. Preserve aria-pressed, visible focus, explanations and exact visible disclaimer: Conceptual educational illustration. These are selected visual states, not a time sequence or a scientifically validated simulation.
+Only fade/highlight authored groups. Use manifest animation hooks for decorative, pauseable local movement; no measured tracks, growth or time. Do not animate coral skeleton. Site may replace #bg-habitat, toggle #layer-grain and #label-card. Preserve existing layout and site styling. Test all views in any order, keyboard, reduced motion, 320px mobile, repeated instances, no console errors and no external requests. Do not publish without review.

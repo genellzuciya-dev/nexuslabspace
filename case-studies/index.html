@@ -26,8 +26,8 @@
   </div>
 </header>
 <main id="top">
-<div class="page-head"><div class="wrap"><p class="crumb"><a href="../">Nexus Lab Space</a> · Case studies</p><h1>Case studies</h1><p class="page-lede">Case studies are being polished. Check back soon.</p></div></div>
-<section id="journal" hidden>
+<div class="page-head"><div class="wrap"><p class="crumb"><a href="../">Nexus Lab Space</a> · Case studies</p><h1>Case studies</h1><p class="page-lede">Field studies and essays from my research, with their sources.</p></div></div>
+<section id="journal">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -37,7 +37,7 @@
         <p>Book studies, field studies and essays, published with their data and their corrections. This is where I practice looking closely, in the open.</p>
       </div>
       <ul class="studies">
-        <li class="study" hidden>
+        <li class="study" id="practice-of-joining">
           <details class="jx">
             <summary>
               <span class="phaseTag">Essay · Behavior</span>
@@ -215,7 +215,7 @@
             </div>
           </details>
         </li>
-        <li class="study">
+        <li class="study" id="fairy-circles">
           <details class="jx">
             <summary>
               <span class="phaseTag">Book study · Self-organization</span>
@@ -321,5 +321,6 @@
 </footer>
 <div class="cur" id="cur" aria-hidden="true"></div><div class="cur-ring" id="curRing" aria-hidden="true"></div>
 <script src="../assets/site.js?v=20261208e"></script>
+<script>/* open the study named in the link, e.g. #fairy-circles */(function(){function open(){var h=location.hash.slice(1);if(!h)return;var li=document.getElementById(h);if(!li||!li.classList.contains('study'))return;var d=li.querySelector('details');if(d){d.open=true;setTimeout(function(){li.scrollIntoView({block:'start'})},60);}}window.addEventListener('hashchange',open);open();})();</script>
 </body>
 </html>

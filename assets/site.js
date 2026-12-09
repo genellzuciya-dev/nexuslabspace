@@ -1107,7 +1107,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     {who:'Fairy circles',verb:'Organizes',fun:1,say:'In the Namib Desert, grass and bare sand self-organize into a repeating pattern: bare circles about 10 m apart, most with six neighbors.'},
     {who:'Urban Nexus',verb:'Organizes',say:'Urban Nexus organizes environmental, economic, and community data for all 376 block groups in Albuquerque into one shared frame.'},
     {who:'Fairy circles',verb:'Shares',fun:1,say:'Grasses at the edge extend their roots into the bare center, where the sand holds moisture as a reservoir for the surrounding grass.'},
-    {who:'Urban Nexus',verb:'Shares',say:'Civic planners switch between economic, ecology, and life-centered lenses to see where shared resources are thin, block by block. It does not rank places or suggest what to build.'},
+    {who:'Urban Nexus',verb:'Shares',say:'Civic planners switch between economic, ecology, and life-centered lenses to see where shared resources are thin, block by block. The synthesis lens offers ideas to explore, never mandated solutions.'},
     {who:'Fairy circles',verb:'Responds',fun:1,say:'The pattern follows the rain. Less rain widens the gaps and more rain closes them, so no clump sits closer to the water than its neighbors.'},
     {who:'Urban Nexus',verb:'Responds',say:'A community chatbot, now in development, answers residents only from verified data about their city, and what they ask feeds back to planners.'}];
   var B=[0,7,16,24,33,41,50,58], END=61; var titleEl=window.nlTitleCard(box,'Fairy circles');

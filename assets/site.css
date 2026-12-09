@@ -3526,7 +3526,4 @@ html body .page-head.page-head{position:relative;overflow:hidden;background-colo
   .op-svc .svc-sp .svc-list{gap:.4rem}
 }
 .op-detail.op-svc{padding:0;background:transparent;box-shadow:none;margin-right:10px}
-/* Contact: the card sits over the watercolor, so give it room and keep it readable */
-.co-card .svc{margin:0 auto;max-width:520px}
-.co-card .svc .svc-tag{font-size:.98rem}.co-card .svc .svc-prep,.co-card .svc .svc-note{font-size:.86rem}
 @media (max-width:640px){.svc{box-shadow:6px 6px 0 var(--svc-shadow,#FF8A78)}.svc-sp{box-shadow:6px 6px 0 #B8FF3C}.op-detail.op-svc{margin-right:6px}}

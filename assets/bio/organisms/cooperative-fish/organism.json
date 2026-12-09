@@ -1,0 +1,84 @@
+{
+  "id": "cooperative-fish",
+  "scientificName": "Neolamprologus pulcher",
+  "commonName": "Cooperative breeding cichlid",
+  "lens": "Adaptive role allocation",
+  "caseStudyLensLabel": "Adaptive role allocation",
+  "views": [
+    {
+      "id": "normal",
+      "label": "Observe group",
+      "explanation": "A breeding pair and smaller helpers occupy a rocky habitat near a breeding shelter. Helpers contribute to care, defense and maintenance."
+    },
+    {
+      "id": "care",
+      "label": "Brood care",
+      "explanation": "A helper near the breeding shelter is emphasized. Helpers contribute to care of eggs and larvae."
+    },
+    {
+      "id": "territory",
+      "label": "Territory tasks",
+      "explanation": "Illustrative maintenance and defense participants are emphasized."
+    },
+    {
+      "id": "helper-absent",
+      "label": "One helper absent",
+      "explanation": "One helper is faded and the breeding pair and remaining helpers near the brood are highlighted. Experiments found only partial compensation when help declined. No amount of compensation is shown or implied."
+    }
+  ],
+  "references": [
+    {
+      "title": "Experimental evidence for helper effects in a cooperatively breeding cichlid",
+      "journal": "Behavioral Ecology",
+      "year": 2005,
+      "role": "primary",
+      "doi": "10.1093/beheco/ari042"
+    },
+    {
+      "title": "Partial brood care compensation by female breeders in response to experimental manipulation of alloparental care",
+      "journal": "Animal Behaviour",
+      "year": 2013,
+      "role": "primary",
+      "doi": "10.1016/j.anbehav.2013.03.045"
+    },
+    {
+      "title": "The early social environment affects social competence in a cooperative breeder",
+      "journal": "Proceedings of the Royal Society B",
+      "year": 2012,
+      "role": "secondary",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3328768/"
+    },
+    {
+      "title": "Divergence of developmental trajectories is triggered interactively by early social and ecological experience in a cooperative breeder",
+      "journal": "PNAS",
+      "year": 2017,
+      "role": "secondary",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5676887/"
+    }
+  ],
+  "animatableGroups": [
+    "fish-breeder-f-hover",
+    "fish-breeder-f-tail",
+    "fish-breeder-f-fins",
+    "fish-breeder-m-hover",
+    "fish-breeder-m-tail",
+    "fish-breeder-m-fins",
+    "fish-helper-1-hover",
+    "fish-helper-1-tail",
+    "fish-helper-1-fins",
+    "fish-helper-2-hover",
+    "fish-helper-2-tail",
+    "fish-helper-2-fins",
+    "fish-helper-3-hover",
+    "fish-helper-3-tail",
+    "fish-helper-3-fins",
+    "fish-helper-4-hover",
+    "fish-helper-4-tail",
+    "fish-helper-4-fins"
+  ],
+  "viewBox": "0 0 940 600",
+  "provenance": "Original procedural Python/SVG artwork and HTML/CSS/JS; no third-party images, fonts or textures. References inform the illustrations but are not bundled or sublicensed. Verify commercial-use, attribution and derivative terms for any future external asset. AI-generated elements may not qualify for exclusive copyright; no legal clearance guarantee.",
+  "reviewStatus": "expert review outstanding",
+  "tier": "conceptual illustration",
+  "viewCss": ".stage[data-state=care] .fish:not(.care){opacity:.35}.stage[data-state=territory] .fish:not(.maintain):not(.defend){opacity:.35}.stage[data-state=helper-absent] #fish-helper-4{opacity:.12}.stage[data-state=helper-absent] #fish-helper-3{opacity:.35}.stage[data-state=helper-absent] #fish-brood{filter:brightness(1.18)}"
+}

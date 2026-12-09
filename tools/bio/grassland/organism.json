@@ -1,0 +1,79 @@
+{
+  "id": "grassland",
+  "scientificName": "Leymus chinensis type / Stipa type",
+  "commonName": "Inner Mongolian steppe grasses",
+  "lens": "Functional redundancy",
+  "caseStudyLensLabel": "Functional redundancy",
+  "views": [
+    {
+      "id": "normal",
+      "label": "Living community",
+      "explanation": "Perennial rhizomatous grasses and perennial bunchgrasses can contribute to overlapping ecosystem functions."
+    },
+    {
+      "id": "removal",
+      "label": "One plant group removed",
+      "explanation": "The bunchgrass group fades to represent an illustrative removal, not a modeled outcome. No compensatory change is shown."
+    },
+    {
+      "id": "roots",
+      "label": "Explore belowground",
+      "explanation": "Fibrous roots and horizontal rhizomes are highlighted separately. Rhizomes are underground stems, not roots."
+    }
+  ],
+  "references": [
+    {
+      "title": "Effects of functional diversity loss on ecosystem functions are influenced by compensation",
+      "journal": "Ecology",
+      "year": 2016,
+      "role": "primary",
+      "doi": "10.1002/ecy.1460"
+    },
+    {
+      "title": "Species asynchrony and response diversity determine multifunctional stability of natural grasslands",
+      "journal": "Journal of Ecology",
+      "year": 2019,
+      "role": "secondary",
+      "doi": "10.1111/1365-2745.13151"
+    },
+    {
+      "title": "Species richness effects on grassland recovery from drought depend on community productivity in a multisite experiment",
+      "journal": "Ecology Letters",
+      "year": 2017,
+      "role": "secondary",
+      "doi": "10.1111/ele.12848"
+    },
+    {
+      "title": "Biodiversity–stability relationships strengthen over time in a long-term grassland experiment",
+      "journal": "Nature Communications",
+      "year": 2022,
+      "role": "secondary",
+      "url": "https://www.nature.com/articles/s41467-022-35189-2"
+    }
+  ],
+  "animatableGroups": [
+    "grass-bunch-1-leaves",
+    "grass-bunch-1-awns",
+    "grass-bunch-2-leaves",
+    "grass-bunch-2-awns",
+    "grass-rhizomatous-1-leaves",
+    "grass-rhizomatous-1-awns",
+    "grass-rhizomatous-2-leaves",
+    "grass-rhizomatous-2-awns",
+    "grass-rhizomatous-3-leaves",
+    "grass-rhizomatous-3-awns",
+    "grass-rhizomatous-4-leaves",
+    "grass-rhizomatous-4-awns",
+    "grass-rhizomatous-5-leaves",
+    "grass-rhizomatous-5-awns",
+    "grass-rhizomatous-6-leaves",
+    "grass-rhizomatous-6-awns",
+    "grass-rhizomatous-7-leaves",
+    "grass-rhizomatous-7-awns"
+  ],
+  "viewBox": "0 0 940 600",
+  "provenance": "Original procedural Python/SVG artwork and HTML/CSS/JS; no third-party images, fonts or textures. References inform the illustrations but are not bundled or sublicensed. Verify commercial-use, attribution and derivative terms for any future external asset. AI-generated elements may not qualify for exclusive copyright; no legal clearance guarantee.",
+  "reviewStatus": "expert review outstanding",
+  "tier": "conceptual illustration",
+  "viewCss": ".stage[data-state=removal] .bunch{opacity:.14}.stage[data-state=roots] .leaves,.stage[data-state=roots] .awns{opacity:.28}.stage[data-state=roots] #grass-structure-labels{display:inline}"
+}

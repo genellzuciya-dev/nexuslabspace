@@ -1,0 +1,72 @@
+{
+  "id": "rock-ants",
+  "scientificName": "Temnothorax albipennis",
+  "commonName": "Rock ants",
+  "lens": "Distributed responsibility",
+  "caseStudyLensLabel": "Distributed responsibility",
+  "views": [
+    {
+      "id": "normal",
+      "label": "Observe colony",
+      "explanation": "Workers respond to changing demands for foraging and brood care. Individual characteristics and encounters with tasks can influence how workers shift effort."
+    },
+    {
+      "id": "demand",
+      "label": "Changing task demands",
+      "explanation": "Brood-care workers and foragers are highlighted as examples of tasks with changing demand. Individual characteristics and encounters with tasks influence allocation."
+    },
+    {
+      "id": "reserve",
+      "label": "Explore less-active workers",
+      "explanation": "Less-active workers are highlighted. A related-species study of T. rugatulus investigated reserve workers; this is not a claim that every T. albipennis worker is interchangeable."
+    }
+  ],
+  "references": [
+    {
+      "title": "Flexible task allocation and the organization of work in ants",
+      "journal": "Proceedings of the Royal Society B",
+      "year": 2009,
+      "role": "primary",
+      "doi": "10.1098/rspb.2009.1244"
+    },
+    {
+      "title": "Who needs “lazy” workers? Inactive workers act as a “reserve” labor force replacing active workers, but inactive workers are not replaced when they are removed (related species: T. rugatulus)",
+      "journal": "PLOS ONE",
+      "year": 2017,
+      "role": "secondary",
+      "doi": "10.1371/journal.pone.0184074"
+    },
+    {
+      "title": "Dynamic task allocation: how and why do social insect workers take on new tasks? (related species: T. rugatulus)",
+      "journal": "Animal Behaviour",
+      "year": 2020,
+      "role": "secondary",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0003347219303136"
+    }
+  ],
+  "animatableGroups": [
+    "ant-nurse-1-legs",
+    "ant-nurse-1-antennae",
+    "ant-nurse-2-legs",
+    "ant-nurse-2-antennae",
+    "ant-nurse-3-legs",
+    "ant-nurse-3-antennae",
+    "ant-inactive-4-legs",
+    "ant-inactive-4-antennae",
+    "ant-inactive-5-legs",
+    "ant-inactive-5-antennae",
+    "ant-forager-6-legs",
+    "ant-forager-6-antennae",
+    "ant-forager-7-legs",
+    "ant-forager-7-antennae",
+    "ant-forager-8-legs",
+    "ant-forager-8-antennae",
+    "ant-inactive-9-legs",
+    "ant-inactive-9-antennae"
+  ],
+  "viewBox": "0 0 940 600",
+  "provenance": "Original procedural Python/SVG artwork and HTML/CSS/JS; no third-party images, fonts or textures. References inform the illustrations but are not bundled or sublicensed. Verify commercial-use, attribution and derivative terms for any future external asset. AI-generated elements may not qualify for exclusive copyright; no legal clearance guarantee.",
+  "reviewStatus": "expert review outstanding",
+  "tier": "conceptual illustration",
+  "viewCss": ".stage[data-state=demand] #ant-demand{display:inline}.stage[data-state=demand] .inactive{opacity:.30}.stage[data-state=reserve] .worker:not(.inactive){opacity:.35}"
+}

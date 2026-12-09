@@ -1,0 +1,54 @@
+/* Nexus Lab Space biological illustration exhibit: natural history vitrine in the site's paper and deep-sea teal palette */
+.bex{--bex-ink:#12161A;--bex-teal:#12393A;--bex-teal2:#2E787A;--bex-paper:#FFFDF6;--bex-lime:#B8FF3C;margin:0;font:inherit;color:var(--bex-ink)}
+.bex-vitrine{position:relative;border-radius:16px;overflow:hidden;background:var(--bex-teal);border:2px solid var(--bex-ink);box-shadow:inset 0 0 0 6px rgba(255,253,246,.06),inset 0 -40px 60px -30px rgba(0,0,0,.45)}
+.bex-vitrine::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 30% 20%,rgba(255,253,246,.10),transparent 55%),radial-gradient(100% 80% at 50% 120%,rgba(0,0,0,.28),transparent 60%)}
+.bex-stage{position:relative;aspect-ratio:940/600;width:100%}
+.bex-stage svg,.bex-fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bex-fallback{object-fit:cover}
+.bex-stage g,.bex-stage .loss-patch,.bex-stage ellipse{transition:opacity .35s ease,filter .35s ease}
+.bex-placard{position:absolute;left:12px;top:12px;z-index:2;display:grid;gap:1px;max-width:min(72%,340px);padding:.5rem .7rem .55rem;background:rgba(255,253,246,.94);border:1.5px solid var(--bex-ink);border-radius:8px;box-shadow:3px 3px 0 var(--bex-lime)}
+.bex-tag{font:600 .62rem "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--bex-teal2)}
+.bex-sci{font-family:var(--serif,"Fraunces",Georgia,serif);font-size:1.05rem;line-height:1.15;color:var(--bex-ink)}
+.bex-common{font-size:.76rem;line-height:1.3;color:#3b4a4f}
+.bex-motion{position:absolute;right:10px;bottom:10px;z-index:2;min-height:36px;padding:.35rem .75rem;border-radius:999px;border:1.5px solid rgba(255,253,246,.6);background:rgba(18,22,26,.55);color:#fff;font:600 .66rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.bex-motion:focus-visible,.bex-view:focus-visible,.bex-more summary:focus-visible{outline:3px solid var(--bex-lime);outline-offset:2px}
+.bex-panel{display:grid;gap:.6rem;margin-top:.8rem}
+.bex-views{display:flex;flex-wrap:wrap;gap:.45rem}
+.bex-view{min-height:44px;padding:.5rem .95rem;border-radius:999px;border:1.5px solid var(--bex-ink);background:#fff;color:var(--bex-ink);font:600 .82rem/1.2 inherit;cursor:pointer;text-align:left}
+.bex-view[aria-pressed="true"]{background:var(--bex-teal);color:#fff;box-shadow:3px 3px 0 var(--bex-lime)}
+.bex-explain{margin:0;min-height:3em;font-size:.95rem;line-height:1.5}
+.bex-note{margin:0;padding:.6rem .8rem;border-left:3px solid var(--bex-teal2);background:var(--bex-paper);font-size:.82rem;line-height:1.45;color:#2b3236}
+.bex-extra{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.bex-more{flex:1 1 220px}
+.bex-more summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font:600 .74rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bex-teal2)}
+.bex-anatomy{background:var(--bex-paper);border:1px solid rgba(18,22,26,.15);border-radius:10px;overflow:hidden;max-width:620px}
+.bex-anatomy svg{display:block;width:100%;height:auto}
+.bex-refs{margin:.2rem 0 .4rem;padding-left:1.2rem;font-size:.82rem;line-height:1.45}.bex-refs a{color:inherit}
+.bex-prov{margin:0;font-size:.74rem;color:#56656a}
+.bex-error .bex-stage::before{content:"Illustration unavailable";position:absolute;inset:auto 0 45% 0;text-align:center;color:#fff;font:600 .8rem "IBM Plex Mono",monospace;z-index:1}
+
+/* Decorative motion: authored hook groups only, never the coral skeleton */
+@media (prefers-reduced-motion:no-preference){
+  .bex-a{transform-box:fill-box;animation-duration:5s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate;animation-delay:var(--bex-d,0s)}
+  .bex-a-leaves{transform-origin:50% 100%;animation-name:bxSway;animation-duration:5.6s}
+  .bex-a-awns{transform-origin:50% 100%;animation-name:bxSway2;animation-duration:4.4s}
+  .bex-a-antennae{transform-origin:50% 50%;animation-name:bxTap;animation-duration:1.9s}
+  .bex-a-legs{transform-origin:50% 50%;animation-name:bxStep;animation-duration:1.3s}
+  .bex-a-hover{animation-name:bxHover;animation-duration:4.2s}
+  .bex-a-tail{transform-origin:100% 50%;animation-name:bxTail;animation-duration:1.6s}
+  .bex-a-fins{transform-origin:50% 50%;animation-name:bxFin;animation-duration:2.4s}
+  .bex-a-particles{animation-name:bxDrift;animation-duration:9s}
+  .bex-a-light{animation-name:bxLight;animation-duration:7s}
+  .bex-paused .bex-a,.bex-off .bex-a{animation-play-state:paused}
+}
+@keyframes bxSway{from{transform:rotate(-1.3deg)}to{transform:rotate(1.4deg)}}
+@keyframes bxSway2{from{transform:rotate(-2.2deg)}to{transform:rotate(2deg)}}
+@keyframes bxTap{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes bxStep{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+@keyframes bxHover{from{transform:translateY(-2.5px)}to{transform:translateY(2.5px)}}
+@keyframes bxTail{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes bxFin{from{transform:scaleY(.94)}to{transform:scaleY(1.04)}}
+@keyframes bxDrift{from{transform:translate(0,0)}to{transform:translate(8px,-12px)}}
+@keyframes bxLight{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bex-stage g,.bex-stage ellipse{transition:none}}
+@media (max-width:560px){.bex-placard{position:static;max-width:none;border:0;border-top:1.5px solid var(--bex-ink);border-radius:0;box-shadow:none;padding:.45rem .65rem}.bex-sci{font-size:.9rem}.bex-common{font-size:.68rem}.bex-motion{right:6px;bottom:6px;font-size:.58rem;padding:.3rem .55rem}.bex-view{flex:1 1 calc(50% - .45rem);font-size:.78rem}}

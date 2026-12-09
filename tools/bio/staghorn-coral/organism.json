@@ -1,0 +1,70 @@
+{
+  "id": "staghorn-coral",
+  "scientificName": "Acropora cervicornis",
+  "commonName": "Staghorn coral",
+  "lens": "Modular organization",
+  "caseStudyLensLabel": "Modular organization",
+  "views": [
+    {
+      "id": "normal",
+      "label": "Living colony",
+      "explanation": "A colony contains many connected polyps. Repeated skeletal cups are represented along branches and at their growing tips."
+    },
+    {
+      "id": "loss",
+      "label": "Localized tissue loss",
+      "explanation": "An authored patch represents exposed skeleton after localized tissue loss. The remaining colony is shown unchanged for comparison, not as a prediction of survival."
+    },
+    {
+      "id": "pale",
+      "label": "Bleaching illustration",
+      "explanation": "Reduced pigmentation represents bleaching while living tissue may remain. Bleaching is distinct from tissue loss and can have different outcomes."
+    }
+  ],
+  "references": [
+    {
+      "title": "Staghorn Coral",
+      "journal": "NOAA Fisheries",
+      "year": null,
+      "role": "primary",
+      "url": "https://www.fisheries.noaa.gov/species/staghorn-coral"
+    },
+    {
+      "title": "Acropora cervicornis species factsheet",
+      "journal": "Corals of the World",
+      "year": null,
+      "role": "primary",
+      "url": "https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/acropora-cervicornis/"
+    },
+    {
+      "title": "Coral Species Framework",
+      "journal": "NOAA Fisheries",
+      "year": null,
+      "role": "secondary",
+      "url": "https://media.fisheries.noaa.gov/2022-09/Coral-Species-Framework.pdf"
+    },
+    {
+      "title": "What is coral bleaching?",
+      "journal": "NOAA National Ocean Service",
+      "year": null,
+      "role": "secondary",
+      "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html"
+    },
+    {
+      "title": "Are corals animals or plants?",
+      "journal": "NOAA National Ocean Service",
+      "year": null,
+      "role": "secondary",
+      "url": "https://oceanservice.noaa.gov/facts/coral.html"
+    }
+  ],
+  "animatableGroups": [
+    "coral-light-pattern",
+    "coral-particles"
+  ],
+  "viewBox": "0 0 940 650",
+  "provenance": "Original procedural Python/SVG artwork and HTML/CSS/JS; no third-party images, fonts or textures. References inform the illustrations but are not bundled or sublicensed. Verify commercial-use, attribution and derivative terms for any future external asset. AI-generated elements may not qualify for exclusive copyright; no legal clearance guarantee.",
+  "reviewStatus": "expert review outstanding",
+  "tier": "conceptual illustration",
+  "viewCss": ".stage[data-state=loss] .loss-patch{opacity:1}.stage[data-state=pale] .tissue{fill:#ead9ba}.stage[data-state=pale] .radial-corallites{opacity:.43}"
+}

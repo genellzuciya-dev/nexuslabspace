@@ -32,6 +32,9 @@
 @media (prefers-reduced-motion:reduce){.me-orb .me-ring,.me-orb .me-img{animation:none}}
 #unb-sim .un-clips video.un-scan{left:0!important;top:0!important;right:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:30% 50%!important}
 #unb-sim.un-pre .sf-inset{opacity:0;transition:opacity .4s}
+/* spinning stamp sits beside the headline on wide screens, so the project list moves up */
+@media (min-width:901px){#projects .hero-grid>div:first-child{position:relative}#projects .hp-top{position:absolute;top:2.2rem;right:0;margin:0}#projects .hp{margin-top:1rem}}
+@media (min-width:901px) and (max-width:1199px){#projects .hp-dish.stamp{width:5rem;height:5rem}#projects .hp-top{top:1.6rem}}
 </style>
 <style>
 .pj-switch{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(18,22,26,.14);box-shadow:0 8px 20px -14px rgba(18,22,26,.45);margin-bottom:.4rem}

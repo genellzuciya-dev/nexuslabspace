@@ -3484,3 +3484,49 @@ html body .page-head.page-head{position:relative;overflow:hidden;background-colo
 .nl-pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .4s ease;background:#000;pointer-events:none}
 .nl-pv.on{opacity:1}
 .nl-pre .sf-inset{opacity:0!important;visibility:hidden}
+
+/* ===== Offers: Strategy Call (Field Notes) and Superpositioning (A Study in Possibilities), Dec 2026 ===== */
+.svc{--svc-bg:#FFFDF6;--svc-ink:#12393A;--svc-soft:#2E787A;--svc-chk:#2E787A;--svc-line:rgba(18,57,58,.16);
+  display:grid;gap:0;text-align:left;background:var(--svc-bg);color:var(--svc-ink);border:1.5px solid #12393A;border-radius:22px;overflow:hidden}
+.svc-sp{--svc-bg:#12393A;--svc-ink:#FFFDF6;--svc-soft:#CFE6E2;--svc-chk:#B8FF3C;--svc-line:rgba(184,255,61,.28);border-color:#12393A;box-shadow:10px 10px 0 #B8FF3C}
+.svc-st{box-shadow:10px 10px 0 #FF8A78}
+.svc-media{margin:0;position:relative;background:#E9E2D6}
+.svc-media img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.svc-media figcaption{padding:.45rem clamp(1.1rem,2.6vw,1.8rem);background:#E9E2D6;color:#3b4a4e;font:500 .7rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.02em;border-bottom:1px solid rgba(18,57,58,.12)}
+.svc-sp .svc-media figcaption{background:#0E2C2D;color:#CFE6E2;border-bottom-color:rgba(184,255,61,.2)}
+.svc-body{padding:clamp(1.1rem,2.6vw,1.8rem);display:grid;gap:1.1rem 2rem}
+.svc .svc-k{margin:0;font:600 .72rem "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--svc-soft)}
+.svc-sp .svc-k{color:#B8FF3C}
+.svc .svc-t{margin:.35rem 0 0;font-family:var(--serif,"Fraunces",Georgia,serif);font-weight:500;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.2rem);line-height:1.05;color:var(--svc-ink)}
+.svc .svc-t em{display:block;margin-top:.25rem;font-style:italic;font-weight:400;font-size:.62em;color:var(--svc-soft)}
+.svc .svc-tag{margin:.6rem 0 0;font-size:1rem;line-height:1.45;color:var(--svc-ink)}
+.svc .svc-price{margin:.8rem 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem}
+.svc .svc-price b{font-family:var(--serif,"Fraunces",Georgia,serif);font-weight:600;font-size:clamp(2.2rem,1.6rem + 2vw,3rem);line-height:1;color:var(--svc-ink)}
+.svc .svc-price span{font-size:.92rem;color:var(--svc-soft)}
+.svc .svc-ih{margin:0 0 .5rem;padding-bottom:.5rem;border-bottom:1px solid var(--svc-line);font:600 .72rem "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--svc-soft)}
+.svc-list{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.svc-list li{position:relative;padding-left:1.7rem;font-size:.95rem;line-height:1.4;color:var(--svc-ink)}
+.svc-list li::before{content:"";position:absolute;left:.1rem;top:.18em;width:.95rem;height:.55rem;border-left:2.5px solid var(--svc-chk);border-bottom:2.5px solid var(--svc-chk);transform:rotate(-45deg) translate(1px,-1px)}
+.svc-foot{display:grid;gap:.6rem}
+.svc .svc-prep{margin:0;padding:.7rem .85rem;border-radius:12px;background:rgba(46,120,122,.08);font-size:.88rem;line-height:1.5;color:var(--svc-ink)}
+.svc-sp .svc-prep{background:rgba(255,253,246,.08)}
+.svc .svc-prep b{display:block;margin-bottom:.15rem;font:600 .68rem "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--svc-soft)}
+.svc-sp .svc-prep b{color:#B8FF3C}
+.svc .svc-note{margin:0;font-size:.88rem;line-height:1.5;color:var(--svc-soft)}
+.svc .svc-cta{margin:.3rem 0 0}
+.svc.svc-sp .svc-cta .btn.btn-primary{background:#B8FF3C!important;color:#12161A!important;border-color:#B8FF3C!important}
+.svc .svc-group{margin:0;font-size:.85rem}.svc .svc-group a{color:var(--svc-ink)}
+.svc-why{border-top:1px solid var(--svc-line);padding-top:.6rem}
+.svc-why summary{cursor:pointer;font:600 .7rem "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#B8FF3C}
+.svc .svc-why p{margin:.45rem 0 0;font-size:.88rem;line-height:1.55;color:var(--svc-soft)}
+/* wide containers (Consultancy): picture on top, then details beside the includes list */
+@media (min-width:760px){
+  .op-svc .svc-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .op-svc .svc-head{grid-column:1}.op-svc .svc-inc{grid-column:2;grid-row:1/span 2}.op-svc .svc-foot{grid-column:1}
+  .op-svc .svc-sp .svc-list{gap:.4rem}
+}
+.op-detail.op-svc{padding:0;background:transparent;box-shadow:none;margin-right:10px}
+/* Contact: the card sits over the watercolor, so give it room and keep it readable */
+.co-card .svc{margin:0 auto;max-width:520px}
+.co-card .svc .svc-tag{font-size:.98rem}.co-card .svc .svc-prep,.co-card .svc .svc-note{font-size:.86rem}
+@media (max-width:640px){.svc{box-shadow:6px 6px 0 var(--svc-shadow,#FF8A78)}.svc-sp{box-shadow:6px 6px 0 #B8FF3C}.op-detail.op-svc{margin-right:6px}}

@@ -30,6 +30,23 @@
 .tf{--tg:#2E787A;--tl:#E7EFEC;--tb:rgba(23,23,23,.13)}
 .tf .wrap{max-width:900px}
 .tf-hero{padding:clamp(2rem,5vw,3.5rem) 0 1.5rem}
+.tf-hero{width:min(1180px,94vw);margin-left:calc(50% - min(590px,47vw));display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.4rem,3.5vw,3rem);align-items:center}
+.tfh-logo{width:100%;max-width:400px;border-radius:14px;display:block;margin:.8rem 0 1rem}
+.tfh-live{margin:0;background:#12393A;color:#fff;border:2px solid #12161A;border-radius:22px;box-shadow:10px 10px 0 #B8FF3C;padding:1rem 1.1rem 1.1rem;position:relative;overflow:hidden}
+.tfh-top{display:flex;justify-content:space-between;align-items:center;font:600 .7rem "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.tfh-k{color:#B8FF3C}.tfh-n{color:rgba(255,255,255,.6)}
+#tfh-cv{display:block;width:100%;height:auto;aspect-ratio:640/440;margin:.6rem 0 .4rem;border-radius:14px;background:#0E2C2D}
+.tfh-live figcaption{display:grid;gap:.15rem;min-height:5.2em}
+.tfh-fn{font:600 .7rem "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#B8FF3C}
+.tfh-live figcaption b{font-family:var(--serif,"Fraunces",Georgia,serif);font-weight:400;font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.1}
+.tfh-line{font-size:.92rem;line-height:1.45;color:rgba(255,255,255,.85)}
+.tfh-live figcaption>*{transition:opacity .45s}.tfh-live.swap figcaption>*{opacity:0}
+.tfh-cr{font:400 .66rem "IBM Plex Mono",monospace;color:rgba(255,255,255,.5);margin-top:.15rem}
+.tfh-dots{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.7rem}
+.tfh-dots button{font:600 .7rem "IBM Plex Mono",monospace;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:.3rem .65rem;cursor:pointer}
+.tfh-dots button[aria-pressed="true"]{background:#B8FF3C;border-color:#B8FF3C;color:#12161A}
+.tfh-go{margin-left:auto;font:500 .78rem "IBM Plex Mono",monospace;color:#fff}
+@media (max-width:860px){.tf-hero{grid-template-columns:1fr}.tfh-go{margin-left:0;flex-basis:100%;margin-top:.3rem}}
 .tf-hero h1{font-family:var(--serif,"Fraunces",Georgia,serif);font-weight:400;font-size:clamp(2.3rem,5vw,3.4rem);line-height:1.05;margin:.6rem 0 .3rem}
 .tf-sub{font-family:var(--serif,"Fraunces",Georgia,serif);font-size:clamp(1.25rem,2.6vw,1.6rem);color:var(--tg);margin:0 0 1.2rem}
 .tf-meta{background:var(--tl);border-radius:14px;padding:1rem 1.2rem}
@@ -109,11 +126,19 @@
 </style>
 <div class="wrap">
   <header class="tf-hero">
+    <div class="tfh-text">
     <p class="crumb"><a href="../../">Nexus Lab Space</a> · <a href="../">Consultancy</a> · Case study</p>
-    <img src="../../img/tradfest-logo-card.jpg" alt="Santa Fe TradFest logo." width="1200" height="800" style="width:100%;max-width:420px;border-radius:14px;display:block;margin:.8rem 0 1rem">
+    <img class="tfh-logo" src="../../img/tradfest-logo-card.jpg" alt="Santa Fe TradFest logo." width="1200" height="800">
     <h1>Santa Fe TradFest</h1>
     <p class="tf-sub">Designing for organizational resilience</p>
     <div class="tf-meta"><b>STRATEGY · SOCIAL INNOVATION · ORGANIZATIONAL DESIGN</b><span>Pro bono strategic advisory · Genell Zuciya · 2025</span></div>
+    </div>
+    <figure class="tfh-live" aria-label="Animated models of four living systems that share strategies with the TradFest plan: grassland plant groups, staghorn coral, rock ants and cooperatively breeding cichlids.">
+      <div class="tfh-top"><span class="tfh-k">Strategies from living systems</span><span class="tfh-n" id="tfh-n">01 / 04</span></div>
+      <canvas id="tfh-cv" width="640" height="440" aria-hidden="true"></canvas>
+      <figcaption><span class="tfh-fn" id="tfh-fn">Functional redundancy</span><b id="tfh-who">Inner Mongolian grasslands</b><span class="tfh-line" id="tfh-line">Two plant groups do overlapping work. When one is removed, the other keeps the grassland working.</span><small class="tfh-cr" id="tfh-cr">Photo: Hulunbuir grasslands. Sergio Tittarini, CC BY 2.0</small></figcaption>
+      <div class="tfh-dots" role="group" aria-label="Choose a living system"><button type="button" aria-pressed="true" data-i="0" aria-label="Grassland">01</button><button type="button" aria-pressed="false" data-i="1" aria-label="Staghorn coral">02</button><button type="button" aria-pressed="false" data-i="2" aria-label="Rock ants">03</button><button type="button" aria-pressed="false" data-i="3" aria-label="Cichlids">04</button><a href="#nature" class="tfh-go">See how each one shaped the plan &darr;</a></div>
+    </figure>
   </header>
 
   <section>
@@ -146,7 +171,7 @@
   </section>
 
   <section>
-    <span class="label">Biomimicry reflection</span>
+    <span class="label" id="nature">Biomimicry reflection</span>
     <h2>From nature to strategy</h2>
     <p>These biological connections are a retrospective reflection on the original organizational strategy. They are not a claim that the organisms informed the original engagement.</p>
     <div class="tf-car" aria-roledescription="carousel" aria-label="Four strategies from living systems"><div class="tf-stage"><article class="tf-slide" data-i="0" aria-roledescription="slide" aria-label="1 of 4: Functional redundancy"><div class="tf-st"><span class="tf-k">01 · FUNCTIONAL REDUNDANCY</span><h3>Inner Mongolian grasslands</h3><p class="tf-sci">Perennial rhizomatous grasses and perennial bunchgrasses</p><p>A long-term grassland experiment found that these two plant groups could compensate for one another&rsquo;s loss. Ecosystem functions declined substantially when both groups were removed, while the presence of either group mitigated those effects. [1]</p><div class="tf-pr"><p><b>Abstracted design principle ·</b> Maintain overlapping capabilities across distinct functional groups to support continuity when a contributor is lost.</p><p><b>TradFest application ·</b> Share essential knowledge and capabilities, rather than concentrating them in a single board member.</p></div></div><div class="tf-bio"><figure><img src="../../img/tradfest/grassland.jpg" alt="Horses grazing on a grassland above an eroded riverbank in Hulunbuir, Inner Mongolia." loading="lazy" width="900" height="468"><figcaption>Hulunbuir grasslands (regional illustration). Sergio Tittarini, CC BY 2.0.</figcaption></figure></div></article><article class="tf-slide" data-i="1" hidden aria-roledescription="slide" aria-label="2 of 4: Modular organization"><div class="tf-st"><span class="tf-k">02 · MODULAR ORGANIZATION</span><h3>Staghorn coral</h3><p class="tf-sci">Acropora cervicornis</p><p>A coral colony is composed of repeated living units. Loss of some tissue or polyps does not automatically mean the death of the entire colony; more extensive loss can still impair growth and survival. [2, 3]</p><div class="tf-pr"><p><b>Abstracted design principle ·</b> Organize interconnected units so that localized disruptions need not compromise the entire system.</p><p><b>TradFest application ·</b> Group related responsibilities into coherent functional committees.</p></div></div><div class="tf-bio"><figure><img src="../../img/tradfest/coral.jpg" alt="Branching staghorn coral underwater." loading="lazy" width="320" height="408" style="object-fit:contain"><figcaption>NOAA, U.S. public domain.</figcaption></figure></div></article><article class="tf-slide" data-i="2" hidden aria-roledescription="slide" aria-label="3 of 4: Distributed responsibility"><div class="tf-st"><span class="tf-k">03 · DISTRIBUTED RESPONSIBILITY</span><h3>Rock ants</h3><p class="tf-sci">Temnothorax albipennis</p><p>Workers in rock ant colonies respond to changing demands for foraging and brood care. Individual characteristics and encounters with tasks influence how workers shift effort. [4]</p><div class="tf-pr"><p><b>Abstracted design principle ·</b> Distribute responsibility so contributors can respond to local demands while supporting the collective.</p><p><b>TradFest application ·</b> Give committees ownership of their functions while maintaining coordination across the festival.</p></div></div><div class="tf-bio"><figure><img src="../../img/tradfest/rock-ant.jpg" alt="Museum specimen photo of a rock ant in side view." loading="lazy" width="700" height="612" style="object-fit:contain"><figcaption>April Nobile, from www.AntWeb.org, CC BY 4.0.</figcaption></figure></div></article><article class="tf-slide" data-i="3" hidden aria-roledescription="slide" aria-label="4 of 4: Adaptive role allocation"><div class="tf-st"><span class="tf-k">04 · ADAPTIVE ROLE ALLOCATION</span><h3>Lake Tanganyika cichlids</h3><p class="tf-sci">Neolamprologus pulcher</p><p>In this cooperatively breeding fish, helpers contribute to brood care, territorial defense and maintenance. Experiments found partial compensation when help declined, but a field study found reduced offspring survival after helpers were removed. [5, 6]</p><div class="tf-pr"><p><b>Abstracted design principle ·</b> Enable contributors to adjust roles while recognizing limits on their ability to compensate.</p><p><b>TradFest application ·</b> Support role transitions, knowledge transfer and manageable workloads rather than absorbing every vacated responsibility.</p></div></div><div class="tf-bio"><figure><img src="../../img/tradfest/cichlid.jpg" alt="A small group of pale cichlid fish in an aquarium." loading="lazy" width="583" height="634" style="object-fit:contain"><figcaption>Karin Schneeberger, CC BY-SA 4.0.</figcaption></figure></div></article></div><div class="tf-tabs" role="group" aria-label="Show a strategy"><button type="button" class="tf-tab" data-i="0" aria-pressed="true"><span>01</span>Functional redundancy<i></i></button><button type="button" class="tf-tab" data-i="1" aria-pressed="false"><span>02</span>Modular organization<i></i></button><button type="button" class="tf-tab" data-i="2" aria-pressed="false"><span>03</span>Distributed responsibility<i></i></button><button type="button" class="tf-tab" data-i="3" aria-pressed="false"><span>04</span>Adaptive role allocation<i></i></button></div></div>
@@ -207,5 +232,143 @@ go(0);play();})();
 </footer>
 <div class="cur" id="cur" aria-hidden="true"></div><div class="cur-ring" id="curRing" aria-hidden="true"></div>
 <script src="../../assets/site.js?v=20261208e"></script>
+<script>
+(function(){
+var cv=document.getElementById('tfh-cv');if(!cv)return;var c=cv.getContext('2d'),W=640,H=440,fig=cv.closest('.tfh-live');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SC=[{fn:'Functional redundancy',who:'Inner Mongolian grasslands',line:'Two plant groups do overlapping work. When one is removed, the other keeps the grassland working.',img:'../../img/tradfest/grassland.jpg',cr:'Hulunbuir grasslands. Sergio Tittarini, CC BY 2.0'},
+{fn:'Modular organization',who:'Staghorn coral',line:'A colony of repeated polyps. Losing tissue on one branch does not end the whole colony.',img:'../../img/tradfest/coral.jpg',cr:'Staghorn coral. NOAA, public domain'},
+{fn:'Distributed responsibility',who:'Rock ants',line:'Workers shift between foraging and brood care as the colony&rsquo;s needs change.',img:'../../img/tradfest/rock-ant.jpg',cr:'Temnothorax albipennis. April Nobile, AntWeb.org, CC BY 4.0'},
+{fn:'Adaptive role allocation',who:'Lake Tanganyika cichlids',line:'Helpers guard, clean and care for the brood. When one leaves, the rest cover only part of the gap.',img:'../../img/tradfest/cichlid.jpg',cr:'Neolamprologus pulcher. Karin Schneeberger, CC BY-SA 4.0'}];
+var IMG=SC.map(function(s){var im=new Image();im.src=s.img;return im;});
+var DUR=10,cur=0,t0=performance.now(),hold=false,dpr=1,k=1;
+function size(){var r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.width*H/W*dpr);k=cv.width/W;}
+size();if('ResizeObserver' in window)new ResizeObserver(size).observe(cv);
+function R(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+function E(x){return x<0?0:x>1?1:x*x*(3-2*x);}
+function loss(t){return E((t-2.6)/1.8)*(1-E((t-8.2)/1.4));}
+function mono(txt,x,y,col,al){c.font='500 11.5px "IBM Plex Mono",monospace';c.textAlign=al||'left';c.fillStyle=col||'rgba(255,255,255,.72)';c.fillText(txt,x,y);c.textAlign='left';}
+function glow(x,y,r,col,a){var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col.replace('A',a));g.addColorStop(1,col.replace('A',0));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();}
+function rays(t,col){c.save();c.globalCompositeOperation='lighter';for(var i=0;i<7;i++){var x=60+i*95+Math.sin(t*.3+i)*20;var g=c.createLinearGradient(x,0,x+80,H*.8);g.addColorStop(0,col.replace('A',.10));g.addColorStop(1,col.replace('A',0));c.fillStyle=g;c.beginPath();c.moveTo(x,0);c.lineTo(x+38,0);c.lineTo(x+140,H*.8);c.lineTo(x+70,H*.8);c.closePath();c.fill();}c.restore();}
+function readout(a,b,d){var g=c.createLinearGradient(0,H-40,0,H);g.addColorStop(0,'rgba(5,15,16,0)');g.addColorStop(1,'rgba(5,15,16,.85)');c.fillStyle=g;c.fillRect(0,H-40,W,40);mono(a,14,H-13);mono(b,W/2,H-13,null,'center');mono(d,W-14,H-13,null,'right');}
+function inset(i,tag){var im=IMG[i],w=150,h=96,x=W-w-12,y=12;c.save();c.fillStyle='#000';c.fillRect(x-1,y-1,w+2,h+2);if(im.complete&&im.naturalWidth){var s=Math.max(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);}c.restore();mono(tag+' · OBSERVED',W-12,y+h+16,'rgba(255,255,255,.85)','right');}
+
+/* ---------- 1 grassland: two plant groups, one removed ---------- */
+function grass(t){var L=loss(t),gy=300;
+ var g=c.createLinearGradient(0,0,0,gy);g.addColorStop(0,'#1d4a57');g.addColorStop(.7,'#3d6f6a');g.addColorStop(1,'#7c8f62');c.fillStyle=g;c.fillRect(0,0,W,gy);
+ glow(470,120,140,'rgba(255,214,150,A)',.35);
+ c.fillStyle='#4f6f55';c.beginPath();c.moveTo(0,gy-40);for(var x=0;x<=W;x+=20)c.lineTo(x,gy-40-Math.sin(x*.012)*14-Math.sin(x*.031)*6);c.lineTo(W,gy);c.lineTo(0,gy);c.fill();
+ c.fillStyle='#5f7f57';c.beginPath();c.moveTo(0,gy-14);for(x=0;x<=W;x+=20)c.lineTo(x,gy-14-Math.sin(x*.02+1)*6);c.lineTo(W,gy);c.lineTo(0,gy);c.fill();
+ var sg=c.createLinearGradient(0,gy,0,H);sg.addColorStop(0,'#4a3826');sg.addColorStop(1,'#241a12');c.fillStyle=sg;c.fillRect(0,gy,W,H-gy);
+ for(var i=0;i<120;i++){c.fillStyle='rgba(255,230,190,'+(.05+R(i)*.08)+')';c.fillRect(R(i+1)*W,gy+6+R(i+2)*(H-gy-50),2,2);}
+ // rhizomes: horizontal stems with nodes
+ c.strokeStyle='#d9c08a';c.lineWidth=3.2;c.lineCap='round';c.beginPath();c.moveTo(-10,gy+30);for(x=-10;x<W+20;x+=60)c.bezierCurveTo(x+20,gy+40,x+40,gy+22,x+60,gy+30);c.stroke();
+ c.strokeStyle='#bfa774';c.lineWidth=2;c.beginPath();c.moveTo(-10,gy+62);for(x=-10;x<W+20;x+=70)c.bezierCurveTo(x+25,gy+70,x+45,gy+54,x+70,gy+62);c.stroke();
+ var nodes=[];for(x=20;x<W;x+=30)nodes.push(x);
+ // bunchgrass tufts with fibrous root balls
+ var tufts=[60,150,250,340,430,530,600];var a=1-L;
+ tufts.forEach(function(tx,j){c.globalAlpha=Math.max(a,.0);if(a>.01){c.strokeStyle='rgba(200,170,110,.7)';c.lineWidth=1;for(var r=0;r<14;r++){c.beginPath();c.moveTo(tx,gy);c.quadraticCurveTo(tx+(R(j*20+r)-.5)*40,gy+20,tx+(R(j*30+r)-.5)*36,gy+34+R(r+j)*26);c.stroke();}
+  for(var b=0;b<26;b++){var hh=70+R(j*40+b)*55,ang=(b/25-.5)*1.3,sw=Math.sin(t*1.7+tx*.02+b*.2)*7*(hh/120);var bx=tx+(b-13)*.9;
+   c.strokeStyle=b%3?'#cdb862':'#a99645';c.lineWidth=1.6;c.beginPath();c.moveTo(bx,gy);c.quadraticCurveTo(bx+ang*hh*.35,gy-hh*.55,bx+ang*hh*.7+sw,gy-hh);c.stroke();}}
+  c.globalAlpha=1;
+  if(L>.3){c.strokeStyle='rgba(255,194,166,'+(L*.8)+')';c.setLineDash([3,4]);c.lineWidth=1.2;c.beginPath();c.ellipse(tx,gy-2,20,6,0,0,7);c.stroke();c.setLineDash([]);}});
+ // rhizomatous shoots from nodes, more emerge when bunchgrass is gone
+ nodes.forEach(function(nx,j){var gap=tufts.some(function(tx){return Math.abs(tx-nx)<22;});var grow=gap?E((L-.25)/.6):1;if(grow<=0)return;
+  for(var b=0;b<4;b++){var hh=(65+R(j*9+b)*50)*grow*(1+L*.15),sw=Math.sin(t*1.5+nx*.03+b)*6*(hh/110),bx=nx+(b-1.5)*3;
+   var gg=c.createLinearGradient(0,gy,0,gy-hh);gg.addColorStop(0,'#4f8f6a');gg.addColorStop(1,'#a8e3b8');c.strokeStyle=gg;c.lineWidth=2.4;c.beginPath();c.moveTo(nx,gy+30);c.lineTo(bx,gy);c.quadraticCurveTo(bx+(b-1.5)*4,gy-hh*.6,bx+(b-1.5)*8+sw,gy-hh);c.stroke();}
+  c.fillStyle='#f0dca0';c.beginPath();c.arc(nx,gy+30,2.6,0,7);c.fill();});
+ mono('bunchgrass',14,24,'#e3cf72');mono('rhizomatous grass',14,42,'#a8e3b8');mono('rhizomes and roots',14,gy+20,'rgba(255,230,190,.7)');
+ if(L>.3)mono('bunchgrass removed',14,60,'rgba(255,194,166,'+L+')');
+ inset(0,'01a');
+ var groups=L>.5?1:2,cover=Math.round(100-L*14);readout('plant groups '+groups+' of 2','ground cover '+cover+'%','simplified');}
+
+/* ---------- 2 coral: modular polyps, local loss ---------- */
+var CB=null;function coralBuild(){CB=[];function br(x,y,a,len,w,d,id){var x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;var b={x:x,y:y,x2:x2,y2:y2,w:w,d:d,p:[]};var n=Math.round(len/9);for(var i=1;i<=n;i++){var s=i/n;b.p.push({s:s,side:(i%2?1:-1),ph:R(id*31+i)*6});}CB.push(b);
+  if(d<4){var sp=.45+R(id)*.2;br(x2,y2,a-sp,len*(.72+R(id+1)*.12),w*.72,d+1,id*2+1);br(x2,y2,a+sp*.9,len*(.7+R(id+2)*.12),w*.72,d+1,id*2+2);if(d===1)br(x2,y2,a+.05,len*.6,w*.66,d+2,id*3+7);}}
+ br(240,410,-Math.PI/2-.12,92,17,0,1);br(420,412,-Math.PI/2+.2,80,15,0,5);}
+function coral(t){if(!CB)coralBuild();var L=loss(t);
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1f6f86');g.addColorStop(.6,'#124459');g.addColorStop(1,'#0a2532');c.fillStyle=g;c.fillRect(0,0,W,H);rays(t,'rgba(200,245,255,A)');
+ var sg=c.createLinearGradient(0,380,0,H);sg.addColorStop(0,'#c9b48a');sg.addColorStop(1,'#7d6c4e');c.fillStyle=sg;c.beginPath();c.moveTo(0,392);for(var x=0;x<=W;x+=16)c.lineTo(x,392-Math.sin(x*.03)*4);c.lineTo(W,H);c.lineTo(0,H);c.fill();
+ for(var i=0;i<60;i++){var y=(H-((t*14+i*37)%H)),px=R(i)*W+Math.sin(t+i)*8;glow(px,y,4+R(i+5)*4,'rgba(220,255,200,A)',.35);}
+ var alive=0,total=0;
+ CB.forEach(function(b,j){var lost=b.x2>430&&b.d>=1&&b.y2<330;var f=lost?L:0;
+  var col=f>0?'rgb('+Math.round(214+30*f)+','+Math.round(160+80*f)+','+Math.round(122+110*f)+')':'#d6a07a';
+  c.strokeStyle=col;c.lineCap='round';c.lineWidth=b.w;c.beginPath();c.moveTo(b.x,b.y);c.lineTo(b.x2,b.y2);c.stroke();
+  c.strokeStyle='rgba(255,230,200,.25)';c.lineWidth=b.w*.3;c.beginPath();c.moveTo(b.x-b.w*.2,b.y);c.lineTo(b.x2-b.w*.2,b.y2);c.stroke();
+  var dx=b.x2-b.x,dy=b.y2-b.y,ln=Math.hypot(dx,dy),nx=-dy/ln,ny=dx/ln;
+  b.p.forEach(function(p){total++;var px=b.x+dx*p.s+nx*p.side*b.w*.45,py=b.y+dy*p.s+ny*p.side*b.w*.45;if(f>.6){c.fillStyle='rgba(255,255,245,.6)';c.beginPath();c.arc(px,py,1.6,0,7);c.fill();return;}alive++;
+   var open=.55+.45*Math.sin(t*2.2+p.ph),r=(3+open*3.2)*(1-f*.6);c.strokeStyle='rgba(205,255,150,'+(.85-f)+')';c.lineWidth=1;for(var q=0;q<8;q++){var an=q/8*6.283+t*.3;c.beginPath();c.moveTo(px,py);c.lineTo(px+Math.cos(an)*r,py+Math.sin(an)*r);c.stroke();}
+   c.fillStyle='#f6d08a';c.beginPath();c.arc(px,py,1.6,0,7);c.fill();});});
+ mono('living polyps',14,24,'#cdff96');if(L>.2)mono('tissue loss on one branch',14,42,'rgba(255,244,230,'+L+')');
+ inset(1,'02a');readout('polyps alive '+alive+' / '+total,'colony '+(alive>total*.5?'alive':'at risk'),'simplified');}
+
+/* ---------- 3 rock ants: workers shift tasks ---------- */
+var ANTS=null;function antsBuild(){ANTS=[];for(var i=0;i<30;i++)ANTS.push({x:320+(R(i)-.5)*200,y:250+(R(i+9)-.5)*60,a:R(i+3)*6,sp:.7+R(i+4)*.6,ph:R(i+8)*6,task:i<12?1:0});}
+function ant(x,y,a,t,ph,col){c.save();c.translate(x,y);c.rotate(a);c.strokeStyle=col;c.lineWidth=1;var lg=Math.sin(t*14+ph)*2.4;
+ for(var s=-1;s<=1;s+=2){c.beginPath();c.moveTo(1,0);c.lineTo(-3+lg,s*6);c.moveTo(3,0);c.lineTo(4-lg,s*6.5);c.moveTo(-1,0);c.lineTo(-6-lg,s*5.5);c.stroke();}
+ c.fillStyle=col;c.beginPath();c.ellipse(-6,0,4.2,3,0,0,7);c.fill();c.beginPath();c.ellipse(0,0,2.8,1.8,0,0,7);c.fill();c.beginPath();c.ellipse(5,0,2.6,2.4,0,0,7);c.fill();
+ c.beginPath();c.moveTo(7,-1);c.lineTo(10,-4);c.moveTo(7,1);c.lineTo(10,4);c.stroke();c.restore();}
+function ants(t){if(!ANTS)antsBuild();var L=loss(t);
+ c.fillStyle='#2b2620';c.fillRect(0,0,W,H);
+ // two rock slabs with a thin crevice nest between them
+ function slab(y0,y1,seed){var g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#6b6357');g.addColorStop(1,'#4a443b');c.fillStyle=g;c.beginPath();c.moveTo(0,y0);for(var x=0;x<=W;x+=24)c.lineTo(x,y0+Math.sin(x*.02+seed)*5);c.lineTo(W,y1);c.lineTo(0,y1);c.fill();
+  for(var i=0;i<90;i++){c.fillStyle='rgba(255,255,255,'+(.03+R(i+seed)*.05)+')';c.fillRect(R(i*3+seed)*W,y0+R(i*7+seed)*(y1-y0),3,2);}}
+ slab(0,170,1);c.save();c.scale(1,-1);c.translate(0,-H);slab(0,120,4);c.restore();
+ var ng=c.createLinearGradient(0,170,0,320);ng.addColorStop(0,'#1a1612');ng.addColorStop(1,'#14110e');c.fillStyle=ng;c.fillRect(0,170,W,150);
+ // entrance and outside foraging area on the left
+ c.fillStyle='rgba(201,180,88,.10)';c.fillRect(0,170,170,150);c.strokeStyle='rgba(255,230,190,.25)';c.setLineDash([4,5]);c.beginPath();c.moveTo(170,176);c.lineTo(170,314);c.stroke();c.setLineDash([]);
+ for(var f=0;f<7;f++){c.fillStyle='#d9c25c';c.beginPath();c.arc(40+R(f)*100,200+R(f+3)*100,3.2,0,7);c.fill();}
+ // brood pile: eggs, larvae, pupae; grows with demand
+ var bx=470,by=250,brood=10+Math.round(L*14);
+ for(var b=0;b<brood;b++){var ang=b*2.4,rr=6+Math.sqrt(b)*9,x=bx+Math.cos(ang)*rr*1.4,y=by+Math.sin(ang)*rr*.8,kind=b%3;
+  c.fillStyle=kind===0?'#fff6e8':kind===1?'#f4e6c8':'#e9d3a8';c.beginPath();if(kind===0)c.ellipse(x,y,2.6,1.8,ang,0,7);else if(kind===1)c.ellipse(x,y,4.4,3.2,ang,0,7);else c.ellipse(x,y,5.4,2.8,ang,0,7);c.fill();}
+ glow(bx,by,90,'rgba(255,194,166,A)',.12);
+ var need=Math.round(12+L*8);ANTS.forEach(function(a,i){a.task=i<need?1:0;
+  var tx,ty;if(a.task){var an=t*a.sp*.6+a.ph;tx=bx+Math.cos(an)*(50+R(i)*40);ty=by+Math.sin(an)*30;}else{var an2=t*a.sp*.5+a.ph;tx=85+Math.cos(an2)*60;ty=245+Math.sin(an2*1.3)*55;}
+  var dx=tx-a.x,dy=ty-a.y,d=Math.hypot(dx,dy)||1,v=Math.min(1.6,d*.05);var ta=Math.atan2(dy,dx);var da=((ta-a.a+9.42)%6.283)-3.14;a.a+=da*.12;a.x+=Math.cos(a.a)*v;a.y+=Math.sin(a.a)*v;a.y=Math.max(180,Math.min(310,a.y));
+  ant(a.x,a.y,a.a,t,a.ph,a.task?'#e8b98a':'#c9a96a');});
+ var nb=ANTS.filter(function(a){return a.task;}).length;
+ mono('rock surface',14,24);mono('outside: foraging',14,190,'#e3cf72');mono('nest crevice: brood care',W-14,190,'#ffc2a6','right');
+ inset(2,'03a');readout('foraging '+(30-nb)+' · brood care '+nb,'brood items '+brood,'simplified');}
+
+/* ---------- 4 cichlids: helpers at the nest, one removed ---------- */
+function fish(x,y,a,s,body,isHelper,t,ph){c.save();c.translate(x,y);c.scale(Math.cos(a)<0?-s:s,s);var tw=Math.sin(t*8+ph)*.25;
+ c.fillStyle='rgba(230,240,235,.55)';c.beginPath();c.moveTo(-14,0);c.quadraticCurveTo(-24,-10+tw*8,-30,-12+tw*10);c.lineTo(-24,0);c.lineTo(-30,12+tw*10);c.quadraticCurveTo(-24,10+tw*8,-14,0);c.fill();
+ c.beginPath();c.moveTo(-8,-6);c.quadraticCurveTo(2,-14,12,-6);c.fill();c.beginPath();c.moveTo(-6,6);c.quadraticCurveTo(0,11,8,6);c.fill();
+ var g=c.createLinearGradient(0,-8,0,8);g.addColorStop(0,body[0]);g.addColorStop(1,body[1]);c.fillStyle=g;c.beginPath();c.ellipse(0,0,18,7.2,0,0,7);c.fill();
+ c.strokeStyle='rgba(60,70,80,.55)';c.lineWidth=1.2;c.beginPath();c.moveTo(13,-3);c.lineTo(17,1);c.stroke();
+ c.fillStyle='#ffd27a';c.beginPath();c.arc(12,-2,2.4,0,7);c.fill();c.fillStyle='#0b1f2a';c.beginPath();c.arc(12.4,-2,1.2,0,7);c.fill();
+ c.strokeStyle='rgba(120,190,255,.6)';c.lineWidth=.8;c.beginPath();c.moveTo(-14,-11);c.quadraticCurveTo(-24,-12,-30,-12);c.moveTo(-14,11);c.quadraticCurveTo(-24,12,-30,12);c.stroke();c.restore();}
+function cichlids(t){var L=loss(t),cx=320,cy=322;
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2f7d8e');g.addColorStop(.55,'#185366');g.addColorStop(1,'#0c2b38');c.fillStyle=g;c.fillRect(0,0,W,H);rays(t,'rgba(210,250,255,A)');
+ for(var i=0;i<40;i++){var y=(H-((t*10+i*29)%H)),px=R(i+2)*W;c.fillStyle='rgba(255,255,255,.12)';c.beginPath();c.arc(px,y,1.2+R(i)*1.6,0,7);c.fill();}
+ // rocky bottom and shelter
+ var sg=c.createLinearGradient(0,360,0,H);sg.addColorStop(0,'#9c8f72');sg.addColorStop(1,'#5c5340');c.fillStyle=sg;c.beginPath();c.moveTo(0,375);for(var x=0;x<=W;x+=20)c.lineTo(x,375-Math.sin(x*.025)*5);c.lineTo(W,H);c.lineTo(0,H);c.fill();
+ for(i=0;i<12;i++){var rx=R(i+40)*W,rr=10+R(i+50)*22;var rg=c.createRadialGradient(rx-rr*.3,380-rr*.5,2,rx,380,rr);rg.addColorStop(0,'#a59c86');rg.addColorStop(1,'#5a5242');c.fillStyle=rg;c.beginPath();c.ellipse(rx,384,rr,rr*.6,0,Math.PI,0);c.fill();}
+ var shg=c.createRadialGradient(cx-30,cy-30,10,cx,cy,110);shg.addColorStop(0,'#8a806b');shg.addColorStop(1,'#4b4436');c.fillStyle=shg;c.beginPath();c.moveTo(cx-120,375);c.quadraticCurveTo(cx-110,cy-70,cx,cy-74);c.quadraticCurveTo(cx+110,cy-70,cx+120,375);c.fill();
+ c.fillStyle='#1b2a2c';c.beginPath();c.ellipse(cx,370,46,30,0,Math.PI,0);c.fill();
+ for(i=0;i<14;i++){c.fillStyle='#ffcf8a';c.beginPath();c.arc(cx-30+(i%7)*10,358-Math.floor(i/7)*8,3.2,0,7);c.fill();glow(cx-30+(i%7)*10,358-Math.floor(i/7)*8,6,'rgba(255,207,138,A)',.25);}
+ // breeders at the shelter
+ fish(cx-26+Math.sin(t*.9)*5,cy+24,0,1.25,['#f2ead6','#c8bfa6'],false,t,0);fish(cx+30+Math.sin(t*.8+1)*5,cy+16,Math.PI,1.15,['#f2ead6','#c8bfa6'],false,t,1);
+ // helpers patrol the territory; one is removed, the others widen their range
+ var cover=0;for(var h=0;h<4;h++){var gone=h===3?L:0;if(gone>.97)continue;var r=95+h*22+(h<3?L*30:0),sp=.5+h*.06,a=t*sp+h*1.57,x=cx+Math.cos(a)*r*1.35,y=cy-30+Math.sin(a)*r*.5;
+  c.globalAlpha=1-gone;fish(x,y,a+Math.PI/2,.95,['#e4f2ef','#a9c9c4'],true,t,h);c.globalAlpha=1;cover+=1-gone;}
+ var pct=Math.round(100-L*(1-.55)*25);
+ mono('breeders + brood',14,24,'#ffd9a8');mono('helpers',14,42,'#cfeee8');if(L>.2)mono('one helper removed',14,60,'rgba(255,194,166,'+L+')');
+ inset(3,'04a');readout('helpers '+Math.round(cover)+' of 4','brood care covered '+pct+'%','simplified');}
+
+var DRAW=[grass,coral,ants,cichlids],TAGS=['01a','02a','03a','04a'];
+var nEl=document.getElementById('tfh-n'),fnEl=document.getElementById('tfh-fn'),whoEl=document.getElementById('tfh-who'),lnEl=document.getElementById('tfh-line'),crEl=document.getElementById('tfh-cr'),dots=[].slice.call(fig.querySelectorAll('.tfh-dots button'));
+function go(i){cur=(i+4)%4;t0=performance.now();fig.classList.add('swap');setTimeout(function(){fnEl.textContent=SC[cur].fn;whoEl.textContent=SC[cur].who;lnEl.innerHTML=SC[cur].line;crEl.textContent='Photo: '+SC[cur].cr;nEl.textContent='0'+(cur+1)+' / 04';fig.classList.remove('swap');},300);dots.forEach(function(d,j){d.setAttribute('aria-pressed',j===cur?'true':'false');});ANTS=null;if(reduce)setTimeout(still,320);}
+dots.forEach(function(d){d.addEventListener('click',function(){hold=true;go(+d.dataset.i);});});
+function draw(t){c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);DRAW[cur](t);}
+function still(){draw(5.5);}
+var vis=true;if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(cv);
+function frame(now){requestAnimationFrame(frame);if(!vis)return;var t=(now-t0)/1000;if(!hold&&t>DUR){go(cur+1);t=0;}draw(t%DUR);
+ var fade=Math.min(1,t/.6);if(fade<1){c.fillStyle='rgba(10,30,32,'+(1-fade)+')';c.fillRect(0,0,W,H);}}
+IMG.forEach(function(im){im.onload=function(){if(reduce)still();};});
+if(reduce)still();else requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>

@@ -1,5 +1,6 @@
-"""Writes the Strategy Call and Superpositioning offer blocks into the Consultancy and Contact pages.
-Edit OFFERS below, then run: python3 tools/offers/build_offers.py   (from the repo root)."""
+"""One-time migration (Dec 2026) that wrote the Strategy Call and Superpositioning offer blocks into the
+Consultancy and Contact pages. Do not rerun: the pages now also hold the Project Scoping block, and this
+script would overwrite it. Edit the offer HTML in consultancy/index.html and contact/index.html directly."""
 import re, html
 
 PREP = ('After booking, you&rsquo;ll receive a guided questionnaire. Please return it, with any project materials, '

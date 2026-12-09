@@ -3527,3 +3527,7 @@ html body .page-head.page-head{position:relative;overflow:hidden;background-colo
 }
 .op-detail.op-svc{padding:0;background:transparent;box-shadow:none;margin-right:10px}
 @media (max-width:640px){.svc{box-shadow:6px 6px 0 var(--svc-shadow,#FF8A78)}.svc-sp{box-shadow:6px 6px 0 #B8FF3C}.op-detail.op-svc{margin-right:6px}}
+/* Project scoping call: light, no mockup */
+.svc-scope{--svc-bg:#F3F8F6;box-shadow:10px 10px 0 #5FC9C0}
+.op-svc .svc-scope .svc-body,.co-offer .svc-scope .svc-body{max-width:none}
+@media (max-width:640px){.svc-scope{box-shadow:6px 6px 0 #5FC9C0}}

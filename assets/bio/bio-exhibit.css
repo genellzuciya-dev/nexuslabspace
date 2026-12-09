@@ -34,6 +34,8 @@
   .bex-a-awns{transform-origin:50% 100%;animation-name:bxSway2;animation-duration:4.4s}
   .bex-a-antennae{transform-origin:50% 50%;animation-name:bxTap;animation-duration:1.9s}
   .bex-a-legs{transform-origin:50% 50%;animation-name:bxStep;animation-duration:1.3s}
+  .bex-a-walk{animation-name:bxWalk;animation-duration:5.5s}.bex-walk-nurse{animation-duration:3.4s}
+  .bex-a-walk .bex-a-legs{animation-duration:.42s;animation-name:bxGait}
   .bex-a-hover{animation-name:bxHover;animation-duration:4.2s}
   .bex-a-tail{transform-origin:100% 50%;animation-name:bxTail;animation-duration:1.6s}
   .bex-a-fins{transform-origin:50% 50%;animation-name:bxFin;animation-duration:2.4s}
@@ -43,8 +45,10 @@
 }
 @keyframes bxSway{from{transform:rotate(-1.3deg)}to{transform:rotate(1.4deg)}}
 @keyframes bxSway2{from{transform:rotate(-2.2deg)}to{transform:rotate(2deg)}}
-@keyframes bxTap{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes bxTap{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 @keyframes bxStep{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+@keyframes bxGait{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes bxWalk{from{transform:translate(0,0)}to{transform:translate(var(--bx),var(--by))}}
 @keyframes bxHover{from{transform:translateY(-2.5px)}to{transform:translateY(2.5px)}}
 @keyframes bxTail{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @keyframes bxFin{from{transform:scaleY(.94)}to{transform:scaleY(1.04)}}

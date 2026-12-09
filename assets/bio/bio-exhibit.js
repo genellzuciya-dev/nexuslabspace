@@ -86,6 +86,20 @@
       g.classList.add('bex-a', 'bex-a-' + kind);
       g.style.setProperty('--bex-d', (-(i * 0.73) % 5).toFixed(2) + 's');
     });
+    /* Ants walk a short way along their heading and back. The ant group keeps its own
+       transform, so a wrapper carries the walk. Head points to -x in the ant's frame. */
+    var REACH = { forager: 45, nurse: 12 };
+    [].slice.call(svg.querySelectorAll('g.worker')).forEach(function (ant, i) {
+      var role = ant.classList.contains('forager') ? 'forager' : ant.classList.contains('nurse') ? 'nurse' : '';
+      if (!REACH[role]) return;
+      var m = /rotate\(\s*(-?[\d.]+)/.exec(ant.getAttribute('transform') || ''), a = (m ? +m[1] : 0) * Math.PI / 180;
+      var w = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      w.setAttribute('class', 'bex-a bex-a-walk bex-walk-' + role);
+      w.style.setProperty('--bx', (-Math.cos(a) * REACH[role]).toFixed(1) + 'px');
+      w.style.setProperty('--by', (-Math.sin(a) * REACH[role]).toFixed(1) + 'px');
+      w.style.setProperty('--bex-d', (-(i * 1.37) % 6).toFixed(2) + 's');
+      ant.parentNode.insertBefore(w, ant); w.appendChild(ant);
+    });
   }
 
   function placard(root, manifest) {

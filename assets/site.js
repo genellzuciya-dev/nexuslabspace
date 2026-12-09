@@ -2152,7 +2152,7 @@ try{(function(){
     doc.innerHTML=''; doc.appendChild(t.content.cloneNode(true)); scroller.scrollTop=0;
     doc.querySelectorAll('.cs-model').forEach(function(f){
       var n=f.getAttribute('data-slide'), box=f.querySelector('.cs-frame');
-      var ifr=document.createElement('iframe'); ifr.title='Live model'; ifr.loading='eager'; ifr.src='./?solo='+n;
+      var ifr=document.createElement('iframe'); ifr.title='Live model'; ifr.loading='eager'; ifr.src=(document.getElementById('hdeck')?'./':'../lab/')+'?solo='+n;
       ifr.addEventListener('load',function(){ box.classList.add('ready'); }); box.appendChild(ifr);
     });
     if(typeof dlg.showModal==='function') dlg.showModal(); else dlg.setAttribute('open','');

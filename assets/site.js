@@ -891,7 +891,7 @@ lqBuild(document.getElementById('lq3d-hero'), null);
     if(!isFull||(!nxM&&T>(B[i+1]||END)-1.6)){ var vi=i; if(isFull){ vi=i+1; while(STEPS[vi]&&STEPS[vi].mold) vi++; } var sv=STEPS[Math.min(vi,STEPS.length-1)]; apply3d(dayAt(T-7),t,dt,sv.v3d||sv.verb); render(t); }
     if(document.activeElement!==slider) slider.value=T.toFixed(1); }
   function sizeAll(){ size3d(); if(mcv){ var r=mcv.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2); if(r.width){ mcv.width=Math.round(r.width*dpr); mcv.height=Math.round(r.height*dpr); } } }
-  sizeAll(); if('ResizeObserver' in window){ var rob=new ResizeObserver(function(){ sizeAll(); if(reduce) step(0,0); }); rob.observe(box); if(mcv) rob.observe(mcv); }
+  sizeAll(); if('ResizeObserver' in window){ var rob=new ResizeObserver(function(){ sizeAll(); if(reduce) step(0,0); }); rob.observe(box); rob.observe(cv); if(mcv) rob.observe(mcv); }
   var visible=true; if('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible=es[0].isIntersecting; }).observe(box);
   slider.addEventListener('input',function(){ T=+slider.value; lastUser=performance.now(); if(reduce) step(0,0); });
   var t0=performance.now(), prev=t0;

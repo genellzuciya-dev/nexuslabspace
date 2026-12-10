@@ -46,6 +46,7 @@
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-org">Organization</label><input id="f-org" name="organization" autocomplete="organization"></div>
+        <div class="field" id="f-collab-wrap" hidden><label for="f-collab">How do you see our work fitting together?</label><textarea id="f-collab" name="collaboration_fit"></textarea></div>
         <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
         <label class="ct-sub" for="f-updates"><input id="f-updates" type="checkbox" name="updates" value="Yes, send me launch news and updates"><span>Send me launch news and updates from Nexus Lab Space, including when The Nature Lab app is out.</span></label>
         <input type="hidden" name="_subject" id="f-subject" value="New message from nexuslabspace.com">
@@ -55,6 +56,7 @@
       </form>
   </div></section>
 <style>.ct-sub{display:flex;gap:.65rem;align-items:flex-start;font-size:.92rem;line-height:1.45;color:var(--ink-soft);cursor:pointer;margin:.2rem 0 .4rem}.ct-sub input{width:1.15rem;height:1.15rem;margin:.15rem 0 0;flex:none;accent-color:#2E787A}</style>
+<script>/* ?topic=collaboration: show the collaboration question and label the email */(function(){var q=new URLSearchParams(location.search);if(q.get('topic')!=='collaboration')return;var w=document.getElementById('f-collab-wrap'),f=document.getElementById('f-collab'),sj=document.getElementById('f-subject');if(w)w.hidden=false;if(f)f.required=true;if(sj)sj.value='Collaborator hours inquiry';})();</script>
 <script>/* ?launch=nature-lab: tick the updates box and prefill the message */(function(){var q=new URLSearchParams(location.search);if(q.get('launch')!=='nature-lab')return;var c=document.getElementById('f-updates'),m=document.getElementById('f-msg'),sj=document.getElementById('f-subject');if(c)c.checked=true;if(m&&!m.value)m.value='Please tell me when The Nature Lab launches.';if(sj)sj.value='The Nature Lab launch list';})();</script>
 
 <section id="founder"><div class="wrap" style="padding-block:clamp(2rem,5vw,4rem);display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;align-items:center"><img src="../img/genell-portrait-ivory.jpg" width="160" height="160" alt="Portrait of Genell Zuciya smiling, wearing a green blazer, on an ivory background." loading="lazy" style="width:160px;height:160px;border-radius:50%;object-fit:cover;object-position:50% 28%"><div><span class="label">Who you&rsquo;ll work with</span><h2 style="margin-top:.7rem">Me, Genell Zuciya.</h2><p style="max-width:52ch"><a href="../about/">Read about my background &rarr;</a></p></div></div></section>

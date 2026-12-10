@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=Patrick+Hand&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=20261208b">
+<link rel="stylesheet" href="../assets/site.css?v=20261210a">
 <style>
 .lede-row{display:flex;align-items:center;gap:clamp(1rem,2.5vw,2rem)}
 .lede-row .lede{flex:1 1 0;max-width:26ch;margin:0}
@@ -143,7 +143,7 @@
 #deck .deck-card{grid-row:3!important}
 #deck .deck-nav button[role="tab"] span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #deck .specimen{height:clamp(250px,calc(165vh - 1045px),520px)}
-#deck .specimen{height:clamp(260px,calc((100vh - 111px)/.79 - 505px),575px)!important}
+#deck .specimen{height:clamp(308px,calc((100vh - 111px)/.79 - 457px),623px)!important}
 @media (min-width:1080px){#deck{align-self:start}}
 #deck .deck-nav button[role="tab"]{display:none}
 #deck .deck-nav{grid-template-columns:1fr auto}
@@ -409,7 +409,7 @@
 <div class="cur" id="cur" aria-hidden="true"></div><div class="cur-ring" id="curRing" aria-hidden="true"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="../assets/site.js?v=20261209a"></script>
+<script src="../assets/site.js?v=20261210a"></script>
 <script>
 (function(){var views=[].slice.call(document.querySelectorAll('.pj-view'));if(views.length<2)return;
 function show(v,scroll){views.forEach(function(el){el.hidden=el.dataset.view!==v});document.querySelectorAll('.pj-switch button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===v?'true':'false')});

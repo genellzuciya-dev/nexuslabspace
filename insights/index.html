@@ -81,6 +81,10 @@
 .rs-ghead{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;margin-bottom:clamp(1.2rem,3vw,2rem);max-width:70ch}
 .rs-gnum{font-family:'IBM Plex Mono',monospace;font-size:.8rem;letter-spacing:.1em;color:#2E787A;padding-top:.45rem}
 .rs-ghead h3{font-size:var(--step-2,1.6rem);margin:0 0 .4rem}.rs-ghead p{margin:0;color:var(--ink-soft)}
+.field-band{position:relative;margin:0;height:clamp(220px,30vw,440px);overflow:hidden}
+.field-band img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover!important;object-position:50% 55%}
+.field-band::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to bottom,rgba(228,231,242,0),rgba(228,231,242,.92));pointer-events:none}
+.field-band figcaption{position:absolute;left:clamp(16px,4vw,48px);bottom:14px;z-index:1;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.06em;color:#12161A;background:rgba(244,247,246,.85);padding:.3rem .6rem;border-radius:6px}
 .rs-credit{margin-top:1.6rem;font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--ink-soft);max-width:80ch}
 .case-dlg .rs-fig{margin:1rem 0 1.6rem}
 .case-dlg .rs-fig img{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;background:#fff;border-radius:12px;border:1px solid #DDDDE3}
@@ -336,6 +340,10 @@
 
   <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Biomimicry</span><span>Systems design</span><span>Product prototyping</span><span>Learning experiences</span><span>Social innovation</span><span>Workshops and talks</span><span>Biomimicry</span><span>Systems design</span><span>Product prototyping</span><span>Learning experiences</span><span>Social innovation</span><span>Workshops and talks</span></div></div>
 
+<figure class="field-band" aria-label="Bracket fungi, lichen and moss on a fallen log">
+  <img src="../img/field-log-2400.jpg" srcset="../img/field-log-1200.jpg 1200w, ../img/field-log-2400.jpg 2400w" sizes="100vw" alt="A fallen log covered in rows of tan bracket fungi, pale green lichen and bright moss, with snow along the top." loading="lazy">
+  <figcaption>From the field · bracket fungi, lichen and moss on a fallen log</figcaption>
+</figure>
 <section class="band" id="research" aria-labelledby="research-h">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="ri-chem" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="12" r="2.4"/><circle cx="15" cy="8" r="2.4"/><circle cx="15" cy="17" r="2.4"/><path d="M10.1 10.9l2.8-1.7M10.2 13.2l2.7 2.4"/><path d="M6 3.5c.8 1 .8 2 0 3M9 3.5c.8 1 .8 2 0 3" stroke-linecap="round"/></g></symbol>

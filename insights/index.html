@@ -162,7 +162,16 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ab-wc"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="38"/></filter></svg>
 
 
-  <div class="hero-band ab-paper pj-view" id="insights" data-view="insights">
+  <style>/* cattle comparison rows and foxglove photo pair */
+#deck .cl-row{display:grid;grid-template-columns:clamp(64px,9vw,96px) 1fr;gap:.7rem;align-items:start}
+#deck .cl-row img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
+#deck .fx-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;background:transparent}
+#deck .fx-pair figure{position:relative;margin:0;border-radius:14px;overflow:hidden}
+#deck .fx-pair img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:640px){#deck .cl-row{grid-template-columns:1fr}#deck .cl-row img{aspect-ratio:16/9}}
+#deck .fx-pair span{position:absolute;left:.6rem;bottom:.6rem;font:600 .62rem "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:rgba(18,22,26,.72);color:#fff;border-radius:999px;padding:.22rem .55rem}
+</style>
+<div class="hero-band ab-paper pj-view" id="insights" data-view="insights">
   <span class="wc wc-teal" style="width:420px;height:360px;left:-120px;top:40px"></span>
   <span class="wc wc-coral" style="width:320px;height:280px;right:-80px;bottom:-40px"></span>
   <canvas id="nlsCanvas" aria-hidden="true"></canvas>
@@ -174,12 +183,12 @@
           <div class="me-stack"><figure class="me-orb" aria-label="Genell in the field" hidden><span class="me-ring" aria-hidden="true"></span><img class="me-img" src="../img/genell-cattle.jpg" alt="Genell smiling between two Highland cattle at their feeding rail in a barn." data-shot="2"><figcaption class="me-tag">Scotland</figcaption></figure><figure class="me-orb rect wide me-orb2" aria-label="Genell in Costa Rica" hidden><span class="me-ring" aria-hidden="true"></span><img class="me-img" src="../img/genell-costa-rica-2.jpg?v=2" alt="Genell smiling on a Costa Rican mountainside above cloud forest, with red torch lilies and red-roofed cabins behind her." loading="lazy"><figcaption class="me-tag">Costa Rica</figcaption></figure></div></div>
           <div class="hp ni" id="ni">
             <p class="hp-sub">Biological research · field notes from nature</p>
-            <div class="hp-list ni-list"><button type="button" class="hp-item ni-item" data-i="0" data-thumb="../img/hummingbird.jpg" aria-pressed="false" style="--lc:#3E8BFF"><span class="hp-th"><img src="../img/hummingbird.jpg" alt="" loading="lazy"></span><span class="hp-tx"><b>Hummingbird</b><em>Structural color</em></span><i class="hp-lens">Light</i></button><button type="button" class="hp-item ni-item" data-i="1" data-thumb="../img/whaleshark-poster.jpg" aria-pressed="false" style="--lc:#B8FF3C"><span class="hp-th"><img src="../img/whaleshark-poster.jpg" alt="" loading="lazy"></span><span class="hp-tx"><b>Whale shark</b><em>Filter feeding</em></span><i class="hp-lens">Systems</i></button><button type="button" class="hp-item ni-item" data-i="2" data-thumb="../img/cattle-field.jpg" aria-pressed="false" style="--lc:#FFB23E"><span class="hp-th"><img src="../img/cattle-field.jpg" alt="" loading="lazy"></span><span class="hp-tx"><b>Highland cattle</b><em>Insulation</em></span><i class="hp-lens">Energy</i></button></div>
+            <div class="hp-list ni-list"><button type="button" class="hp-item ni-item" data-i="0" data-thumb="../img/hummingbird.jpg" aria-pressed="false" style="--lc:#3E8BFF"><span class="hp-th"><img src="../img/hummingbird.jpg" alt="" loading="lazy"></span><span class="hp-tx"><b>Hummingbird</b><em>Structural color</em></span><i class="hp-lens">Light</i></button><button type="button" class="hp-item ni-item" data-i="1" data-thumb="../img/whaleshark-poster.jpg" aria-pressed="false" style="--lc:#B8FF3C"><span class="hp-th"><img src="../img/whaleshark-poster.jpg" alt="" loading="lazy"></span><span class="hp-tx"><b>Whale shark</b><em>Filter feeding</em></span><i class="hp-lens">Systems</i></button><button type="button" class="hp-item ni-item" data-i="2" data-thumb="../img/cattle-field.jpg" aria-pressed="false" style="--lc:#FFB23E"><span class="hp-th"><img src="../img/cattle-field.jpg" alt="" loading="lazy"></span><span class="hp-tx"><b>Cattle, three climates</b><em>Cold, thin air, heat</em></span><i class="hp-lens">Energy</i></button><button type="button" class="hp-item ni-item" data-i="3" data-thumb="../img/foxglove-flowers.jpg" aria-pressed="false" style="--lc:#FF5C9A"><span class="hp-th"><img src="../img/foxglove-flowers.jpg" alt="" loading="lazy"></span><span class="hp-tx"><b>Foxglove</b><em>Visitor guidance</em></span><i class="hp-lens">Systems</i></button></div>
           </div>
           
         </div>
         <div class="deck hdeck" id="deck" aria-roledescription="carousel" aria-label="In-field insights from nature"><div class="hd-heads" aria-live="polite"></div>
-      <figure class="plate deck-card" data-i="0" aria-label="Slide 1 of 3: Example from nature, Hummingbird"><header class="sf-head"><h3>Materials</h3><h4>Bioinspiration from <em>HUMMINGBIRD</em></h4><small>Example from nature</small></header>
+      <figure class="plate deck-card" data-i="0" aria-label="Slide 1 of 4: Example from nature, Hummingbird"><header class="sf-head"><h3>Materials</h3><h4>Bioinspiration from <em>HUMMINGBIRD</em></h4><small>Example from nature</small></header>
       <div class="specimen" id="specimen" aria-label="Live rendering of an iridescent feather whose color shifts with viewing angle.">
         <img id="fallback" src="../img/hummingbird.jpg" alt="An iridescent green hummingbird perched on a bare branch." hidden>
         <canvas id="gl"></canvas>
@@ -200,7 +209,7 @@
           <b class="fn-label">Function<small class="dt-sub">What the design has to do</small></b><span class="fn-text">Make color without dye.</span>
       </figcaption>
     </figure>
-      <figure class="plate deck-card is-off" data-i="1" aria-label="Slide 2 of 3: Example from nature, Whale shark"><header class="sf-head"><h3>Filtration</h3><h4>Bioinspiration from <em>WHALE SHARK</em></h4><small>Example from nature</small></header>
+      <figure class="plate deck-card is-off" data-i="1" aria-label="Slide 2 of 4: Example from nature, Whale shark"><header class="sf-head"><h3>Filtration</h3><h4>Bioinspiration from <em>WHALE SHARK</em></h4><small>Example from nature</small></header>
         <div class="specimen sim" id="ws-sim" aria-label="Live simulation of crossflow filtration. Plankton and water flow over a filter mesh; the flow angle decides whether the mesh stays clear or clogs.">
           <canvas></canvas>
           <span class="tag"><i></i>03b · Modeled live</span>
@@ -223,7 +232,7 @@
           <b class="fn-label">Function<small class="dt-sub">What the design has to do</small></b><span class="fn-text">Filter huge volumes without clogging.</span>
         </figcaption>
       </figure>
-      <figure class="plate deck-card is-off" data-i="2" aria-label="Slide 3 of 3: Example from nature, Highland cattle"><header class="sf-head"><h3>Insulation</h3><h4>Bioinspiration from <em>HIGHLAND CATTLE</em></h4><small>Example from nature</small></header>
+      <figure class="plate deck-card is-off" data-i="2" aria-label="Slide 3 of 4: Example from nature, cattle in three climates"><header class="sf-head"><h3>Climate</h3><h4>Bioinspiration from <em>CATTLE IN THREE CLIMATES</em></h4><small>Example from nature</small></header>
         <div class="specimen sim" id="hc-sim" aria-label="Live thermal view of a Highland cattle coat in cold wind and rain. Coat depth changes how much body heat escapes.">
           <canvas></canvas>
           <span class="tag tag-on-warm"><i></i>02b · Modeled live · thermal</span>
@@ -236,15 +245,30 @@
           <span id="hc-ro-d2">9 cm</span>
         </div>
         <figcaption>
-          <b>Fig. 02a</b><span>Highland cattle in Scotland, where winters are wet, windy, and cold.</span>
+          <b>Fig. 02a</b><span>Highland cattle in Scotland, where winters are wet, windy, and cold. One species, three climates: each herd below carries traits for where it lives.</span>
           <b>Fig. 02b</b><span>The coat, as a thermal camera would see it. Guard hairs shed rain and the undercoat holds still air. Move across to change the depth.</span>
-          <b>Origin</b><span>Field case study · Scotland</span>
+          <b>Fig. 02c</b><span class="cl-row"><img src="../img/andes-cattle.jpg" alt="Two horned cattle, one red and white and one tawny calf, beside a lake in the high Andes of Peru." loading="lazy"><span><b>Peru, high Andes · thin air.</b> Cattle have one of the strongest lung blood pressure responses to low oxygen of any species: about 27 to 29 mm Hg at sea level, against about 14 mm Hg in people. Above about 2,100 m (7,000 ft), 5 to 10% of most herds moved up from the lowlands develop high-altitude heart failure. Tolerance is inherited, so herds that stay at altitude are selected for a low response.</span></span>
+          <b>Fig. 02d</b><span class="cl-row"><img src="../img/hawaii-cattle.jpg" alt="A cream-colored cow resting in the shade of trees in a Hawaiian pasture, with black cattle lying behind her." loading="lazy"><span><b>Hawaii · heat.</b> On open tropical pasture a dark coat can absorb as much as 640 W/m² of solar radiation, and a light coat reflects more of it. Shade cut the radiant heat load on a cow by about 70% in early field measurements, and these cattle rest under the trees through midday.</span></span>
+          <b>Origin</b><span>Field case studies · Scotland, Peru, Hawaii</span>
           <b>Project stage</b><span class="lvl"><ol aria-label="Project stage: In-field case study, step 1 of 6"><li class="on now">In-field case study</li><li class="">Concept</li><li class="">Prototyped</li><li class="">Working prototype</li><li class="">Testing</li><li class="">Produced at scale</li></ol></span>
-          <b class="fn-label">Function<small class="dt-sub">What the design has to do</small></b><span class="fn-text">Stay warm and dry without burning extra energy.</span>
+          <b class="fn-label">Function<small class="dt-sub">What the design has to do</small></b><span class="fn-text">Match the body to the climate it lives in.</span>
+        </figcaption>
+      </figure>
+      <figure class="plate deck-card is-off" data-i="3" aria-label="Slide 4 of 4: Example from nature, Foxglove"><header class="sf-head"><h3>Guidance</h3><h4>Bioinspiration from <em>FOXGLOVE</em></h4><small>Example from nature</small></header>
+        <div class="specimen fx-pair" aria-label="Two photographs of foxglove: open flowers up close, and the top of the flower spike still in bud.">
+          <figure><img src="../img/foxglove-flowers.jpg" alt="Close-up of open purple foxglove flowers, their lower lips dotted with dark spots ringed in white, with fine hairs at the throat." loading="lazy" style="object-position:50% 40%"><span>04a · Observed</span></figure>
+          <figure><img src="../img/foxglove-spike.jpg" alt="The top of a foxglove spike, with closed pink buds above and the first flowers opening below." loading="lazy" style="object-position:50% 55%"><span>04b · Observed</span></figure>
+        </div>
+        <figcaption>
+          <b>Fig. 04a</b><span>The open flower. Dark spots ringed in white lead into a tube about 42 to 43 mm long, with nectar at the base. Stiff hairs at the throat give bumblebees footholds and slow smaller insects.</span>
+          <b>Fig. 04b</b><span>The spike opens from the bottom up. Older flowers low on the stem are in their female stage and younger ones above are still male. Bumblebees tend to start low and climb, and in foxglove the female-stage flowers were visited first, so a bee delivers pollen from another plant before it picks up new pollen.</span>
+          <b>Origin</b><span>Field case study</span>
+          <b>Project stage</b><span class="lvl"><ol aria-label="Project stage: In-field case study, step 1 of 6"><li class="on now">In-field case study</li><li class="">Concept</li><li class="">Prototyped</li><li class="">Working prototype</li><li class="">Testing</li><li class="">Produced at scale</li></ol></span>
+          <b class="fn-label">Function<small class="dt-sub">What the design has to do</small></b><span class="fn-text">Guide the right visitor, in the right order.</span>
         </figcaption>
       </figure>
       <div class="deck-nav" role="tablist" aria-label="Choose a slide">
-          <button type="button" role="tab" data-i="0" aria-selected="true"><span>Materials</span><i></i></button><button type="button" role="tab" data-i="1" aria-selected="false"><span>Filtration</span><i></i></button><button type="button" role="tab" data-i="2" aria-selected="false"><span>Insulation</span><i></i></button><button type="button" class="deck-pause" aria-pressed="false" aria-label="Pause the projects"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="ic-pause" d="M3 2v8M9 2v8"/><path class="ic-play" d="M3 2l7 4-7 4z"/></svg></button>
+          <button type="button" role="tab" data-i="0" aria-selected="true"><span>Materials</span><i></i></button><button type="button" role="tab" data-i="1" aria-selected="false"><span>Filtration</span><i></i></button><button type="button" role="tab" data-i="2" aria-selected="false"><span>Climate</span><i></i></button><button type="button" role="tab" data-i="3" aria-selected="false"><span>Guidance</span><i></i></button><button type="button" class="deck-pause" aria-pressed="false" aria-label="Pause the projects"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="ic-pause" d="M3 2v8M9 2v8"/><path class="ic-play" d="M3 2l7 4-7 4z"/></svg></button>
         </div>
       </div>
     </div>

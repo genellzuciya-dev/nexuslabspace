@@ -3098,7 +3098,7 @@ html.case-open .cur,html.case-open .cur-ring{opacity:0!important}
 @media (min-width:700px){
   #unb-sim:not(.sf-full) .un-clips video{left:.7rem;right:auto;top:2.4rem;width:calc(68% - 1.05rem);height:calc(100% - 7.2rem);object-fit:contain;object-position:center}
   #unb-sim:not(.sf-full) .sf-inset{top:2.4rem!important;right:.7rem!important;width:calc(32% - 1.05rem)!important;height:calc(100% - 7.2rem)!important}
-  #sf-sim:not(.sf-full) canvas.sf-3d{right:34%;width:auto}
+  #sf-sim:not(.sf-full) canvas.sf-3d{right:34%;width:66%}
   #sf-sim.nl-pre canvas.sf-3d{right:0;width:100%}
   #sf-sim:not(.sf-full) .sf-inset{top:2.4rem!important;right:.7rem!important;width:calc(34% - 1.4rem)!important;height:calc(100% - 7.2rem)!important}
   #unb-sim:not(.sf-full) .sf-inset canvas,#sf-sim:not(.sf-full) .sf-inset canvas{aspect-ratio:auto!important;height:100%!important;border-radius:6px}

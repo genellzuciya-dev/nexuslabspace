@@ -3532,3 +3532,6 @@ html body .page-head.page-head{position:relative;overflow:hidden;background-colo
 .svc-scope{--svc-bg:#F3F8F6;box-shadow:10px 10px 0 #5FC9C0}
 .op-svc .svc-scope .svc-body,.co-offer .svc-scope .svc-body{max-width:none}
 @media (max-width:640px){.svc-scope{box-shadow:6px 6px 0 #5FC9C0}}
+
+/* beat word sits above the caption bar on a dark pill, so it never covers the media (Dec 11) */
+.sf-cap .sf-flash{top:auto;bottom:calc(100% + .7rem);left:0;right:0;margin:0 auto;width:max-content;max-width:90%;font-size:clamp(1.25rem,2.6vw,2rem);line-height:1.15;padding:.18em .75em;border-radius:999px;background:rgba(4,8,10,.8);text-shadow:none;white-space:nowrap}

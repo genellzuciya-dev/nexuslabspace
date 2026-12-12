@@ -3535,3 +3535,7 @@ html body .page-head.page-head{position:relative;overflow:hidden;background-colo
 
 /* beat word sits above the caption bar on a dark pill, so it never covers the media (Dec 11) */
 .sf-cap .sf-flash{top:auto;bottom:calc(100% + .7rem);left:0;right:0;margin:0 auto;width:max-content;max-width:90%;font-size:clamp(1.25rem,2.6vw,2rem);line-height:1.15;padding:.18em .75em;border-radius:999px;background:rgba(4,8,10,.8);text-shadow:none;white-space:nowrap}
+
+/* Superpositioning: Before we meet sits under Includes; follow-up note under its list item (Dec 11) */
+.svc-inc .svc-prep{margin:.2rem 0 1rem}
+.svc-list li .svc-sub{display:block;margin-top:.3rem;font-size:.86rem;line-height:1.5;opacity:.78}

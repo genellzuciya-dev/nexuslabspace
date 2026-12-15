@@ -177,7 +177,11 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
 .sv-n{font-family: 'IBM Plex Mono', monospace;font-size:12px;letter-spacing:.1em;color:#2E787A}
 .sv-t{font-family: 'IBM Plex Mono', monospace;font-size:24px;line-height:1.15}
 .sv-d{font-size:15px;line-height:1.55;color:#3B454A}
-.sv-s{margin-top:-6px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#2E9E5B}.sv-q{font-size:15px;line-height:1.4;font-weight:600;color:#1D2326}.sv-note{margin:22px 0 0;font-size:15px;line-height:1.6;color:#3B454A;max-width:640px}.hb-line{margin:22px 0 0;font:500 13px/1.5 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#2E787A}.sv-p{margin-top:auto;font-family: 'IBM Plex Mono', monospace;font-size:11px;letter-spacing:.1em;color:var(--sc)}
+.sv-s{margin-top:-6px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#2E9E5B}.sv-q{font-size:15px;line-height:1.4;font-weight:600;color:#1D2326}.sv-note{margin:22px 0 0;font-size:15px;line-height:1.6;color:#3B454A;max-width:640px}.hb-line{margin:22px 0 0;font:500 13px/1.5 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#2E787A}.sv-main{color:inherit;text-decoration:none}.sv-main::after{content:"";position:absolute;inset:0;border-radius:16px}
+.sv-links{margin-top:auto;display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.sv-go{align-self:flex-start;font:600 13px "IBM Plex Mono",monospace;letter-spacing:.04em;color:#1D2326;text-decoration:none;border-bottom:1px solid currentColor}
+.sv-links .sv-p{margin-top:0;text-decoration:none}.sv-links .sv-p:hover,.sv-go:hover{text-decoration:underline}
+.sv-p{margin-top:auto;font-family: 'IBM Plex Mono', monospace;font-size:11px;letter-spacing:.1em;color:var(--sc)}
 .sv-more{display:inline-block;margin-top:28px;font-family: 'IBM Plex Mono', monospace;font-size:13px;letter-spacing:.08em;color:#1D2326;text-decoration:none;border-bottom:1px solid #1D2326}
 .lp-tab{color:#1D2326;background:transparent;border:1px solid #1D2326;transition:background .2s,color .2s}
 .lp-tab[aria-pressed="true"]{color:#F4F7F8;background:#2E787A;border-color:#2E787A}
@@ -258,28 +262,30 @@ a{color:#1D2326}a:hover{color:#FF5C4D}
       <h2 id="sv-h">Strategy. Biomimicry. Innovation.</h2>
       <p class="sv-lede"><a href="about/" style="color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px">I&rsquo;m Genell Zuciya</a>, and Nexus Lab Space is my independent innovation hub, exploring what becomes possible when we learn from life. I develop strategies, invent technologies and create experiences that expand how people interact with their environments and one another, across scales, from an individual object to an entire community.</p>
       <div class="sv-grid">
-        <a class="sv-card" href="lab/#case-urban-nexus" style="--sc:#2E787A">
+        <div class="sv-card" style="--sc:#2E787A">
           <span class="sv-n">01</span>
-          <span class="sv-t">Strategy</span>
+          <a class="sv-t sv-main" href="consultancy/#strategy">Strategy</a>
+          
           <span class="sv-q">What possibilities haven&rsquo;t we considered?</span>
           <span class="sv-d">Challenge framing, systems mapping, spatial strategy, social innovation and strategic advisory.</span>
-          <span class="sv-p">PROOF · URBAN NEXUS &#8599;</span>
-        </a>
-        <a class="sv-card" href="lab/#case-storm-fuel" style="--sc:#2E9E5B">
+          <span class="sv-links"><a class="sv-go" href="consultancy/#strategy">Explore strategy services &rarr;</a><a class="sv-p" href="lab/#case-urban-nexus">IN PRACTICE · URBAN NEXUS &#8599;</a></span>
+        </div>
+        <div class="sv-card" style="--sc:#2E9E5B">
           <span class="sv-n">02</span>
-          <span class="sv-t">Biomimicry</span>
+          <a class="sv-t sv-main" href="consultancy/#explain-bio">Biomimicry</a>
           <span class="sv-s">Nature-inspired design</span>
           <span class="sv-q">What can we learn from living systems?</span>
-          <span class="sv-d">Biological research, functional analysis, life-centered design and bioinspired strategies.</span>
-          <span class="sv-p">PROOF · STORM FUEL &#8599;</span>
-        </a>
-        <a class="sv-card" href="lab/#case-leafquest" style="--sc:#FF6F61">
+          <span class="sv-d">Biological research, functional analysis, life-centered design, bioinspired strategies and organizational biomimicry.</span>
+          <span class="sv-links"><a class="sv-go" href="consultancy/#explain-bio">Explore biomimicry services &rarr;</a><a class="sv-p" href="lab/#case-storm-fuel">IN PRACTICE · STORM FUEL &#8599;</a></span>
+        </div>
+        <div class="sv-card" style="--sc:#FF6F61">
           <span class="sv-n">03</span>
-          <span class="sv-t">Innovation</span>
+          <a class="sv-t sv-main" href="consultancy/#invention">Innovation</a>
+          
           <span class="sv-q">How can we bring an idea to life?</span>
           <span class="sv-d">Creative technology, AI, physical and digital products, immersive experiences and prototyping.</span>
-          <span class="sv-p">PROOF · LEAFQUEST &#8599;</span>
-        </a>
+          <span class="sv-links"><a class="sv-go" href="consultancy/#invention">Explore innovation services &rarr;</a><a class="sv-p" href="lab/#case-leafquest">IN PRACTICE · LEAFQUEST &#8599;</a></span>
+        </div>
       </div>
       <p class="sv-note">These aren&rsquo;t sequential steps. You can bring me in for one of them, or a project can use all three.</p>
       <a class="sv-more" href="consultancy/">Partner with me &rarr;</a>

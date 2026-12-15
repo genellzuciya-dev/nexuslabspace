@@ -34,9 +34,10 @@
 <style>
 #open-space{padding-block:clamp(2.2rem,4vw,3.2rem)}
 #open-space>.wrap{max-width:min(1480px,94vw);display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,2.2fr);gap:clamp(1rem,3vw,2.5rem);align-items:center}
+#open-space .op-ways{grid-column:1/-1;margin:0 0 clamp(.6rem,2vw,1.4rem)}
 #open-space .op-head{text-align:left;max-width:none;margin:0}
 #open-space .op-head .label{justify-content:flex-start}
-#open-space .op-head h2{font-size:clamp(2rem,1.3rem + 1.9vw,3rem);line-height:1.02;margin:.6rem 0 .5rem}
+#open-space .op-head h3{font-size:clamp(2rem,1.3rem + 1.9vw,3rem);line-height:1.02;margin:.6rem 0 .5rem}
 #open-space .op-head p{margin:0;max-width:none}
 #open-space .op-note{position:relative;margin-top:.9rem!important;display:flex;align-items:flex-start;gap:.3rem}
 #open-space .op-note .hand{display:inline;margin:0;white-space:nowrap}
@@ -151,7 +152,7 @@
 #oyTopShape .oy-top,#oyTopShape .oy-growth{stroke:#5a8f99}
 .op-head{text-align:center;max-width:40rem;margin:0 auto}
 .op-head .label{justify-content:center}
-.op-head h2{margin:.5rem 0 .3rem;font-size:clamp(2rem,1.4rem + 2vw,3rem)}
+.op-head h3{font-family:Fraunces,Georgia,"Times New Roman",serif;letter-spacing:-.02em;font-weight:400;margin:.5rem 0 .3rem;font-size:clamp(2rem,1.4rem + 2vw,3rem)}
 .op-head p{margin:0 auto;max-width:none;color:#24414A}
 #open-space .op-inv{margin:.2rem 0 0;font:500 .74rem "IBM Plex Mono",monospace;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;color:#12161A}#open-space .op-inv span{background:linear-gradient(transparent 55%,#B8FF3C 55%);padding:0 .2em}
 .op-head .hand{display:block;font-family:'Patrick Hand',cursive;font-size:1.35em;color:#E4532C}
@@ -447,7 +448,8 @@
             </defs></svg>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="op-wc"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="38"/></filter></svg><div class="op-bubbles" aria-hidden="true"><i style="--x:8%;--d:0s;--s:8px;--t:11s"></i><i style="--x:17%;--d:3s;--s:5px;--t:9s"></i><i style="--x:29%;--d:6s;--s:10px;--t:13s"></i><i style="--x:44%;--d:1.5s;--s:6px;--t:10s"></i><i style="--x:58%;--d:4.5s;--s:9px;--t:12s"></i><i style="--x:71%;--d:2s;--s:5px;--t:8.5s"></i><i style="--x:83%;--d:5.5s;--s:11px;--t:14s"></i><i style="--x:93%;--d:7s;--s:6px;--t:10s"></i></div>
   <div class="wrap">
-    <div class="op-head"><span class="label">In open space</span><h2 id="op-h">Make space for curiosity.</h2><p class="op-inv"><span>Find your starting point.</span></p><p class="op-note"><span class="hand">Tap one to find its pearl.</span><svg class="op-arrow" viewBox="0 0 120 50" aria-hidden="true"><path d="M4 38 C34 10 72 8 108 22"/><path d="M96 10 L110 23 L93 31"/></svg></p></div>
+    <h2 class="op-ways">Ways to work with me.</h2>
+    <div class="op-head"><span class="label">In open space</span><h3 id="op-h">Make space for curiosity.</h3><p class="op-inv"><span>Find your starting point.</span></p><p class="op-note"><span class="hand">Tap one to find its pearl.</span><svg class="op-arrow" viewBox="0 0 120 50" aria-hidden="true"><path d="M4 38 C34 10 72 8 108 22"/><path d="M96 10 L110 23 L93 31"/></svg></p></div>
     <div class="op-row"><div class="op-wash" aria-hidden="true"><span class="ow ow-teal"></span><span class="ow ow-deep"></span><span class="ow ow-coral"></span><span class="ow ow-lime"></span><span class="od" style="--l:24%;--w:8px;--h:12%;--dd:0s"></span><span class="od" style="--l:39%;--w:11px;--h:17%;--dd:1.6s"></span><span class="od" style="--l:55%;--w:7px;--h:10%;--dd:.8s"></span><span class="od" style="--l:68%;--w:9px;--h:15%;--dd:2.4s"></span><span class="od" style="--l:79%;--w:6px;--h:9%;--dd:3.2s"></span></div><button type="button" class="op-oy" data-k="scope" aria-pressed="false" aria-controls="op-scope">
           <svg viewBox="30 20 290 270" aria-hidden="true"><use class="op-bot" href="#oyBotShape"/><g class="op-pearl"><circle class="oy-glow" cx="160.1" cy="227.7" r="40" fill="url(#pearlGlow)"/>
             <g class="oy-pearl">

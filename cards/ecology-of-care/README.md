@@ -32,7 +32,7 @@ Open `cards.js` and edit that card's fields. In `examples`, writing `Lead: text`
 | 10 fungus | Hold: mockup crop in place until the morphology revision (asymmetric belowground hyphae, no large cellular blocks, close-up rotated to follow the root axis) |
 
 ## Copy changes from the brief (research checks)
-- 02 Aspen: removed "Bereavement researchers describe this enduring influence through the Life Imprint." The term's source wasn't verified. "Difficult problem" changed to "difficult challenge."
+- 02: the quaking aspen card was replaced with the great tit (Aplin et al. 2015, Nature). "Nine months later" changed to "the next winter," and the mechanism now names conformity to the local majority, which is what the paper reports.
 - 03 Lemon leaf: scientific name set to *Citrus limon* (the species in Katifori et al.). Removed "even reversing direction in nearby veins," which wasn't confirmed in the paper.
 - 04 Penguin: 21% sourced to Gilbert et al. 2008 (free-ranging birds' metabolic rate is on average 21% lower than loosely grouped birds'). Wording adjusted to match.
 - 05 Prairie vole: "prolonged social stress" changed to "long-term social isolation" (Grippo et al. 2007).

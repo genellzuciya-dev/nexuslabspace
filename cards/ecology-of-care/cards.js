@@ -10,7 +10,7 @@ window.ECOLOGY_OF_CARE = {
     { id: "restoration", letter: "B", title: "Depression", short: "Depression", color: "var(--c-restoration)",
       human: "How does nature deal with depression, regardless of its origin?",
       nature: "How does nature sustain essential functions, regulate internal processes and create conditions for restoring functioning during and after disruption?",
-      themes: "Sustaining · Regulating · Restoring" },
+      themes: "Sustaining · Regulating · Reengagement" },
     { id: "receiving", letter: "C", title: "Creating Conditions for Receiving", short: "Receiving", color: "var(--c-receiving)",
       human: "How can I make it easier for nourishment or care to reach me?",
       nature: "How does nature make essential resources accessible without requiring repeated, energetically demanding efforts to acquire them?",
@@ -168,35 +168,34 @@ window.ECOLOGY_OF_CARE = {
       alt: "Two prairie voles rest with their faces touching in an underground nest, surrounded by roots, grasses and wildflowers."
     },
     {
-      id: "06", collection: "restoration", organism: "Long-tailed macaque", scientificName: "Macaca fascicularis",
-      theme: "Restoring", heading: "Rediscover through play",
-      observation: "In Bali, long-tailed macaques have been observed playing with stones in 36 different ways. This spontaneous exploration occurs in both juveniles and adults.",
-      question: "How does nature create opportunities for sensory exploration, play and renewed engagement?",
+      id: "06", collection: "restoration", organism: "European starling", scientificName: "Sturnus vulgaris",
+      theme: "Reengagement", heading: "", subtitle: "Reengagement · Functional translation",
+      observation: "European starlings sing outside the breeding season, often within flocks, without directing their songs at a mate or rival. Research links this singing to intrinsic reward.",
+      question: "How does nature sustain engagement without requiring an immediate external reward?",
       biology: [
-        "Long-tailed macaques spontaneously rub, roll, tap, turn and manipulate stones. Their playful movements share patterns with complex foraging behaviors.",
-        "One proposed function of this play is to develop and maintain sensory and motor capabilities. They explore interactions between movement, objects and sensory feedback without an immediate practical goal."
+        "Experiments show that starlings develop a preference for places associated with undirected singing. Further research implicates endogenous opioid signaling in facilitating this behavior."
       ],
-      functionLabel: "Proposed",
-      function: "To express and potentially maintain sensorimotor capabilities through self-directed play.",
-      designPrinciple: "Provide accessible opportunities for self-directed exploration through varied sensory feedback and freedom of interaction.",
-      lifeIntro: "Depression can change how you experience the world. Familiar activities may feel less rewarding, and curiosity and motivation may become difficult to access. Exploration needn’t begin with motivation: sometimes it begins with a sound, texture or small movement. Your fiddle offers an entire world of sensory experiences within reach.",
+      function: "Sustain engagement in learned vocal behavior.",
+      mechanism: "Intrinsic reward.",
+      designPrinciple: "Make potentially rewarding activities accessible without attaching performance demands or requiring external validation.",
+      lifeIntro: "Your fiddle doesn’t always have to be an instrument you’re learning to master. It can also be something you explore simply for the experience of making sound.",
       examples: [
-        "Discover through sound: Draw the bow across an open string; explore speed, pressure, angle and vibration.",
-        "Discover through movement: Experiment with two notes, a rhythm or an open-string drone. Scratchy sounds can be part of discovery.",
-        "Play without a purpose: No need to practice a whole tune, improve technique or prepare for a performance.",
-        "Follow curiosity: Listen to an old-time tune, compare versions or experiment with a small phrase.",
-        "Let music become a bridge: If you feel drawn to it, a beginner-friendly old-time jam or slow session can be a place to listen, learn or play without needing much conversation."
+        "Keep your fiddle somewhere accessible, rather than packed away.",
+        "Explore the vibration of an open string, a familiar melody or a simple rhythm.",
+        "Play for a few moments without needing to finish a tune or improve a skill.",
+        "If an old-time music gathering appeals to you, listen or play along whenever comfortable."
       ],
-      closing: "Recreational music-making can offer sensory engagement, absorption, expression and connection. Your fiddle doesn’t have to become another thing to accomplish. It can simply be something to explore.",
-      takeaway: "You don’t have to make something beautiful to experience something interesting.",
-      supporterMessage: "Share a tune with me. Invite me to listen or play without expecting me to perform. Let music be something we can explore together, without expectations.",
-      scienceTopics: "Object play · Sensorimotor play · Musical reward · Participatory music",
-      researchNotes: "The sensorimotor function is proposed, not established. Object play is not evidence of depression recovery, and fiddle play here is not music therapy.",
+      closing: "There is no required duration, frequency or outcome. If music doesn’t bring you enjoyment today, you haven’t failed at anything. It can complement care, not replace it.",
+      takeaway: "Not everything you do needs to lead somewhere. Some experiences are worth having simply for themselves.",
+      supporterMessage: "Send me a tune I might enjoy exploring, or invite me to an old-time music gathering without any expectation that I attend or perform.",
+      scienceTopics: "Intrinsic reward · Undirected song · Conditioned place preference · Opioid signaling",
+      researchNotes: "Reward was measured with a conditioned place preference test in captive starlings. The opioid work shows these signals help drive this kind of song; it says nothing about human medicines and is not advice about them. Bird song is not presented as a treatment for depression.",
       citations: [
-        { text: "Pelletier et al. (2017). Behavior systems approach to object play: stone handling repertoire as a measure of propensity for complex foraging and percussive tool use in the genus Macaca. Animal Behavior and Cognition 4(4). Open access.", url: "https://www.animalbehaviorandcognition.org/uploads/journals/17/AB&C_2017_Vol4(4)_Pelletier_et_al.pdf" }
+        { text: "Riters & Stevenson (2012). Reward and vocal production: song-associated place preference in songbirds. Physiology & Behavior 106: 87–94. Free to read.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3314114" },
+        { text: "Stevenson et al. (2020). Endogenous opioids facilitate intrinsically-rewarded birdsong. Scientific Reports 10: 11083. Open access.", url: "https://doi.org/10.1038/s41598-020-67684-1" }
       ],
       artPath: "art/card-06.jpg", artStatus: "approved-crop",
-      alt: "A long-tailed macaque sits among tropical plants and hibiscus flowers, turning a round stone over in its hands."
+      alt: "A speckled, iridescent European starling sings on a lichen-covered branch at sunset, with more starlings perched in the trees behind it."
     },
     {
       id: "07", collection: "receiving", organism: "Namib fog-basking beetle", scientificName: "Onymacris unguicularis",
@@ -331,7 +330,7 @@ window.ECOLOGY_OF_CARE = {
     "03": { frontBottom: "art/deco/fbot-03.webp", backTop: "art/deco/btop-03.webp" },
     "04": { frontBottom: "art/deco/fbot-04.webp", backTop: "art/deco/btop-04.webp" },
     "05": { frontBottom: "art/deco/fbot-05.webp", backTop: "art/deco/btop-05.webp" },
-    "06": { frontBottom: "art/deco/fbot-06.webp", backTop: "art/deco/btop-06.webp", backBottom: "art/deco/bbot-06.webp", backBottomLayout: "right" },
+    "06": { frontBottom: "art/deco/fbot-06.webp", backTop: "art/deco/btop-06.webp" },
     "07": { frontBottom: "art/deco/fbot-07.webp", backTop: "art/deco/btop-07.webp", backBottom: "art/deco/bbot-07.webp" },
     "08": { frontBottom: "art/deco/fbot-08.webp", backBottom: "art/deco/bbot-08.webp",
             inset: { src: "art/deco/inset-08.webp", layout: "figure", alt: "The resurrection plant shown twice: curled into a tight ball, then opened flat and green.", captions: ["Dehydrated (curled, protected)", "Rehydrated (unfolded, receptive)"] } },

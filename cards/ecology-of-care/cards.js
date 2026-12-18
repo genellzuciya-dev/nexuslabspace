@@ -3,11 +3,11 @@
    Examples written "Lead: text" show the lead in bold. */
 window.ECOLOGY_OF_CARE = {
   collections: [
-    { id: "loss", letter: "A", title: "Living with Loss", short: "Loss", color: "var(--c-loss)",
+    { id: "loss", letter: "A", title: "Death and Grief", short: "Death and Grief", color: "var(--c-loss)",
       human: "How do I continue living when someone foundational to my life is gone?",
       nature: "How does nature maintain continuity following the loss of something foundational to its existence?",
       themes: "Remembrance · Continuity · Complementary care" },
-    { id: "restoration", letter: "B", title: "Creating Conditions for Restoration", short: "Restoration", color: "var(--c-restoration)",
+    { id: "restoration", letter: "B", title: "Depression", short: "Depression", color: "var(--c-restoration)",
       human: "How does nature deal with depression, regardless of its origin?",
       nature: "How does nature sustain essential functions, regulate internal processes and create conditions for restoring functioning during and after disruption?",
       themes: "Sustaining · Regulating · Restoring" },

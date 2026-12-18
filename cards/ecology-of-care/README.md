@@ -10,10 +10,15 @@ Justin's page (`/cards/justin/`) is unchanged.
 ## Files
 - `index.html`: page shell, styles and behavior. No build step.
 - `cards.js`: all card copy, citations, research notes, alt text and art paths. Edit text here only.
-- `art/card-01.jpg` to `card-10.jpg`: art-only crops (no baked-in text).
+- `art/card-01.jpg` to `card-10.jpg`: front illustrations (art only, no baked-in text).
+- `art/deco/`: the other artwork from the original card designs, with the paper made transparent and the printed text removed: front bottom borders (`fbot`), back top corners (`btop`), back insets (`inset`) and back bottom scenes (`bbot`). Which card uses which is set in the `art` block at the end of `cards.js`.
+- `art/icons/`: the back-of-card icons (microscope, target, leaf, book) and the field-observation eye, taken from the original designs.
 
 ## Change page colors
-Edit the `:root` block at the top of `index.html`. `--page`, `--paper`, `--forest`, `--ink`, `--coral-ink` and the three section colors (`--c-loss`, `--c-restoration`, `--c-receiving`) control the page. Illustrations are unaffected. Keep `--ink` and `--coral-ink` dark enough for small text on paper (WCAG AA, 4.5:1).
+Edit the `:root` block at the top of `index.html`. The page uses the Nexus Lab Space look (graph paper, watercolor washes, deep teal, coral, lime): `--bg`, `--grid`, `--deep`, `--teal`, `--coral`, `--lime`. The section colors are `--c-loss`, `--c-restoration` and `--c-receiving`. The cards keep the Risograph 2 palette: `--paper`, `--ink`, `--ink-coral`, `--solar`, `--orchid`. Illustrations are unaffected. Keep text colors dark enough for small text (WCAG AA, 4.5:1).
+
+## Card format
+Long bookmark cards. Card text scales with the card's width, so the gallery tiles and the reading view share one layout.
 
 ## Change a card
 Open `cards.js` and edit that card's fields. In `examples`, writing `Lead: text` shows the lead in bold. Set `functionLabel: "Proposed"` to show the proposed badge.
@@ -22,7 +27,8 @@ Open `cards.js` and edit that card's fields. In `examples`, writing `Lead: text`
 | Card | Status |
 |---|---|
 | 01–06, 08, 09 | Cropped from the reference mockups, art only |
-| 07 beetle | Interim: risograph treatment of the owner-supplied reference photo (Onymacris unguicularis, grooved elytra, headstand posture). Confirm the photo can be used, or replace with final art. |
+| Bottom borders | Where printed text overlapped the art, the text was removed and the gap filled in. Small soft patches may show; replace with text-free originals if available. |
+| 07 beetle | Revised illustration (Onymacris unguicularis: smooth grooved back, droplets along the grooves, head-down posture) |
 | 10 fungus | Hold: mockup crop in place until the morphology revision (asymmetric belowground hyphae, no large cellular blocks, close-up rotated to follow the root axis) |
 
 ## Copy changes from the brief (research checks)

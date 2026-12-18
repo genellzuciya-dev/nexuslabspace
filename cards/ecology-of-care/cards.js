@@ -231,8 +231,8 @@ window.ECOLOGY_OF_CARE = {
         { text: "Nørgaard & Dacke (2010). Fog-basking behaviour and water collection efficiency in Namib Desert darkling beetles. Frontiers in Zoology 7:23. Open access.", url: "https://doi.org/10.1186/1742-9994-7-23" },
         { text: "Hamilton & Seely (1976). Fog basking by the Namib Desert beetle, Onymacris unguicularis. Nature 262.", url: "https://doi.org/10.1038/262284a0" }
       ],
-      artPath: "art/card-07.jpg", artStatus: "interim: risograph treatment of owner-supplied reference photo",
-      alt: "A dark beetle with a grooved back stands in a headstand on sand, long legs raising its rear end and head lowered toward the ground."
+      artPath: "art/card-07.jpg", artStatus: "revised illustration: Onymacris unguicularis, grooved elytra, headstand",
+      alt: "On a sand dune in drifting fog, a dark beetle with lengthwise grooves on its back stands head-down on long legs, droplets beading along the grooves."
     },
     {
       id: "08", collection: "receiving", organism: "Resurrection plant", scientificName: "Selaginella lepidophylla",
@@ -326,5 +326,24 @@ window.ECOLOGY_OF_CARE = {
       artPath: "art/card-10.jpg", artStatus: "hold: morphology revision requested",
       alt: "Underground, a golden root is wrapped in fine glowing fungal threads; a close-up circle shows branching arbuscules inside a root cell, labeled carbon from the plant and nutrients to the plant."
     }
-  ]
+  ],
+  /* Artwork from the original card designs, by card id.
+     frontBottom: art along the bottom of the front. backTop: art in the top corner of the back.
+     inset: a picture inside Biological insight (layout "circle" floats right, "figure" spans the width).
+     backBottom: art at the end of the back ("right" sits to the right, otherwise full width). */
+  art: {
+    "01": { frontBottom: "art/deco/fbot-01.webp", backTop: "art/deco/btop-01.webp" },
+    "02": { backTop: "art/deco/btop-02.webp" },
+    "03": { frontBottom: "art/deco/fbot-03.webp", backTop: "art/deco/btop-03.webp" },
+    "04": { frontBottom: "art/deco/fbot-04.webp", backTop: "art/deco/btop-04.webp" },
+    "05": { frontBottom: "art/deco/fbot-05.webp", backTop: "art/deco/btop-05.webp" },
+    "06": { frontBottom: "art/deco/fbot-06.webp", backTop: "art/deco/btop-06.webp", backBottom: "art/deco/bbot-06.webp", backBottomLayout: "right" },
+    "07": { frontBottom: "art/deco/fbot-07.webp", backTop: "art/deco/btop-07.webp", backBottom: "art/deco/bbot-07.webp" },
+    "08": { frontBottom: "art/deco/fbot-08.webp", backBottom: "art/deco/bbot-08.webp",
+            inset: { src: "art/deco/inset-08.webp", layout: "figure", alt: "The resurrection plant shown twice: curled into a tight ball, then opened flat and green.", captions: ["Dehydrated (curled, protected)", "Rehydrated (unfolded, receptive)"] } },
+    "09": { frontBottom: "art/deco/fbot-09.webp", backBottom: "art/deco/bbot-09.webp",
+            inset: { src: "art/deco/inset-09.webp", layout: "circle", alt: "Close-up of two vampire bats grooming each other.", captions: ["Social bonding (allogrooming) strengthens cooperative relationships."] } },
+    "10": { frontBottom: "art/deco/fbot-10.webp", backBottom: "art/deco/bbot-10.webp",
+            inset: { src: "art/deco/inset-10.webp", layout: "circle", alt: "Close-up of a branching arbuscule inside a root cell.", captions: ["Arbuscule: the nutrient exchange interface inside a root cell."] } }
+  }
 };

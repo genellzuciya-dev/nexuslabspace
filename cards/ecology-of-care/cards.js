@@ -6,7 +6,7 @@ window.ECOLOGY_OF_CARE = {
     { id: "loss", letter: "A", title: "Death and Grief", short: "Death and Grief", color: "var(--c-loss)",
       human: "How do I continue living when someone foundational to my life is gone?",
       nature: "How does nature maintain continuity following the loss of something foundational to its existence?",
-      themes: "Remembrance · Continuity · Complementary care" },
+      themes: "Remembrance · Continuity · Adaptation" },
     { id: "restoration", letter: "B", title: "Depression", short: "Depression", color: "var(--c-restoration)",
       human: "How does nature deal with depression, regardless of its origin?",
       nature: "How does nature sustain essential functions, regulate internal processes and create conditions for restoring functioning during and after disruption?",
@@ -14,7 +14,7 @@ window.ECOLOGY_OF_CARE = {
     { id: "receiving", letter: "C", title: "Creating Conditions for Receiving", short: "Receiving", color: "var(--c-receiving)",
       human: "How can I make it easier for nourishment or care to reach me?",
       nature: "How does nature make essential resources accessible without requiring repeated, energetically demanding efforts to acquire them?",
-      themes: "Requesting · Improving · Repaying · Coordinating" }
+      themes: "Accessibility · Acceptance · Generosity · Interdependence" }
   ],
   cards: [
     {
@@ -84,7 +84,7 @@ window.ECOLOGY_OF_CARE = {
     },
     {
       id: "03", collection: "loss", organism: "Lemon leaf", scientificName: "Citrus limon",
-      theme: "Complementary support", heading: "Allow nourishment to take new pathways",
+      theme: "Adaptation", heading: "Allow nourishment to take new pathways",
       observation: "A lemon leaf contains a network of interconnected veins. In a laboratory experiment, researchers cut its main vein and observed fluid moving around the damaged area to reach the leaf’s tip.",
       question: "How does nature keep essential resources flowing when a primary pathway is lost?",
       biology: [
@@ -206,7 +206,7 @@ window.ECOLOGY_OF_CARE = {
     },
     {
       id: "07", collection: "receiving", organism: "Namib fog-basking beetle", scientificName: "Onymacris unguicularis",
-      theme: "Receiving without requesting", heading: "Receive what is already flowing",
+      theme: "Accessibility", heading: "Receive what is already flowing",
       observation: "In the Namib Desert, coastal fog carries precious moisture inland. When fog arrives, the fog-basking beetle climbs a sand dune, faces into the wind and lowers its head to collect water.",
       question: "How does nature access essential resources already flowing through its surroundings?",
       biology: [
@@ -236,7 +236,7 @@ window.ECOLOGY_OF_CARE = {
     },
     {
       id: "08", collection: "receiving", organism: "Resurrection plant", scientificName: "Selaginella lepidophylla",
-      theme: "Receiving without pressure to improve", heading: "Unfold without expectations",
+      theme: "Acceptance", heading: "Unfold without expectations",
       observation: "During extended periods without water, the resurrection plant curls inward, forming a protective structure around living tissues. When moisture returns, its stems gradually unfold. Unfolding and the recovery of living processes are not the same thing.",
       question: "How does nature create conditions for renewed activity without requiring every process to resume at once?",
       biology: [
@@ -266,7 +266,7 @@ window.ECOLOGY_OF_CARE = {
     },
     {
       id: "09", collection: "receiving", organism: "Common vampire bat", scientificName: "Desmodus rotundus",
-      theme: "Receiving without indebtedness", heading: "Receive without keeping score",
+      theme: "Generosity", heading: "Receive without keeping score",
       observation: "Common vampire bats sometimes return to their roost without securing a meal. Established social partners can share a portion of their nourishment, helping sustain individuals experiencing a temporary resource shortage.",
       question: "How does nature sustain individuals whose capacity to acquire and contribute resources fluctuates over time?",
       biology: [
@@ -297,7 +297,7 @@ window.ECOLOGY_OF_CARE = {
     },
     {
       id: "10", collection: "receiving", organism: "Arbuscular mycorrhizal fungus", scientificName: "Rhizophagus irregularis",
-      theme: "Receiving without coordinating", heading: "Extend your reach",
+      theme: "Interdependence", heading: "Extend your reach",
       observation: "Beneath the soil, fine fungal filaments extend beyond the reach of plant roots, accessing nutrients in spaces roots cannot directly reach. Through symbiosis, plant and fungus exchange essential resources.",
       question: "How does nature extend access to essential resources beyond an individual’s direct reach?",
       biology: [

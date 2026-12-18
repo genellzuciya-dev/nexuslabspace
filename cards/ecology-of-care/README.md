@@ -1,0 +1,42 @@
+# The Ecology of Care · Companion Edition
+
+Ten interactive Questions for Nature cards (Risograph 2), in three sections: Living with Loss (01–03), Creating Conditions for Restoration (04–06) and Creating Conditions for Receiving (07–10).
+
+## Route
+`/cards/ecology-of-care/` (unlisted: `noindex, nofollow`, not in the sitemap, no analytics).
+Deep links: `#card-01` to `#card-10` open a card; `#loss`, `#restoration`, `#receiving` open a section.
+Justin's page (`/cards/justin/`) is unchanged.
+
+## Files
+- `index.html`: page shell, styles and behavior. No build step.
+- `cards.js`: all card copy, citations, research notes, alt text and art paths. Edit text here only.
+- `art/card-01.jpg` to `card-10.jpg`: art-only crops (no baked-in text).
+
+## Change page colors
+Edit the `:root` block at the top of `index.html`. `--page`, `--paper`, `--forest`, `--ink`, `--coral-ink` and the three section colors (`--c-loss`, `--c-restoration`, `--c-receiving`) control the page. Illustrations are unaffected. Keep `--ink` and `--coral-ink` dark enough for small text on paper (WCAG AA, 4.5:1).
+
+## Change a card
+Open `cards.js` and edit that card's fields. In `examples`, writing `Lead: text` shows the lead in bold. Set `functionLabel: "Proposed"` to show the proposed badge.
+
+## Art status
+| Card | Status |
+|---|---|
+| 01–06, 08, 09 | Cropped from the reference mockups, art only |
+| 07 beetle | Interim: risograph treatment of the owner-supplied reference photo (Onymacris unguicularis, grooved elytra, headstand posture). Confirm the photo can be used, or replace with final art. |
+| 10 fungus | Hold: mockup crop in place until the morphology revision (asymmetric belowground hyphae, no large cellular blocks, close-up rotated to follow the root axis) |
+
+## Copy changes from the brief (research checks)
+- 02 Aspen: removed "Bereavement researchers describe this enduring influence through the Life Imprint." The term's source wasn't verified. "Difficult problem" changed to "difficult challenge."
+- 03 Lemon leaf: scientific name set to *Citrus limon* (the species in Katifori et al.). Removed "even reversing direction in nearby veins," which wasn't confirmed in the paper.
+- 04 Penguin: 21% sourced to Gilbert et al. 2008 (free-ranging birds' metabolic rate is on average 21% lower than loosely grouped birds'). Wording adjusted to match.
+- 05 Prairie vole: "prolonged social stress" changed to "long-term social isolation" (Grippo et al. 2007).
+- 09 Vampire bat: "an average of nearly four donors" changed to "several donors" (figure not verified). The research note says bat sharing is reciprocal over time and that care without debt is a human extension.
+- 10 Fungus: added that the plant also supplies fats the fungus can't make (Luginbuehl et al. 2017).
+- Footer: added the 988 line next to the not-medical-advice statement.
+
+## Citations still to verify before adding
+Stroebe, Schut & Boerner (2010); Frey et al. (2003); Neimeyer (2001) and the Life Imprint source; Feeney & Collins (2015); "What is good grief support?" PLOS ONE (2021); Hostinar et al. (2014); Sicorello et al. (2020); Li et al. (2023); Zatorre (2007, 2015); Perkins et al. (2020); Ward (2023); Heck et al. (2025); Steinmacher & Wollner (2026); Chakrabarti et al. (2019); Quan, Kisailus & Meyers; Agduma & Sese (2016); Carter et al. (2020, 2024); Ripperger et al. (2019); Herd & Moynihan (administrative burden).
+Only references with confirmed bibliographic details are shown on the page.
+
+## Tested
+Chromium at 1280, 390 and 320 px wide: no horizontal scrolling, keyboard opening and closing, focus returns to the card, arrow keys move between cards, deep links, section filters from the buttons and the Venn circles, reduced-motion styles. Fonts load from Google Fonts in production.

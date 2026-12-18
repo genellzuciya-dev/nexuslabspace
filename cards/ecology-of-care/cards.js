@@ -51,36 +51,30 @@ window.ECOLOGY_OF_CARE = {
       alt: "An elephant walks through tall golden grass beside a weathered elephant skull, acacia trees and a large sun behind it."
     },
     {
-      id: "02", collection: "loss", organism: "Quaking aspen", scientificName: "Populus tremuloides",
-      theme: "Continuity", heading: "Continue from a living foundation",
-      observation: "What appears to be a forest of individual aspen trees can be a single living organism connected beneath the ground. When individual trunks die, surviving roots can continue supporting life and producing new shoots.",
-      question: "How does nature carry forward what remains after loss?",
+      id: "02", collection: "loss", organism: "Great tit", scientificName: "Parus major",
+      theme: "Continuity", heading: "", subtitle: "Continuity · Functional translation",
+      observation: "In a field experiment, wild great tits learned a new way of opening a feeding puzzle from other birds. The local tradition persisted into the following winter, even though many members of the group had changed.",
+      question: "How does nature preserve knowledge when the individuals who carry it are no longer present?",
       biology: [
-        "Quaking aspens can produce stems from established root systems through root suckering. Although individual trunks have finite lifespans, an underlying clonal organism can persist across generations of stems.",
-        "Surviving roots contain stored resources that can support new shoots when conditions are favorable. Loss of one trunk need not erase the living foundation."
+        "In 2015, researchers introduced two trained birds into each experimental group. The new technique spread to an average of 75% of the birds.",
+        "The next winter, the established traditions persisted in the groups retested, despite substantial population turnover."
       ],
-      function: "To maintain biological continuity and regenerate structures from surviving tissues.",
-      designPrinciple: "Preserve and draw upon enduring foundations to maintain continuity following loss.",
-      lifeIntro: "Your father’s contributions extend beyond his physical presence. His knowledge, humor, expressions, traditions and ways of seeing the world may already be woven into who you are.",
-      examples: [
-        "A familiar expression of his might naturally find its way into your conversations.",
-        "Something he taught you might help you approach a difficult challenge during your studies.",
-        "A pastime, tradition or skill he shared can remain part of everyday life.",
-        "Family and friends can share stories about parts of his life you may not have known.",
-        "Qualities you admired in him may already be present in how you move through the world."
-      ],
-      closing: "You don’t need to accomplish anything extraordinary to honor your father. What he contributed to your life can remain part of your foundation, even on days when simply getting through the day is enough.",
-      takeaway: "You are not starting from nothing. You carry a living foundation.",
-      supporterMessage: "Share something my father taught you, a story about his life or a quality you recognize in both of us. I would love to discover more of the ways his influence continues to exist.",
-      scienceTopics: "Clonal regeneration · Root suckering · Continuing bonds",
-      researchNotes: "Not every disturbance triggers regrowth, and not every stand is one connected clone. Loss is not presented here as a path to personal growth.",
+      function: "Maintain learned behaviors across changes in group membership.",
+      mechanism: "Social learning, with birds adopting and keeping the technique most common in their group.",
+      designPrinciple: "Distribute knowledge across a community so it can persist beyond its original source.",
+      lifeIntro: "Your father shared different parts of himself with different people. A friend might remember a story you’ve never heard. A relative might know a recipe he loved. Someone he worked with might remember a skill he taught them. And you may already carry expressions, habits and ways of seeing the world that you learned from him.",
+      examples: [],
+      closing: "These pieces of his life exist across a community, not just within you. You don’t have to remember everything or carry his legacy alone.",
+      takeaway: "You are not the sole keeper of your father’s memory.",
+      supporterMessage: "Share a small story, expression, tradition or something my father taught you. There’s no need to wait for me to ask or expect an immediate response.",
+      scienceTopics: "Cultural transmission · Social learning · Conformity",
+      researchNotes: "The tradition here is a foraging technique, not a memory of a specific bird. Persistence came mainly from birds conforming to the most common local technique. This is a study of great tits in Wytham Woods, near Oxford; it is not a claim about how human grief works.",
       citations: [
-        { text: "Farmer (1962). Aspen root sucker formation and apical dominance. Forest Science 8(4): 403–410.", url: "https://research.fs.usda.gov/treesearch/42985" },
-        { text: "Schier, Jones & Winokur (1985). Vegetative regeneration. In Aspen: Ecology and Management in the Western United States, USDA Forest Service RM-GTR-119.", url: "https://webarchive.library.unt.edu/eot2008/20080925130810/http:/www.fs.fed.us/rm/pubs_rm/rm_gtr119/rm_gtr119_029_033.pdf" },
-        { text: "Klass, Silverman & Nickman, eds. (1996). Continuing Bonds: New Understandings of Grief. Taylor & Francis." }
+        { text: "Aplin, Farine, Morand-Ferron, Cockburn, Thornton & Sheldon (2015). Experimentally induced innovations lead to persistent culture via conformity in wild birds. Nature 518: 538–541.", url: "https://doi.org/10.1038/nature13998" },
+        { text: "Author manuscript (free to read).", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344839" }
       ],
       artPath: "art/card-02.jpg", artStatus: "approved-crop",
-      alt: "White aspen trunks with bright leaves above ground; below, a network of roots connects an old stump to a young shoot."
+      alt: "Two great tits work at a wooden puzzle box with a red door and a blue door on a mossy stump, mealworms inside, while more great tits watch from oak branches."
     },
     {
       id: "03", collection: "loss", organism: "Lemon leaf", scientificName: "Citrus limon",
@@ -333,7 +327,7 @@ window.ECOLOGY_OF_CARE = {
      backBottom: art at the end of the back ("right" sits to the right, otherwise full width). */
   art: {
     "01": { frontBottom: "art/deco/fbot-01.webp", backTop: "art/deco/btop-01.webp" },
-    "02": { backTop: "art/deco/btop-02.webp" },
+    "02": { frontBottom: "art/deco/fbot-02.webp", backTop: "art/deco/btop-02.webp" },
     "03": { frontBottom: "art/deco/fbot-03.webp", backTop: "art/deco/btop-03.webp" },
     "04": { frontBottom: "art/deco/fbot-04.webp", backTop: "art/deco/btop-04.webp" },
     "05": { frontBottom: "art/deco/fbot-05.webp", backTop: "art/deco/btop-05.webp" },

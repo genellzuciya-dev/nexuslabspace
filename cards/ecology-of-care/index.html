@@ -104,6 +104,8 @@ h1{font:700 clamp(42px,6.6vw,74px)/1.02 var(--serif);color:var(--deep);margin:0 
 .art img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
 .fbody{position:relative;z-index:2;padding:0 4.5cqw 2cqw;display:flex;flex-direction:column}
 .tag{align-self:flex-start;margin:-4.5cqw 0 3cqw -1.5cqw;font:700 max(10.5px,3.2cqw)/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#191822;padding:1.8cqw 3cqw 1.5cqw;background:var(--solar);border-radius:1cqw 3cqw 1cqw 2.5cqw;transform:rotate(-1.2deg);max-width:92%}
+.tag-gap{display:block;height:4cqw}
+.subt{font:700 max(10px,3cqw)/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-coral);margin:0 0 2.5cqw;padding-bottom:2.5cqw;border-bottom:max(1px,.4cqw) solid var(--ink)}
 .name{font:800 max(22px,8cqw)/1 var(--card-serif);margin:0;color:var(--ink)}
 .sci{font:italic 600 max(14px,4.3cqw)/1.3 var(--card-serif);margin:1.2cqw 0 2.5cqw;padding-bottom:2.5cqw;border-bottom:max(1px,.4cqw) solid var(--ink)}
 .lab{font:700 max(10px,3cqw)/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-coral);margin:2.6cqw 0 1.2cqw;display:flex;align-items:center;gap:2cqw}
@@ -292,9 +294,9 @@ dialog::backdrop{background:#12393Acc}
     return '<div class="face front'+(inTile?' tile':'')+'">'+
       '<div class="bar"><span>Questions for Nature</span><span>'+c.id+' / '+TOTAL+'</span></div>'+
       '<div class="art"><img src="'+c.artPath+'" alt="'+esc(c.alt)+'" loading="lazy" decoding="async"></div>'+
-      '<div class="fbody"><span class="tag">'+esc(c.heading)+'</span>'+
+      '<div class="fbody">'+(c.heading?'<span class="tag">'+esc(c.heading)+'</span>':'<span class="tag-gap"></span>')+
       '<'+h+' class="name"'+(inTile?'':' id="rTitle"')+'>'+esc(c.organism)+'</'+h+'>'+
-      '<p class="sci"><i>'+esc(c.scientificName)+'</i></p>'+
+      '<p class="sci"'+(c.subtitle?' style="border:0;padding-bottom:0;margin-bottom:1cqw"':'')+'><i>'+esc(c.scientificName)+'</i></p>'+(c.subtitle?'<p class="subt">'+esc(c.subtitle)+'</p>':'')+
       '<p class="lab">'+icon('eye')+'Field observation</p><p class="obs">'+esc(c.observation)+'</p>'+
       '<p class="lab"><span class="hl y">Question for nature</span></p><p class="q">'+esc(c.question)+'</p></div>'+
       '<div class="fbot-wrap">'+(a.frontBottom?'<img class="fbot" src="'+a.frontBottom+'" alt="" loading="lazy">':'')+'</div>'+
@@ -321,8 +323,9 @@ dialog::backdrop{background:#12393Acc}
       '<div class="bar"><span>'+c.id+' / '+TOTAL+' · Scientific reveal · '+esc(c.theme)+'</span></div>'+
       '<div class="sec ico insight">'+icon('microscope')+'<div><h3>Biological insight</h3>'+insightBody+'</div></div>'+
       '<div class="sec ico">'+icon('target')+'<div><h3>Biological function'+(c.functionLabel?' <span class="badge-p">'+esc(c.functionLabel)+'</span>':'')+'</h3><p>'+esc(c.function)+'</p></div></div>'+
+      (c.mechanism?'<div class="sec ico">'+icon('gear')+'<div><h3>Mechanism</h3><p>'+esc(c.mechanism)+'</p></div></div>':'')+
       '<div class="sec ico">'+icon('leaf')+'<div><h3>Design principle</h3><p class="principle">'+esc(c.designPrinciple)+'</p></div></div>'+
-      '<div class="sec"><h3><span class="hl p">In your life</span></h3><p>'+esc(c.lifeIntro)+'</p><ul>'+c.examples.map(item).join('')+'</ul>'+(c.closing?'<p>'+esc(c.closing)+'</p>':'')+'</div>'+
+      '<div class="sec"><h3><span class="hl p">In your life</span></h3><p>'+esc(c.lifeIntro)+'</p>'+(c.examples.length?'<ul>'+c.examples.map(item).join('')+'</ul>':'')+(c.closing?'<p>'+esc(c.closing)+'</p>':'')+'</div>'+
       '<div class="sec"><h3><span class="hl y">Something to carry with you</span></h3><p class="carry">'+esc(c.takeaway)+'</p></div>'+
       '<div class="sec"><h3><span class="hl p">For someone who cares about you</span></h3><p class="msg">'+esc(c.supporterMessage)+'</p>'+
         '<div class="copyrow"><button class="btn" id="copyMsg">Copy this message</button><span class="status" id="copyStatus" aria-live="polite"></span></div>'+

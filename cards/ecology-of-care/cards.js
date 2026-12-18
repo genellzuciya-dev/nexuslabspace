@@ -10,7 +10,7 @@ window.ECOLOGY_OF_CARE = {
     { id: "restoration", letter: "B", title: "Depression", short: "Depression", color: "var(--c-restoration)",
       human: "How does nature deal with depression, regardless of its origin?",
       nature: "How does nature sustain essential functions, regulate internal processes and create conditions for restoring functioning during and after disruption?",
-      themes: "Sustaining · Regulating · Restoring" },
+      themes: "Sustaining · Regulating · Reengagement" },
     { id: "receiving", letter: "C", title: "Creating Conditions for Receiving", short: "Receiving", color: "var(--c-receiving)",
       human: "How can I make it easier for nourishment or care to reach me?",
       nature: "How does nature make essential resources accessible without requiring repeated, energetically demanding efforts to acquire them?",
@@ -51,36 +51,30 @@ window.ECOLOGY_OF_CARE = {
       alt: "An elephant walks through tall golden grass beside a weathered elephant skull, acacia trees and a large sun behind it."
     },
     {
-      id: "02", collection: "loss", organism: "Quaking aspen", scientificName: "Populus tremuloides",
-      theme: "Continuity", heading: "Continue from a living foundation",
-      observation: "What appears to be a forest of individual aspen trees can be a single living organism connected beneath the ground. When individual trunks die, surviving roots can continue supporting life and producing new shoots.",
-      question: "How does nature carry forward what remains after loss?",
+      id: "02", collection: "loss", organism: "Great tit", scientificName: "Parus major",
+      theme: "Continuity", heading: "", subtitle: "Continuity · Functional translation",
+      observation: "In a field experiment, wild great tits learned a new way of opening a feeding puzzle from other birds. The local tradition persisted into the following winter, even though many members of the group had changed.",
+      question: "How does nature preserve knowledge when the individuals who carry it are no longer present?",
       biology: [
-        "Quaking aspens can produce stems from established root systems through root suckering. Although individual trunks have finite lifespans, an underlying clonal organism can persist across generations of stems.",
-        "Surviving roots contain stored resources that can support new shoots when conditions are favorable. Loss of one trunk need not erase the living foundation."
+        "In 2015, researchers introduced two trained birds into each experimental group. The new technique spread to an average of 75% of the birds.",
+        "The next winter, the established traditions persisted in the groups retested, despite substantial population turnover."
       ],
-      function: "To maintain biological continuity and regenerate structures from surviving tissues.",
-      designPrinciple: "Preserve and draw upon enduring foundations to maintain continuity following loss.",
-      lifeIntro: "Your father’s contributions extend beyond his physical presence. His knowledge, humor, expressions, traditions and ways of seeing the world may already be woven into who you are.",
-      examples: [
-        "A familiar expression of his might naturally find its way into your conversations.",
-        "Something he taught you might help you approach a difficult challenge during your studies.",
-        "A pastime, tradition or skill he shared can remain part of everyday life.",
-        "Family and friends can share stories about parts of his life you may not have known.",
-        "Qualities you admired in him may already be present in how you move through the world."
-      ],
-      closing: "You don’t need to accomplish anything extraordinary to honor your father. What he contributed to your life can remain part of your foundation, even on days when simply getting through the day is enough.",
-      takeaway: "You are not starting from nothing. You carry a living foundation.",
-      supporterMessage: "Share something my father taught you, a story about his life or a quality you recognize in both of us. I would love to discover more of the ways his influence continues to exist.",
-      scienceTopics: "Clonal regeneration · Root suckering · Continuing bonds",
-      researchNotes: "Not every disturbance triggers regrowth, and not every stand is one connected clone. Loss is not presented here as a path to personal growth.",
+      function: "Maintain learned behaviors across changes in group membership.",
+      mechanism: "Social learning, with birds adopting and keeping the technique most common in their group.",
+      designPrinciple: "Distribute knowledge across a community so it can persist beyond its original source.",
+      lifeIntro: "Your father shared different parts of himself with different people. A friend might remember a story you’ve never heard. A relative might know a recipe he loved. Someone he worked with might remember a skill he taught them. And you may already carry expressions, habits and ways of seeing the world that you learned from him.",
+      examples: [],
+      closing: "These pieces of his life exist across a community, not just within you. You don’t have to remember everything or carry his legacy alone.",
+      takeaway: "You are not the sole keeper of your father’s memory.",
+      supporterMessage: "Share a small story, expression, tradition or something my father taught you. There’s no need to wait for me to ask or expect an immediate response.",
+      scienceTopics: "Cultural transmission · Social learning · Conformity",
+      researchNotes: "The tradition here is a foraging technique, not a memory of a specific bird. Persistence came mainly from birds conforming to the most common local technique. This is a study of great tits in Wytham Woods, near Oxford; it is not a claim about how human grief works.",
       citations: [
-        { text: "Farmer (1962). Aspen root sucker formation and apical dominance. Forest Science 8(4): 403–410.", url: "https://research.fs.usda.gov/treesearch/42985" },
-        { text: "Schier, Jones & Winokur (1985). Vegetative regeneration. In Aspen: Ecology and Management in the Western United States, USDA Forest Service RM-GTR-119.", url: "https://webarchive.library.unt.edu/eot2008/20080925130810/http:/www.fs.fed.us/rm/pubs_rm/rm_gtr119/rm_gtr119_029_033.pdf" },
-        { text: "Klass, Silverman & Nickman, eds. (1996). Continuing Bonds: New Understandings of Grief. Taylor & Francis." }
+        { text: "Aplin, Farine, Morand-Ferron, Cockburn, Thornton & Sheldon (2015). Experimentally induced innovations lead to persistent culture via conformity in wild birds. Nature 518: 538–541.", url: "https://doi.org/10.1038/nature13998" },
+        { text: "Author manuscript (free to read).", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344839" }
       ],
       artPath: "art/card-02.jpg", artStatus: "approved-crop",
-      alt: "White aspen trunks with bright leaves above ground; below, a network of roots connects an old stump to a young shoot."
+      alt: "Two great tits work at a wooden puzzle box with a red door and a blue door on a mossy stump, mealworms inside, while more great tits watch from oak branches."
     },
     {
       id: "03", collection: "loss", organism: "Lemon leaf", scientificName: "Citrus limon",
@@ -174,35 +168,34 @@ window.ECOLOGY_OF_CARE = {
       alt: "Two prairie voles rest with their faces touching in an underground nest, surrounded by roots, grasses and wildflowers."
     },
     {
-      id: "06", collection: "restoration", organism: "Long-tailed macaque", scientificName: "Macaca fascicularis",
-      theme: "Restoring", heading: "Rediscover through play",
-      observation: "In Bali, long-tailed macaques have been observed playing with stones in 36 different ways. This spontaneous exploration occurs in both juveniles and adults.",
-      question: "How does nature create opportunities for sensory exploration, play and renewed engagement?",
+      id: "06", collection: "restoration", organism: "European starling", scientificName: "Sturnus vulgaris",
+      theme: "Reengagement", heading: "", subtitle: "Reengagement · Functional translation",
+      observation: "European starlings sing outside the breeding season, often within flocks, without directing their songs at a mate or rival. Research links this singing to intrinsic reward.",
+      question: "How does nature sustain engagement without requiring an immediate external reward?",
       biology: [
-        "Long-tailed macaques spontaneously rub, roll, tap, turn and manipulate stones. Their playful movements share patterns with complex foraging behaviors.",
-        "One proposed function of this play is to develop and maintain sensory and motor capabilities. They explore interactions between movement, objects and sensory feedback without an immediate practical goal."
+        "Experiments show that starlings develop a preference for places associated with undirected singing. Further research implicates endogenous opioid signaling in facilitating this behavior."
       ],
-      functionLabel: "Proposed",
-      function: "To express and potentially maintain sensorimotor capabilities through self-directed play.",
-      designPrinciple: "Provide accessible opportunities for self-directed exploration through varied sensory feedback and freedom of interaction.",
-      lifeIntro: "Depression can change how you experience the world. Familiar activities may feel less rewarding, and curiosity and motivation may become difficult to access. Exploration needn’t begin with motivation: sometimes it begins with a sound, texture or small movement. Your fiddle offers an entire world of sensory experiences within reach.",
+      function: "Sustain engagement in learned vocal behavior.",
+      mechanism: "Intrinsic reward.",
+      designPrinciple: "Make potentially rewarding activities accessible without attaching performance demands or requiring external validation.",
+      lifeIntro: "Your fiddle doesn’t always have to be an instrument you’re learning to master. It can also be something you explore simply for the experience of making sound.",
       examples: [
-        "Discover through sound: Draw the bow across an open string; explore speed, pressure, angle and vibration.",
-        "Discover through movement: Experiment with two notes, a rhythm or an open-string drone. Scratchy sounds can be part of discovery.",
-        "Play without a purpose: No need to practice a whole tune, improve technique or prepare for a performance.",
-        "Follow curiosity: Listen to an old-time tune, compare versions or experiment with a small phrase.",
-        "Let music become a bridge: If you feel drawn to it, a beginner-friendly old-time jam or slow session can be a place to listen, learn or play without needing much conversation."
+        "Keep your fiddle somewhere accessible, rather than packed away.",
+        "Explore the vibration of an open string, a familiar melody or a simple rhythm.",
+        "Play for a few moments without needing to finish a tune or improve a skill.",
+        "If an old-time music gathering appeals to you, listen or play along whenever comfortable."
       ],
-      closing: "Recreational music-making can offer sensory engagement, absorption, expression and connection. Your fiddle doesn’t have to become another thing to accomplish. It can simply be something to explore.",
-      takeaway: "You don’t have to make something beautiful to experience something interesting.",
-      supporterMessage: "Share a tune with me. Invite me to listen or play without expecting me to perform. Let music be something we can explore together, without expectations.",
-      scienceTopics: "Object play · Sensorimotor play · Musical reward · Participatory music",
-      researchNotes: "The sensorimotor function is proposed, not established. Object play is not evidence of depression recovery, and fiddle play here is not music therapy.",
+      closing: "There is no required duration, frequency or outcome. If music doesn’t bring you enjoyment today, you haven’t failed at anything. It can complement care, not replace it.",
+      takeaway: "Not everything you do needs to lead somewhere. Some experiences are worth having simply for themselves.",
+      supporterMessage: "Send me a tune I might enjoy exploring, or invite me to an old-time music gathering without any expectation that I attend or perform.",
+      scienceTopics: "Intrinsic reward · Undirected song · Conditioned place preference · Opioid signaling",
+      researchNotes: "Reward was measured with a conditioned place preference test in captive starlings. The opioid work shows these signals help drive this kind of song; it says nothing about human medicines and is not advice about them. Bird song is not presented as a treatment for depression.",
       citations: [
-        { text: "Pelletier et al. (2017). Behavior systems approach to object play: stone handling repertoire as a measure of propensity for complex foraging and percussive tool use in the genus Macaca. Animal Behavior and Cognition 4(4). Open access.", url: "https://www.animalbehaviorandcognition.org/uploads/journals/17/AB&C_2017_Vol4(4)_Pelletier_et_al.pdf" }
+        { text: "Riters & Stevenson (2012). Reward and vocal production: song-associated place preference in songbirds. Physiology & Behavior 106: 87–94. Free to read.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3314114" },
+        { text: "Stevenson et al. (2020). Endogenous opioids facilitate intrinsically-rewarded birdsong. Scientific Reports 10: 11083. Open access.", url: "https://doi.org/10.1038/s41598-020-67684-1" }
       ],
       artPath: "art/card-06.jpg", artStatus: "approved-crop",
-      alt: "A long-tailed macaque sits among tropical plants and hibiscus flowers, turning a round stone over in its hands."
+      alt: "A speckled, iridescent European starling sings on a lichen-covered branch at sunset, with more starlings perched in the trees behind it."
     },
     {
       id: "07", collection: "receiving", organism: "Namib fog-basking beetle", scientificName: "Onymacris unguicularis",
@@ -333,11 +326,11 @@ window.ECOLOGY_OF_CARE = {
      backBottom: art at the end of the back ("right" sits to the right, otherwise full width). */
   art: {
     "01": { frontBottom: "art/deco/fbot-01.webp", backTop: "art/deco/btop-01.webp" },
-    "02": { backTop: "art/deco/btop-02.webp" },
+    "02": { frontBottom: "art/deco/fbot-02.webp", backTop: "art/deco/btop-02.webp" },
     "03": { frontBottom: "art/deco/fbot-03.webp", backTop: "art/deco/btop-03.webp" },
     "04": { frontBottom: "art/deco/fbot-04.webp", backTop: "art/deco/btop-04.webp" },
     "05": { frontBottom: "art/deco/fbot-05.webp", backTop: "art/deco/btop-05.webp" },
-    "06": { frontBottom: "art/deco/fbot-06.webp", backTop: "art/deco/btop-06.webp", backBottom: "art/deco/bbot-06.webp", backBottomLayout: "right" },
+    "06": { frontBottom: "art/deco/fbot-06.webp", backTop: "art/deco/btop-06.webp" },
     "07": { frontBottom: "art/deco/fbot-07.webp", backTop: "art/deco/btop-07.webp", backBottom: "art/deco/bbot-07.webp" },
     "08": { frontBottom: "art/deco/fbot-08.webp", backBottom: "art/deco/bbot-08.webp",
             inset: { src: "art/deco/inset-08.webp", layout: "figure", alt: "The resurrection plant shown twice: curled into a tight ball, then opened flat and green.", captions: ["Dehydrated (curled, protected)", "Rehydrated (unfolded, receptive)"] } },

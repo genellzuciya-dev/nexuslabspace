@@ -91,7 +91,9 @@ h1{font:700 clamp(42px,6.6vw,74px)/1.02 var(--serif);color:var(--deep);margin:0 
 .coll .ask b{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--coral-text);margin-right:8px}
 .coll .ask.nature{font:italic 600 18px/1.45 var(--serif);color:var(--teal)}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:28px;align-items:stretch}
-.grid>li{display:flex}.grid>li>.face{width:100%}
+.grid>li{display:flex;flex-direction:column}.grid>li>.face{width:100%;flex:1}
+.theme-word{margin:0 0 10px;display:flex;align-items:baseline;gap:10px;font:italic 600 22px/1.2 var(--serif);color:var(--deep)}
+.theme-word span{font:500 11px var(--mono);font-style:normal;letter-spacing:.14em;color:var(--teal-line);border:1px solid var(--teal-line);border-radius:999px;padding:2px 8px}
 .coll[hidden]{display:none}
 
 /* ===== Risograph 2 bookmark (sizes scale with the card's own width) ===== */
@@ -316,7 +318,7 @@ dialog::backdrop{background:#12393Acc}
     var insightBody = (circle ? inset(a) : '') + c.biology.map(function(p){return '<p>'+esc(p)+'</p>';}).join('') + (fig ? inset(a) : '');
     return '<div class="face back" aria-label="Back of card">'+
       (a.backTop?'<img class="btop" src="'+a.backTop+'" alt="" loading="lazy">':'')+
-      '<div class="bar"><span>'+c.id+' / '+TOTAL+' · Scientific reveal</span></div>'+
+      '<div class="bar"><span>'+c.id+' / '+TOTAL+' · Scientific reveal · '+esc(c.theme)+'</span></div>'+
       '<div class="sec ico insight">'+icon('microscope')+'<div><h3>Biological insight</h3>'+insightBody+'</div></div>'+
       '<div class="sec ico">'+icon('target')+'<div><h3>Biological function'+(c.functionLabel?' <span class="badge-p">'+esc(c.functionLabel)+'</span>':'')+'</h3><p>'+esc(c.function)+'</p></div></div>'+
       '<div class="sec ico">'+icon('leaf')+'<div><h3>Design principle</h3><p class="principle">'+esc(c.designPrinciple)+'</p></div></div>'+
@@ -344,7 +346,7 @@ dialog::backdrop{background:#12393Acc}
       '<h2 id="h-'+col.id+'">'+esc(col.title)+'</h2>'+
       '<p class="ask"><b>You might be asking</b>'+esc(col.human)+'</p>'+
       '<p class="ask nature"><b>Ask nature</b>'+esc(col.nature)+'</p></div>'+
-      '<ol class="grid">'+list.map(function(c){ return '<li id="tile-'+c.id+'">'+front(c,true)+'</li>'; }).join('')+'</ol></section>';
+      '<ol class="grid">'+list.map(function(c){ return '<li id="tile-'+c.id+'"><p class="theme-word"><span>'+c.id+'</span>'+esc(c.theme)+'</p>'+front(c,true)+'</li>'; }).join('')+'</ol></section>';
   });
   host.innerHTML = html;
 
@@ -369,7 +371,7 @@ dialog::backdrop{background:#12393Acc}
   }
   function show(i, keepSide){
     cur = (i + TOTAL) % TOTAL; var c = cards[cur];
-    document.getElementById('rWhere').textContent = c.id+' / '+TOTAL+' · '+colls[c.collection].title;
+    document.getElementById('rWhere').textContent = c.id+' / '+TOTAL+' · '+colls[c.collection].title+' · '+c.theme;
     wrap.innerHTML = front(c,false) + back(c);
     if(!keepSide) side('front');
     dlg.scrollTop = 0;

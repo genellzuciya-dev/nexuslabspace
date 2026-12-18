@@ -88,7 +88,7 @@
     </div>
     </div>
 </aside>
-<script>(function(){var a=document.querySelector('.np-strip a[data-np]');if(!a)return;a.addEventListener('click',function(e){var c=document.querySelector('.ct-chip[data-k="prototype"]');var f=document.getElementById('inquiry');if(!c||!f)return;e.preventDefault();if(c.getAttribute('aria-pressed')!=='true')c.click();var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;f.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});});})();</script>
+<script>(function(){var a=document.querySelector('.np-strip a[data-np]');if(!a)return;a.addEventListener('click',function(e){var c=document.querySelector('.ct-chip[data-k="prototype"]');var f=document.getElementById('inquiry');if(!c||!f)return;e.preventDefault();if(c.getAttribute('aria-pressed')!=='true')c.click();var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(function(){var st=document.querySelector('.np-strip'),h=document.querySelector('header'),hh=h?h.getBoundingClientRect().height:0;var y=st.getBoundingClientRect().top+window.scrollY-hh-12;window.scrollTo({top:Math.max(0,y),behavior:rm?'auto':'smooth'});var n=document.getElementById('f-name');if(n)n.focus({preventScroll:true});},80);});})();</script>
 <section id="contact"><div class="wrap ct-wrap">
       <div class="ct-grid">
       <aside class="ct-info" id="ct-info" hidden aria-live="polite"></aside>

@@ -44,6 +44,8 @@ Open `cards.js` and edit that card's fields. In `examples`, writing `Lead: text`
 
 - 11: added the Matabele ant (Frank et al. 2018, 2023; Maisel & Gable 2009) to Creating Conditions for Receiving. Theme: Responsiveness. No wording changes were needed.
 
+- 09: the common vampire bat card was replaced with the resident killer whale (Wright et al. 2016; Weiss et al. 2023; Clark & Mills 1979). Theme changed from Generosity to Provisioning, as on the new card.
+
 ## Citations still to verify before adding
 Bolger & McFerran (2024), listed on the starling card design; Stroebe, Schut & Boerner (2010); Frey et al. (2003); Neimeyer (2001) and the Life Imprint source; Feeney & Collins (2015); "What is good grief support?" PLOS ONE (2021); Hostinar et al. (2014); Sicorello et al. (2020); Li et al. (2023); Zatorre (2007, 2015); Perkins et al. (2020); Ward (2023); Heck et al. (2025); Steinmacher & Wollner (2026); Chakrabarti et al. (2019); Quan, Kisailus & Meyers; Agduma & Sese (2016); Carter et al. (2020, 2024); Ripperger et al. (2019); Herd & Moynihan (administrative burden).
 Only references with confirmed bibliographic details are shown on the page.

@@ -24,16 +24,28 @@ At the bottom of `index.html`, in `window.QFN_ORDER`:
 - `paymentLink`: the Stripe Payment Link URL. While it's empty the page is in preview and sends nothing.
 - `formEndpoint`: the existing Formspree form.
 
-## Stripe Payment Link setup (test mode first)
-1. In Stripe, switch to test mode. Create a product "Questions for Nature: personalized collection
-   (6 cards)" with a one-time price.
-2. Create a Payment Link for it. Limit quantity to 1.
-3. After payment: "Don't show confirmation page", redirect to
-   `https://www.nexuslabspace.com/commission/questions-for-nature/thank-you/`.
-4. Turn on customer email receipts (Settings > Customer emails > Successful payments).
-5. Put the test link in `paymentLink`, run a test order with card 4242 4242 4242 4242, and check that the
-   Formspree email and the Stripe payment show the same reference.
-6. Repeat in live mode and swap in the live link.
+## Stripe setup (live since Dec 19, 2026)
+- Product: "Questions for Nature: Personalized Collection (6 cards)", one-off $97.00 USD, with the
+  six-card holiday image.
+- Payment Link: `https://buy.stripe.com/dRm9AU1bTbYFdQx82TafS00` (live). Quantity fixed at 1.
+  After payment it redirects to `https://www.nexuslabspace.com/commission/questions-for-nature/thank-you/`.
+  In the Stripe dashboard, Payment Links are under Payments > Checkout.
+- Receipts: Settings > Customer emails > Successful payments should be on.
+- Promotion codes: allowed on the link. The owner test coupon (100% off, one use) is for $0 test orders.
+  Check that no other 100%-off promotion code is active, since any active code works on this link.
+- No invoice PDF (Stripe charges 0.4% for those); the receipt is the confirmation.
+
+## Testing an order
+1. Open the order page, fill in the form and continue to Stripe.
+2. Use the owner test code (or pay and refund in Stripe).
+3. Check: you land on the thank-you page, a Formspree email arrives with a QFN- reference, and the
+   Stripe payment shows the same reference as its client reference ID.
+
+## Changing the price
+Edit the price in Stripe (new price on the product, then update the Payment Link) and change `price`,
+`regularPrice` and `priceNote` in `window.QFN_ORDER` to match. "Holiday special" refers to the $97
+price; if the price goes back to $195, set `price` to "$195" and replace the Stripe product image,
+which says "Holiday Special • $97".
 
 ## Not automated (by design for now)
 There's no server on GitHub Pages, so there's no webhook. Payment is verified by checking Stripe, not

@@ -1,16 +1,16 @@
 # The Ecology of Care · Companion Edition
 
-Eleven interactive Questions for Nature cards (Risograph 2), in three sections: Death and Grief (01–03), Depression (04–06) and Creating Conditions for Receiving (07–11).
+Twelve interactive Questions for Nature cards (Risograph 2), in three sections: Death and Grief (01–03), Depression (04–07) and Creating Conditions for Receiving (08–12).
 
 ## Route
 `/cards/ecology-of-care/` (unlisted: `noindex, nofollow`, not in the sitemap, no analytics).
-Deep links: `#card-01` to `#card-11` open a card; `#loss`, `#restoration`, `#receiving` open a section.
+Deep links: `#card-01` to `#card-12` open a card; `#loss`, `#restoration`, `#receiving` open a section.
 Justin's page (`/cards/justin/`) is unchanged.
 
 ## Files
 - `index.html`: page shell, styles and behavior. No build step.
 - `cards.js`: all card copy, citations, research notes, alt text and art paths. Edit text here only.
-- `art/card-01.jpg` to `card-11.jpg`: front illustrations (art only, no baked-in text).
+- `art/card-01.jpg` to `card-12.jpg`: front illustrations (art only, no baked-in text).
 - `art/deco/`: the other artwork from the original card designs, with the paper made transparent and the printed text removed: front bottom borders (`fbot`), back top corners (`btop`), back insets (`inset`) and back bottom scenes (`bbot`). Which card uses which is set in the `art` block at the end of `cards.js`.
 - `art/icons/`: the back-of-card icons (microscope, target, leaf, book) and the field-observation eye, taken from the original designs.
 
@@ -49,8 +49,10 @@ Open `cards.js` and edit that card's fields. In `examples`, writing `Lead: text`
 
 - 09: the common vampire bat card was replaced with the resident killer whale (Wright et al. 2016; Weiss et al. 2023; Clark & Mills 1979). Theme changed from Generosity to Provisioning, as on the new card.
 
+- 07: added the western honeybee (Robinson et al. 1992; Herb et al. 2012) to Depression, after the starling. Theme: Flexibility. The cards after it were renumbered 08–12 (art files renamed to match). Removed "Role changes can also carry costs for individual workers" until its source is confirmed.
+
 ## Citations still to verify before adding
-Bolger & McFerran (2024), listed on the starling card design; Stroebe, Schut & Boerner (2010); Frey et al. (2003); Neimeyer (2001) and the Life Imprint source; Feeney & Collins (2015); "What is good grief support?" PLOS ONE (2021); Hostinar et al. (2014); Sicorello et al. (2020); Li et al. (2023); Zatorre (2007, 2015); Perkins et al. (2020); Ward (2023); Heck et al. (2025); Steinmacher & Wollner (2026); Chakrabarti et al. (2019); Quan, Kisailus & Meyers; Agduma & Sese (2016); Carter et al. (2020, 2024); Ripperger et al. (2019); Herd & Moynihan (administrative burden).
+Hay et al. (2024), listed on the honeybee card design, and the source for role-change costs; Bolger & McFerran (2024), listed on the starling card design; Stroebe, Schut & Boerner (2010); Frey et al. (2003); Neimeyer (2001) and the Life Imprint source; Feeney & Collins (2015); "What is good grief support?" PLOS ONE (2021); Hostinar et al. (2014); Sicorello et al. (2020); Li et al. (2023); Zatorre (2007, 2015); Perkins et al. (2020); Ward (2023); Heck et al. (2025); Steinmacher & Wollner (2026); Chakrabarti et al. (2019); Quan, Kisailus & Meyers; Agduma & Sese (2016); Carter et al. (2020, 2024); Ripperger et al. (2019); Herd & Moynihan (administrative burden).
 Only references with confirmed bibliographic details are shown on the page.
 
 ## Tested

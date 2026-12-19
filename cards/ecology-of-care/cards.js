@@ -15,7 +15,7 @@ window.ECOLOGY_OF_CARE = {
     { id: "restoration", letter: "B", title: "Depression", short: "Depression", color: "var(--c-restoration)",
       human: "How does nature deal with depression, regardless of its origin?",
       nature: "How does nature sustain essential functions, regulate internal processes and create conditions for restoring functioning during and after disruption?",
-      themes: "Sustaining · Regulation · Reengagement" },
+      themes: "Sustaining · Regulation · Reengagement · Flexibility" },
     { id: "receiving", letter: "C", title: "Creating Conditions for Receiving", short: "Receiving", color: "var(--c-receiving)",
       human: "How can I make it easier for nourishment or care to reach me?",
       nature: "How does nature make essential resources accessible without requiring repeated, energetically demanding efforts to acquire them?",
@@ -203,7 +203,37 @@ window.ECOLOGY_OF_CARE = {
       alt: "A speckled, iridescent European starling sings on a lichen-covered branch at sunset, with more starlings perched in the trees behind it."
     },
     {
-      id: "07", translation: "functional", collection: "receiving", organism: "Namib fog-basking beetle", scientificName: "Onymacris unguicularis",
+      id: "07", translation: "functional", collection: "restoration", organism: "Western honeybee", scientificName: "Apis mellifera",
+      theme: "Flexibility", heading: "", subtitle: "Flexibility · Functional translation",
+      observation: "Honeybee workers usually progress from nursing to foraging as they age. When colony conditions change, some older foragers can return to nursing duties.",
+      question: "How does nature reorganize responsibilities when conditions change?",
+      biology: [
+        "Experiments show that honeybee worker roles are flexible. When nurse bees are removed, older foragers can revert to nursing. Changes in colony conditions influence behavioral and physiological development."
+      ],
+      function: "Maintain essential collective functions through flexible task allocation.",
+      mechanism: "Adaptive division of labor.",
+      designPrinciple: "Adjust the distribution, timing and scope of responsibilities to match available capacity.",
+      lifeIntro: "The expectations placed upon you may have remained the same, even though your circumstances have changed. Some responsibilities could be adjusted rather than carried at their usual intensity:",
+      examples: [
+        "Academic deadlines or exam arrangements may be flexible.",
+        "Shared household tasks can be temporarily redistributed.",
+        "Nonessential commitments can be postponed.",
+        "With your permission, a trusted person or academic advisor could help coordinate adjustments."
+      ],
+      closing: "You don’t need to reorganize your entire life at once. Even one temporarily adjusted responsibility can create more breathing room.",
+      takeaway: "When your capacity changes, your responsibilities can change too.",
+      supporterMessage: "Help me identify one responsibility that could be postponed, simplified or shared. With my permission, help coordinate that adjustment without making it another task for me.",
+      scienceTopics: "Division of labor · Behavioral reversion · Task allocation · Epigenetic plasticity",
+      researchNotes: "In the reversion experiments, only some foragers returned to nursing (about half in the 2012 study), and age affected how likely a bee was to switch. The 2012 study found that brain DNA methylation changes reversed along with the role. These are colony experiments with induced nurse shortages, not observations of every hive.",
+      citations: [
+        { text: "Robinson, Page, Strambi & Strambi (1992). Colony integration in honey bees: mechanisms of behavioral reversion. Ethology 90: 336–348.", url: "https://doi.org/10.1111/j.1439-0310.1992.tb00844.x" },
+        { text: "Herb et al. (2012). Reversible switching between epigenetic states in honeybee behavioral subcastes. Nature Neuroscience 15: 1371–1373. Free to read.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518384" }
+      ],
+      artPath: "art/card-07.jpg", artStatus: "approved-crop",
+      alt: "Honeybee workers on golden honeycomb, one leaning into a cell to tend a pale larva while others work nearby."
+    },
+    {
+      id: "08", translation: "functional", collection: "receiving", organism: "Namib fog-basking beetle", scientificName: "Onymacris unguicularis",
       theme: "Accessibility", heading: "Receive what is already flowing",
       observation: "In the Namib Desert, coastal fog carries precious moisture inland. When fog arrives, the fog-basking beetle climbs a sand dune, faces into the wind and lowers its head to collect water.",
       question: "How does nature access essential resources already flowing through its surroundings?",
@@ -229,11 +259,11 @@ window.ECOLOGY_OF_CARE = {
         { text: "Nørgaard & Dacke (2010). Fog-basking behaviour and water collection efficiency in Namib Desert darkling beetles. Frontiers in Zoology 7:23. Open access.", url: "https://doi.org/10.1186/1742-9994-7-23" },
         { text: "Hamilton & Seely (1976). Fog basking by the Namib Desert beetle, Onymacris unguicularis. Nature 262.", url: "https://doi.org/10.1038/262284a0" }
       ],
-      artPath: "art/card-07.jpg", artStatus: "revised illustration: Onymacris unguicularis, grooved elytra, headstand",
+      artPath: "art/card-08.jpg", artStatus: "revised illustration: Onymacris unguicularis, grooved elytra, headstand",
       alt: "On a sand dune in drifting fog, a dark beetle with lengthwise grooves on its back stands head-down on long legs, droplets beading along the grooves."
     },
     {
-      id: "08", translation: "reflective", collection: "receiving", organism: "Resurrection plant", scientificName: "Selaginella lepidophylla",
+      id: "09", translation: "reflective", collection: "receiving", organism: "Resurrection plant", scientificName: "Selaginella lepidophylla",
       theme: "Acceptance", heading: "Unfold without expectations",
       observation: "During extended periods without water, the resurrection plant curls inward, forming a protective structure around living tissues. When moisture returns, its stems gradually unfold. Unfolding and the recovery of living processes are not the same thing.",
       question: "How does nature create conditions for renewed activity without requiring every process to resume at once?",
@@ -259,11 +289,11 @@ window.ECOLOGY_OF_CARE = {
         { text: "Rafsanjani, Brulé, Western & Pasini (2015). Hydro-responsive curling of the resurrection plant Selaginella lepidophylla. Scientific Reports 5:8064. Open access.", url: "https://doi.org/10.1038/srep08064" },
         { text: "Brulé, Rafsanjani, Asgari, Western & Pasini (2019). Three-dimensional functional gradients direct stem curling in the resurrection plant Selaginella lepidophylla. Journal of the Royal Society Interface.", url: "https://doi.org/10.1098/rsif.2019.0454" }
       ],
-      artPath: "art/card-08.jpg", artStatus: "approved-crop",
+      artPath: "art/card-09.jpg", artStatus: "approved-crop",
       alt: "On desert ground, a resurrection plant curled into a tight patterned ball sits in front of the same plant opened up and green."
     },
     {
-      id: "09", translation: "functional", collection: "receiving", organism: "Resident killer whale", scientificName: "Orcinus orca",
+      id: "10", translation: "functional", collection: "receiving", organism: "Resident killer whale", scientificName: "Orcinus orca",
       theme: "Provisioning", heading: "", subtitle: "Provisioning · Functional translation",
       observation: "Northern resident killer whales live in enduring family groups. They frequently share fish with close maternal relatives, even when food is not returned in equal amounts.",
       question: "How does nature distribute resources without requiring an equivalent contribution in return?",
@@ -290,11 +320,11 @@ window.ECOLOGY_OF_CARE = {
         { text: "Weiss et al. (2023). Costly lifetime maternal investment in killer whales. Current Biology 33: 744–748. Open access.", url: "https://doi.org/10.1016/j.cub.2022.12.057" },
         { text: "Clark & Mills (1979). Interpersonal attraction in exchange and communal relationships. Journal of Personality and Social Psychology 37: 12–24.", url: "https://clarkrelationshiplab.yale.edu/sites/default/files/files/Interpersonal%20attraction%20in%20exchance%20and%20commual%20relationships.pdf" }
       ],
-      artPath: "art/card-09.jpg", artStatus: "approved-crop",
+      artPath: "art/card-10.jpg", artStatus: "approved-crop",
       alt: "Underwater among kelp and sunbeams, an adult killer whale carries a salmon in its mouth while a younger whale swims close beside it and another whale passes above."
     },
     {
-      id: "10", translation: "functional", collection: "receiving", organism: "Arbuscular mycorrhizal fungus", scientificName: "Rhizophagus irregularis",
+      id: "11", translation: "functional", collection: "receiving", organism: "Arbuscular mycorrhizal fungus", scientificName: "Rhizophagus irregularis",
       theme: "Interdependence", heading: "Extend your reach",
       observation: "Beneath the soil, fine fungal filaments extend beyond the reach of plant roots, accessing nutrients in spaces roots cannot directly reach. Through symbiosis, plant and fungus exchange essential resources.",
       question: "How does nature extend access to essential resources beyond an individual’s direct reach?",
@@ -321,11 +351,11 @@ window.ECOLOGY_OF_CARE = {
         { text: "Smith, Jakobsen, Grønlund & Smith (2011). Roles of arbuscular mycorrhizas in plant phosphorus nutrition. Plant Physiology 156.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3135927" },
         { text: "Luginbuehl et al. (2017). Fatty acids in arbuscular mycorrhizal fungi are synthesized by the host plant. Science 356.", url: "https://doi.org/10.1126/science.aan0081" }
       ],
-      artPath: "art/card-10.jpg", artStatus: "hold: morphology revision requested",
+      artPath: "art/card-11.jpg", artStatus: "hold: morphology revision requested",
       alt: "Underground, a golden root is wrapped in fine glowing fungal threads; a close-up circle shows branching arbuscules inside a root cell, labeled carbon from the plant and nutrients to the plant."
     },
     {
-      id: "11", translation: "functional", collection: "receiving", organism: "Matabele ant", scientificName: "Megaponera analis",
+      id: "12", translation: "functional", collection: "receiving", organism: "Matabele ant", scientificName: "Megaponera analis",
       theme: "Responsiveness", heading: "", subtitle: "Responsiveness · Functional translation",
       observation: "Matabele ants tend the wounds of injured nestmates. When wounds become infected, workers selectively apply antimicrobial secretions that help protect the injured ants from infection-related mortality.",
       question: "How does nature adapt the support it provides to the needs of an individual?",
@@ -352,7 +382,7 @@ window.ECOLOGY_OF_CARE = {
         { text: "Frank, Wehrhahn & Linsenmair (2018). Wound treatment and selective help in a termite-hunting ant. Proceedings of the Royal Society B 285: 20172457. Free to read.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5829198" },
         { text: "Maisel & Gable (2009). The paradox of received social support: the importance of responsiveness. Psychological Science 20: 928–932.", url: "https://labs.psych.ucsb.edu/gable/shelly/sites/labs.psych.ucsb.edu.gable.shelly/files/pubs/maisel_gable_2009.pdf" }
       ],
-      artPath: "art/card-11.jpg", artStatus: "approved-crop",
+      artPath: "art/card-12.jpg", artStatus: "approved-crop",
       alt: "Two large black Matabele ants face each other inside a pink and yellow soil tunnel, one leaning in toward the other, with a third ant behind them."
     }
   ],
@@ -367,12 +397,13 @@ window.ECOLOGY_OF_CARE = {
     "04": { frontBottom: "art/deco/fbot-04.webp", backTop: "art/deco/btop-04.webp" },
     "05": { frontBottom: "art/deco/fbot-05.webp", backTop: "art/deco/btop-05.webp" },
     "06": { frontBottom: "art/deco/fbot-06.webp", backTop: "art/deco/btop-06.webp" },
-    "07": { frontBottom: "art/deco/fbot-07.webp", backTop: "art/deco/btop-07.webp", backBottom: "art/deco/bbot-07.webp" },
-    "08": { frontBottom: "art/deco/fbot-08.webp", backBottom: "art/deco/bbot-08.webp",
-            inset: { src: "art/deco/inset-08.webp", layout: "figure", alt: "The resurrection plant shown twice: curled into a tight ball, then opened flat and green.", captions: ["Dehydrated (curled, protected)", "Rehydrated (unfolded, receptive)"] } },
-    "09": { frontBottom: "art/deco/fbot-09.webp", backTop: "art/deco/btop-09.webp" },
-    "10": { frontBottom: "art/deco/fbot-10.webp", backBottom: "art/deco/bbot-10.webp",
-            inset: { src: "art/deco/inset-10.webp", layout: "circle", alt: "Close-up of a branching arbuscule inside a root cell.", captions: ["Arbuscule: the nutrient exchange interface inside a root cell."] } },
-    "11": { frontBottom: "art/deco/fbot-11.webp", backTop: "art/deco/btop-11.webp" }
+    "07": { frontBottom: "art/deco/fbot-07.webp", backTop: "art/deco/btop-07.webp" },
+    "08": { frontBottom: "art/deco/fbot-08.webp", backTop: "art/deco/btop-08.webp", backBottom: "art/deco/bbot-08.webp" },
+    "09": { frontBottom: "art/deco/fbot-09.webp", backBottom: "art/deco/bbot-09.webp",
+            inset: { src: "art/deco/inset-09.webp", layout: "figure", alt: "The resurrection plant shown twice: curled into a tight ball, then opened flat and green.", captions: ["Dehydrated (curled, protected)", "Rehydrated (unfolded, receptive)"] } },
+    "10": { frontBottom: "art/deco/fbot-10.webp", backTop: "art/deco/btop-10.webp" },
+    "11": { frontBottom: "art/deco/fbot-11.webp", backBottom: "art/deco/bbot-11.webp",
+            inset: { src: "art/deco/inset-11.webp", layout: "circle", alt: "Close-up of a branching arbuscule inside a root cell.", captions: ["Arbuscule: the nutrient exchange interface inside a root cell."] } },
+    "12": { frontBottom: "art/deco/fbot-12.webp", backTop: "art/deco/btop-12.webp" }
   }
 };

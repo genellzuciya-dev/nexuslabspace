@@ -1,16 +1,16 @@
 # The Ecology of Care · Companion Edition
 
-Ten interactive Questions for Nature cards (Risograph 2), in three sections: Living with Loss (01–03), Creating Conditions for Restoration (04–06) and Creating Conditions for Receiving (07–10).
+Eleven interactive Questions for Nature cards (Risograph 2), in three sections: Death and Grief (01–03), Depression (04–06) and Creating Conditions for Receiving (07–11).
 
 ## Route
 `/cards/ecology-of-care/` (unlisted: `noindex, nofollow`, not in the sitemap, no analytics).
-Deep links: `#card-01` to `#card-10` open a card; `#loss`, `#restoration`, `#receiving` open a section.
+Deep links: `#card-01` to `#card-11` open a card; `#loss`, `#restoration`, `#receiving` open a section.
 Justin's page (`/cards/justin/`) is unchanged.
 
 ## Files
 - `index.html`: page shell, styles and behavior. No build step.
 - `cards.js`: all card copy, citations, research notes, alt text and art paths. Edit text here only.
-- `art/card-01.jpg` to `card-10.jpg`: front illustrations (art only, no baked-in text).
+- `art/card-01.jpg` to `card-11.jpg`: front illustrations (art only, no baked-in text).
 - `art/deco/`: the other artwork from the original card designs, with the paper made transparent and the printed text removed: front bottom borders (`fbot`), back top corners (`btop`), back insets (`inset`) and back bottom scenes (`bbot`). Which card uses which is set in the `art` block at the end of `cards.js`.
 - `art/icons/`: the back-of-card icons (microscope, target, leaf, book) and the field-observation eye, taken from the original designs.
 
@@ -41,6 +41,8 @@ Open `cards.js` and edit that card's fields. In `examples`, writing `Lead: text`
 - Footer: added the 988 line next to the not-medical-advice statement.
 
 - 06: the long-tailed macaque card was replaced with the European starling (Riters & Stevenson 2012; Stevenson et al. 2020). Theme changed from Restoring to Reengagement, as on the new card.
+
+- 11: added the Matabele ant (Frank et al. 2018, 2023; Maisel & Gable 2009) to Creating Conditions for Receiving. Theme: Responsiveness. No wording changes were needed.
 
 ## Citations still to verify before adding
 Bolger & McFerran (2024), listed on the starling card design; Stroebe, Schut & Boerner (2010); Frey et al. (2003); Neimeyer (2001) and the Life Imprint source; Feeney & Collins (2015); "What is good grief support?" PLOS ONE (2021); Hostinar et al. (2014); Sicorello et al. (2020); Li et al. (2023); Zatorre (2007, 2015); Perkins et al. (2020); Ward (2023); Heck et al. (2025); Steinmacher & Wollner (2026); Chakrabarti et al. (2019); Quan, Kisailus & Meyers; Agduma & Sese (2016); Carter et al. (2020, 2024); Ripperger et al. (2019); Herd & Moynihan (administrative burden).

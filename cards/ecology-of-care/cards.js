@@ -14,7 +14,7 @@ window.ECOLOGY_OF_CARE = {
     { id: "receiving", letter: "C", title: "Creating Conditions for Receiving", short: "Receiving", color: "var(--c-receiving)",
       human: "How can I make it easier for nourishment or care to reach me?",
       nature: "How does nature make essential resources accessible without requiring repeated, energetically demanding efforts to acquire them?",
-      themes: "Accessibility · Acceptance · Generosity · Interdependence" }
+      themes: "Accessibility · Acceptance · Generosity · Interdependence · Responsiveness" }
   ],
   cards: [
     {
@@ -318,6 +318,37 @@ window.ECOLOGY_OF_CARE = {
       ],
       artPath: "art/card-10.jpg", artStatus: "hold: morphology revision requested",
       alt: "Underground, a golden root is wrapped in fine glowing fungal threads; a close-up circle shows branching arbuscules inside a root cell, labeled carbon from the plant and nutrients to the plant."
+    },
+    {
+      id: "11", collection: "receiving", organism: "Matabele ant", scientificName: "Megaponera analis",
+      theme: "Responsiveness", heading: "", subtitle: "Responsiveness · Functional translation",
+      observation: "Matabele ants tend the wounds of injured nestmates. When wounds become infected, workers selectively apply antimicrobial secretions that help protect the injured ants from infection-related mortality.",
+      question: "How does nature adapt the support it provides to the needs of an individual?",
+      biology: [
+        "A 2023 study showed that workers distinguish infected from uninfected wounds. They apply antimicrobial secretions from their metapleural glands, reducing mortality in experimentally infected ants. Changes in surface chemicals may help them detect infection."
+      ],
+      function: "Provide condition-dependent care to injured nestmates.",
+      mechanism: "Chemical cues and targeted wound care.",
+      designPrinciple: "Match the type and timing of assistance to an individual’s needs while distributing responsibility for providing care.",
+      lifeIntro: "Your needs may change from one day to the next. Sometimes companionship might be helpful. Other times, having fewer things to manage might be more valuable. With your permission, people who care about you might:",
+      examples: [
+        "Include you in a shared folder of class notes throughout exam season.",
+        "Leave a prepared meal without expecting a visit.",
+        "Offer quiet companionship while you study, without expecting conversation.",
+        "Continue including you in invitations without requiring a response."
+      ],
+      closing: "You can receive what is useful, decline what isn’t, and change your preferences as your needs change.",
+      takeaway: "You don’t have to be responsible for coordinating all the care you receive.",
+      supporterMessage: "Offer something specific that might make my day easier. Respect my preferences, and make it easy to accept or decline without needing to explain.",
+      scienceTopics: "Social wound care · Antimicrobial secretions · Chemical cues · Responsive social support",
+      researchNotes: "In the 2023 study, treatment of infected wounds cut mortality by about 90%. The surface-chemical change is the likely cue, not a confirmed one. In people, research finds that support helps most when it responds to what the person actually needs, which is the human side of this card.",
+      citations: [
+        { text: "Frank et al. (2023). Targeted treatment of injured nestmates with antimicrobial compounds in an ant society. Nature Communications 14: 8446. Open access.", url: "https://doi.org/10.1038/s41467-023-43885-w" },
+        { text: "Frank, Wehrhahn & Linsenmair (2018). Wound treatment and selective help in a termite-hunting ant. Proceedings of the Royal Society B 285: 20172457. Free to read.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5829198" },
+        { text: "Maisel & Gable (2009). The paradox of received social support: the importance of responsiveness. Psychological Science 20: 928–932.", url: "https://labs.psych.ucsb.edu/gable/shelly/sites/labs.psych.ucsb.edu.gable.shelly/files/pubs/maisel_gable_2009.pdf" }
+      ],
+      artPath: "art/card-11.jpg", artStatus: "approved-crop",
+      alt: "Two large black Matabele ants face each other inside a pink and yellow soil tunnel, one leaning in toward the other, with a third ant behind them."
     }
   ],
   /* Artwork from the original card designs, by card id.
@@ -337,6 +368,7 @@ window.ECOLOGY_OF_CARE = {
     "09": { frontBottom: "art/deco/fbot-09.webp", backBottom: "art/deco/bbot-09.webp",
             inset: { src: "art/deco/inset-09.webp", layout: "circle", alt: "Close-up of two vampire bats grooming each other.", captions: ["Social bonding (allogrooming) strengthens cooperative relationships."] } },
     "10": { frontBottom: "art/deco/fbot-10.webp", backBottom: "art/deco/bbot-10.webp",
-            inset: { src: "art/deco/inset-10.webp", layout: "circle", alt: "Close-up of a branching arbuscule inside a root cell.", captions: ["Arbuscule: the nutrient exchange interface inside a root cell."] } }
+            inset: { src: "art/deco/inset-10.webp", layout: "circle", alt: "Close-up of a branching arbuscule inside a root cell.", captions: ["Arbuscule: the nutrient exchange interface inside a root cell."] } },
+    "11": { frontBottom: "art/deco/fbot-11.webp", backTop: "art/deco/btop-11.webp" }
   }
 };

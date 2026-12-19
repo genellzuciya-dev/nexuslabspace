@@ -14,7 +14,7 @@ window.ECOLOGY_OF_CARE = {
     { id: "receiving", letter: "C", title: "Creating Conditions for Receiving", short: "Receiving", color: "var(--c-receiving)",
       human: "How can I make it easier for nourishment or care to reach me?",
       nature: "How does nature make essential resources accessible without requiring repeated, energetically demanding efforts to acquire them?",
-      themes: "Accessibility · Acceptance · Generosity · Interdependence · Responsiveness" }
+      themes: "Accessibility · Acceptance · Provisioning · Interdependence · Responsiveness" }
   ],
   cards: [
     {
@@ -258,35 +258,35 @@ window.ECOLOGY_OF_CARE = {
       alt: "On desert ground, a resurrection plant curled into a tight patterned ball sits in front of the same plant opened up and green."
     },
     {
-      id: "09", collection: "receiving", organism: "Common vampire bat", scientificName: "Desmodus rotundus",
-      theme: "Generosity", heading: "Receive without keeping score",
-      observation: "Common vampire bats sometimes return to their roost without securing a meal. Established social partners can share a portion of their nourishment, helping sustain individuals experiencing a temporary resource shortage.",
-      question: "How does nature sustain individuals whose capacity to acquire and contribute resources fluctuates over time?",
+      id: "09", collection: "receiving", organism: "Resident killer whale", scientificName: "Orcinus orca",
+      theme: "Provisioning", heading: "", subtitle: "Provisioning · Functional translation",
+      observation: "Northern resident killer whales live in enduring family groups. They frequently share fish with close maternal relatives, even when food is not returned in equal amounts.",
+      question: "How does nature distribute resources without requiring an equivalent contribution in return?",
       biology: [
-        "Common vampire bats rely on frequent meals. When an individual is unsuccessful in feeding, established partners may share nourishment through regurgitation. In controlled studies, a bat could receive food from several donors.",
-        "Particularly among females, relationships develop through repeated social interactions, grooming and food sharing. Previous assistance predicts sharing over time; immediate equivalent exchange is not required."
+        "A 2016 study found that prey sharing was concentrated among maternal relatives, with adult females most likely to share. Researchers found no evidence of direct, equivalent reciprocity. Sustained provisioning can carry costs for providers."
       ],
-      function: "Buffer individual resource shortages through cooperative resource sharing.",
-      designPrinciple: "Distribute resources across established relationships to accommodate fluctuations in individual capacity without demanding immediate equivalent contributions.",
-      lifeIntro: "Receiving kindness can bring an unexpected feeling of responsibility. You might wonder when you can return a favor, whether you’ve expressed enough gratitude or whether you’re contributing enough to a friendship. But meaningful relationships needn’t be measured through individual exchanges.",
+      function: "Provide resources to group members through asymmetric sharing.",
+      mechanism: "Kin-directed food provisioning.",
+      designPrinciple: "Allow resources to flow asymmetrically within enduring relationships while respecting the capacity of those providing them.",
+      lifeIntro: "Not every meaningful relationship operates as an exchange. Psychologists distinguish communal relationships, where people respond to one another’s needs, from relationships based on equivalent repayment. If someone offers you a meal, shares their time or makes your day easier, it doesn’t necessarily create a debt.",
       examples: [
-        "You can receive without returning a favor: A meal, a ride or a thoughtful gift needn’t lead to an immediate counter-offer.",
-        "Gratitude doesn’t have to become a task: No perfect thank-you message or demonstration is required.",
-        "Your company isn’t something you owe: Accepting kindness doesn’t oblige you to attend gatherings or answer calls.",
-        "Your capacity to contribute can fluctuate: Your place in a friendship needn’t depend on what you can currently contribute.",
-        "Care can be a gift rather than an exchange: Kindness does not need to become a future responsibility."
+        "Accept a meal without needing to prepare one in return.",
+        "Receive kindness without immediately offering something equivalent.",
+        "A simple thank-you can be enough.",
+        "Let others decide what they have the capacity to give."
       ],
-      closing: "",
-      takeaway: "You are allowed to receive more than you give. Your worth is not measured by what you can return.",
-      supporterMessage: "When you offer me something, please let it be freely given. Help me feel that I don’t need to repay kindness through favors, gratitude, availability or participation. Remind me my place in your life isn’t dependent on what I can do for you.",
-      scienceTopics: "Cooperative food sharing · Social bonds · Reciprocity · Relational norms",
-      researchNotes: "In bats, past help does predict future sharing, so their sharing is reciprocal over the long term. Bats are not unconditionally altruistic, and long-term inability to reciprocate has not been tested. Evidence comes mostly from females and captive colonies. Care without debt is a human ethical extension, not a claim about bats.",
+      closing: "There may be periods when you have more capacity to give, and others when you need more support. Neither determines your worth.",
+      takeaway: "You don’t have to give as much as you receive at every moment in your life.",
+      supporterMessage: "When offering me support, let me know that repayment isn’t expected. Please give within your own capacity, so I can receive without worrying that you are neglecting yourself.",
+      scienceTopics: "Kin-directed food sharing · Asymmetric provisioning · Caregiver capacity · Communal relationships",
+      researchNotes: "The sharing study followed northern resident killer whales for 12 years; most sharing went to close maternal kin, often a mother’s offspring. The cost study was in southern resident killer whales: mothers who kept caring for adult sons had fewer calves. Care without debt and respect for a caregiver’s limits are the human side of this card, not claims about whales.",
       citations: [
-        { text: "Carter & Wilkinson (2013). Food sharing in vampire bats: reciprocal help predicts donations more than relatedness or harassment. Proceedings of the Royal Society B 280.", url: "https://doi.org/10.1098/rspb.2012.2573" },
-        { text: "Carter & Wilkinson (2015). Social benefits of non-kin food sharing by female vampire bats. Proceedings of the Royal Society B 282.", url: "https://doi.org/10.1098/rspb.2015.2524" }
+        { text: "Wright, Stredulinsky, Ellis & Ford (2016). Kin-directed food sharing promotes lifetime natal philopatry of both sexes in a population of fish-eating killer whales, Orcinus orca. Animal Behaviour 115: 81–95. Open access.", url: "https://doi.org/10.1016/j.anbehav.2016.02.025" },
+        { text: "Weiss et al. (2023). Costly lifetime maternal investment in killer whales. Current Biology 33: 744–748. Open access.", url: "https://doi.org/10.1016/j.cub.2022.12.057" },
+        { text: "Clark & Mills (1979). Interpersonal attraction in exchange and communal relationships. Journal of Personality and Social Psychology 37: 12–24.", url: "https://clarkrelationshiplab.yale.edu/sites/default/files/files/Interpersonal%20attraction%20in%20exchance%20and%20commual%20relationships.pdf" }
       ],
       artPath: "art/card-09.jpg", artStatus: "approved-crop",
-      alt: "Two vampire bats rest close together in a cave under a full moon, one with its wing wrapped around the other."
+      alt: "Underwater among kelp and sunbeams, an adult killer whale carries a salmon in its mouth while a younger whale swims close beside it and another whale passes above."
     },
     {
       id: "10", collection: "receiving", organism: "Arbuscular mycorrhizal fungus", scientificName: "Rhizophagus irregularis",
@@ -365,8 +365,7 @@ window.ECOLOGY_OF_CARE = {
     "07": { frontBottom: "art/deco/fbot-07.webp", backTop: "art/deco/btop-07.webp", backBottom: "art/deco/bbot-07.webp" },
     "08": { frontBottom: "art/deco/fbot-08.webp", backBottom: "art/deco/bbot-08.webp",
             inset: { src: "art/deco/inset-08.webp", layout: "figure", alt: "The resurrection plant shown twice: curled into a tight ball, then opened flat and green.", captions: ["Dehydrated (curled, protected)", "Rehydrated (unfolded, receptive)"] } },
-    "09": { frontBottom: "art/deco/fbot-09.webp", backBottom: "art/deco/bbot-09.webp",
-            inset: { src: "art/deco/inset-09.webp", layout: "circle", alt: "Close-up of two vampire bats grooming each other.", captions: ["Social bonding (allogrooming) strengthens cooperative relationships."] } },
+    "09": { frontBottom: "art/deco/fbot-09.webp", backTop: "art/deco/btop-09.webp" },
     "10": { frontBottom: "art/deco/fbot-10.webp", backBottom: "art/deco/bbot-10.webp",
             inset: { src: "art/deco/inset-10.webp", layout: "circle", alt: "Close-up of a branching arbuscule inside a root cell.", captions: ["Arbuscule: the nutrient exchange interface inside a root cell."] } },
     "11": { frontBottom: "art/deco/fbot-11.webp", backTop: "art/deco/btop-11.webp" }

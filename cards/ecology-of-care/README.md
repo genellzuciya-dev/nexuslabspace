@@ -24,6 +24,8 @@ Long bookmark cards. Card text scales with the card's width, so the gallery tile
 Each card has a `translation` field in `cards.js`: `"functional"` (Functional Translation, biomimicry) or `"reflective"` (Reflective Translation, bioinspiration). It shows as a written pill under the card's one-word theme in the gallery and above the card when it's open. Pill colors are `--fn-bg`/`--fn-text` and `--rf-bg`/`--rf-text` in `index.html`. The "How We Translate Nature" section explains both and sits between the Venn diagram and the cards.
 
 ## Change a card
+After editing `cards.js`, bump the `?v=` number on its `<script>` tag in `index.html` (for example `?v=12` to `?v=13`) so browsers load the new version instead of a saved copy.
+
 Open `cards.js` and edit that card's fields. In `examples`, writing `Lead: text` shows the lead in bold. Set `functionLabel: "Proposed"` to show the proposed badge.
 
 ## Art status

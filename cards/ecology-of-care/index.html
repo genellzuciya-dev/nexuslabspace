@@ -25,6 +25,9 @@
   --c-loss:#FF5048;
   --c-restoration:#2546C7;
   --c-receiving:#C4ED35;
+  /* Translation pills */
+  --fn-bg:#DCEFE1; --fn-text:#075B42;   /* Functional Translation */
+  --rf-bg:#E2EBFB; --rf-text:#2546C7;   /* Reflective Translation */
   /* ===== Card palette (Risograph 2). Illustrations are not affected. ===== */
   --paper:#FDF3E0;
   --ink:#1F2E9E;
@@ -93,6 +96,24 @@ h1{font:700 clamp(42px,6.6vw,74px)/1.02 var(--serif);color:var(--deep);margin:0 
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:28px;align-items:stretch}
 .grid>li{display:flex;flex-direction:column}.grid>li>.face{width:100%;flex:1}
 .theme-word{margin:0 0 10px;display:flex;align-items:baseline;gap:10px;font:italic 600 22px/1.2 var(--serif);color:var(--deep)}
+.theme-head{margin:0 0 10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.theme-head .theme-word{margin:0}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 12px/1.2 var(--sans);letter-spacing:.02em;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.pill.functional{background:var(--fn-bg);color:var(--fn-text)}
+.pill.reflective{background:var(--rf-bg);color:var(--rf-text)}
+.rhead{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;justify-content:center}
+.rhead .theme-word{margin:0;font-size:22px}
+/* translation methodology */
+.method{max-width:1200px;margin:34px auto 0;padding:0 28px}
+.method h2{font:600 clamp(20px,2.2vw,24px)/1.2 var(--serif);color:var(--deep);margin:0 0 14px}
+.method .panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.method .panel{background:#ffffffcc;border:1px solid #C9DCDD;border-radius:16px;padding:16px 18px}
+.method .panel h3{font:600 18px/1.25 var(--serif);color:var(--deep);margin:10px 0 6px}
+.method .panel p{font:500 14.5px/1.6 var(--sans);margin:0 0 8px}
+.method .panel .ex{font-size:14px;color:#2c4a4b;margin:0}
+.method .panel .ex b{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-line);margin-right:6px}
+.method .note{font:500 13.5px/1.6 var(--sans);color:#2c4a4b;margin:12px 0 0;max-width:820px}
 .theme-word span{font:500 11px var(--mono);font-style:normal;letter-spacing:.14em;color:var(--teal-line);border:1px solid var(--teal-line);border-radius:999px;padding:2px 8px}
 .coll[hidden]{display:none}
 
@@ -183,6 +204,7 @@ dialog::backdrop{background:#12393Acc}
 .rwrap .front{position:sticky;top:84px;min-height:0}
 
 @media (max-width:900px){
+  .method .panels{grid-template-columns:1fr}
   .hero{grid-template-columns:1fr;gap:18px}
   .venn{max-width:360px}
   .rwrap{grid-template-columns:minmax(0,440px);padding:14px 12px 22px}
@@ -201,7 +223,7 @@ dialog::backdrop{background:#12393Acc}
   .grid{grid-template-columns:minmax(0,340px);justify-content:center}
 }
 @media (max-width:420px){
-  .site,.hero,.cats,.coll{padding-left:16px;padding-right:16px}
+  .site,.hero,.cats,.coll,.method{padding-left:16px;padding-right:16px}
   .btn .t{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -241,6 +263,25 @@ dialog::backdrop{background:#12393Acc}
         <g class="core" data-filter="all"><rect x="156" y="139" width="108" height="50" rx="10" fill="#F7FCFD" stroke="#12393A" stroke-width="1.5"/><text x="210" y="160" text-anchor="middle">The Ecology</text><text x="210" y="178" text-anchor="middle">of Care</text></g>
       </svg>
     </div>
+  </section>
+
+  <section class="method" aria-labelledby="method-h">
+    <h2 id="method-h">How We Translate Nature</h2>
+    <div class="panels">
+      <div class="panel">
+        <span class="pill functional">Functional Translation</span>
+        <h3>Biomimicry</h3>
+        <p>A documented biological strategy is abstracted into a transferable design principle that addresses a comparable human function.</p>
+        <p class="ex"><b>Example</b>Emperor penguins huddle to reduce heat loss and energy expenditure. We can design supportive environments that reduce everyday demands on individuals.</p>
+      </div>
+      <div class="panel">
+        <span class="pill reflective">Reflective Translation</span>
+        <h3>Bioinspiration</h3>
+        <p>An observable biological phenomenon offers a meaningful perspective on human life without claiming functional or mechanistic equivalence.</p>
+        <p class="ex"><b>Example</b>The elephant’s interactions with physical traces of deceased elephants invite reflection on our own relationships with remembrance.</p>
+      </div>
+    </div>
+    <p class="note">Both approaches offer valuable perspectives. These classifications describe how the biological insight is translated into human experience, not its therapeutic effectiveness.</p>
   </section>
 
   <nav class="cats" aria-label="Show cards by section">
@@ -287,6 +328,8 @@ dialog::backdrop{background:#12393Acc}
   D.collections.forEach(function(c){ colls[c.id] = c; });
   var TOTAL = cards.length;
   function esc(s){ return String(s).replace(/[&<>"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
+  var TR = D.translations || {};
+  function pill(c){ var t = TR[c.translation]; return t ? '<span class="pill '+c.translation+'">'+esc(t.label)+'</span>' : ''; }
   function icon(n){ return '<img src="art/icons/'+n+'.webp" alt="" aria-hidden="true">'; }
 
   function front(c, inTile){
@@ -349,7 +392,7 @@ dialog::backdrop{background:#12393Acc}
       '<h2 id="h-'+col.id+'">'+esc(col.title)+'</h2>'+
       '<p class="ask"><b>You might be asking</b>'+esc(col.human)+'</p>'+
       '<p class="ask nature"><b>Ask nature</b>'+esc(col.nature)+'</p></div>'+
-      '<ol class="grid">'+list.map(function(c){ return '<li id="tile-'+c.id+'"><p class="theme-word"><span>'+c.id+'</span>'+esc(c.theme)+'</p>'+front(c,true)+'</li>'; }).join('')+'</ol></section>';
+      '<ol class="grid">'+list.map(function(c){ return '<li id="tile-'+c.id+'"><div class="theme-head"><p class="theme-word"><span>'+c.id+'</span>'+esc(c.theme)+'</p>'+pill(c)+'</div>'+front(c,true)+'</li>'; }).join('')+'</ol></section>';
   });
   host.innerHTML = html;
 
@@ -375,7 +418,7 @@ dialog::backdrop{background:#12393Acc}
   function show(i, keepSide){
     cur = (i + TOTAL) % TOTAL; var c = cards[cur];
     document.getElementById('rWhere').textContent = c.id+' / '+TOTAL+' · '+colls[c.collection].title+' · '+c.theme;
-    wrap.innerHTML = front(c,false) + back(c);
+    wrap.innerHTML = '<div class="rhead"><p class="theme-word">'+esc(c.theme)+'</p>'+pill(c)+'</div>' + front(c,false) + back(c);
     if(!keepSide) side('front');
     dlg.scrollTop = 0;
     live.textContent = 'Card '+c.id+' of '+TOTAL+': '+c.organism;

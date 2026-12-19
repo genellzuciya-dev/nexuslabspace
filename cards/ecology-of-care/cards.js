@@ -2,6 +2,11 @@
    Edit text here; index.html renders everything from this file.
    Examples written "Lead: text" show the lead in bold. */
 window.ECOLOGY_OF_CARE = {
+  /* How each card translates its biology. Each card's "translation" field uses one of these keys. */
+  translations: {
+    functional: { label: "Functional Translation", approach: "Biomimicry" },
+    reflective: { label: "Reflective Translation", approach: "Bioinspiration" }
+  },
   collections: [
     { id: "loss", letter: "A", title: "Death and Grief", short: "Death and Grief", color: "var(--c-loss)",
       human: "How do I continue living when someone foundational to my life is gone?",
@@ -10,7 +15,7 @@ window.ECOLOGY_OF_CARE = {
     { id: "restoration", letter: "B", title: "Depression", short: "Depression", color: "var(--c-restoration)",
       human: "How does nature deal with depression, regardless of its origin?",
       nature: "How does nature sustain essential functions, regulate internal processes and create conditions for restoring functioning during and after disruption?",
-      themes: "Sustaining · Regulating · Reengagement" },
+      themes: "Sustaining · Regulation · Reengagement" },
     { id: "receiving", letter: "C", title: "Creating Conditions for Receiving", short: "Receiving", color: "var(--c-receiving)",
       human: "How can I make it easier for nourishment or care to reach me?",
       nature: "How does nature make essential resources accessible without requiring repeated, energetically demanding efforts to acquire them?",
@@ -18,7 +23,7 @@ window.ECOLOGY_OF_CARE = {
   ],
   cards: [
     {
-      id: "01", collection: "loss", organism: "African savanna elephant", scientificName: "Loxodonta africana",
+      id: "01", translation: "reflective", collection: "loss", organism: "African savanna elephant", scientificName: "Loxodonta africana",
       theme: "Remembrance", heading: "Make room for remembrance",
       observation: "African elephants sometimes revisit the remains of other elephants long after death, investigating bones and tusks through touch and smell.",
       question: "How does nature continue interacting with traces of life after death?",
@@ -51,7 +56,7 @@ window.ECOLOGY_OF_CARE = {
       alt: "An elephant walks through tall golden grass beside a weathered elephant skull, acacia trees and a large sun behind it."
     },
     {
-      id: "02", collection: "loss", organism: "Great tit", scientificName: "Parus major",
+      id: "02", translation: "functional", collection: "loss", organism: "Great tit", scientificName: "Parus major",
       theme: "Continuity", heading: "", subtitle: "Continuity · Functional translation",
       observation: "In a field experiment, wild great tits learned a new way of opening a feeding puzzle from other birds. The local tradition persisted into the following winter, even though many members of the group had changed.",
       question: "How does nature preserve knowledge when the individuals who carry it are no longer present?",
@@ -77,7 +82,7 @@ window.ECOLOGY_OF_CARE = {
       alt: "Two great tits work at a wooden puzzle box with a red door and a blue door on a mossy stump, mealworms inside, while more great tits watch from oak branches."
     },
     {
-      id: "03", collection: "loss", organism: "Lemon leaf", scientificName: "Citrus limon",
+      id: "03", translation: "functional", collection: "loss", organism: "Lemon leaf", scientificName: "Citrus limon",
       theme: "Adaptation", heading: "Allow nourishment to take new pathways",
       observation: "A lemon leaf contains a network of interconnected veins. In a laboratory experiment, researchers cut its main vein and observed fluid moving around the damaged area to reach the leaf’s tip.",
       question: "How does nature keep essential resources flowing when a primary pathway is lost?",
@@ -106,7 +111,7 @@ window.ECOLOGY_OF_CARE = {
       alt: "A glowing green lemon leaf with a cut on its main vein; arrows show flow detouring around the cut through smaller veins. Lemons and white blossoms surround it."
     },
     {
-      id: "04", collection: "restoration", organism: "Emperor penguin", scientificName: "Aptenodytes forsteri",
+      id: "04", translation: "functional", collection: "restoration", organism: "Emperor penguin", scientificName: "Aptenodytes forsteri",
       theme: "Sustaining", heading: "Create conditions that conserve energy",
       observation: "During the Antarctic winter, male emperor penguins endure months without feeding. By huddling together, they create a warmer shared environment, reducing the energy each individual needs to survive.",
       question: "How does nature sustain essential functions without exhausting limited energy reserves?",
@@ -137,8 +142,8 @@ window.ECOLOGY_OF_CARE = {
       alt: "Seen from above, a tight huddle of emperor penguins glows warm yellow and pink at its center, surrounded by blue snow and mountains."
     },
     {
-      id: "05", collection: "restoration", organism: "Prairie vole", scientificName: "Microtus ochrogaster",
-      theme: "Regulating", heading: "Regulate through connection",
+      id: "05", translation: "functional", collection: "restoration", organism: "Prairie vole", scientificName: "Microtus ochrogaster",
+      theme: "Regulation", heading: "Regulate through connection",
       observation: "Prairie voles form enduring social bonds. These relationships influence more than their behavior. They can also influence how their bodies respond to stress.",
       question: "How does nature use social relationships to help regulate internal processes during periods of distress?",
       biology: [
@@ -168,7 +173,7 @@ window.ECOLOGY_OF_CARE = {
       alt: "Two prairie voles rest with their faces touching in an underground nest, surrounded by roots, grasses and wildflowers."
     },
     {
-      id: "06", collection: "restoration", organism: "European starling", scientificName: "Sturnus vulgaris",
+      id: "06", translation: "functional", collection: "restoration", organism: "European starling", scientificName: "Sturnus vulgaris",
       theme: "Reengagement", heading: "", subtitle: "Reengagement · Functional translation",
       observation: "European starlings sing outside the breeding season, often within flocks, without directing their songs at a mate or rival. Research links this singing to intrinsic reward.",
       question: "How does nature sustain engagement without requiring an immediate external reward?",
@@ -198,7 +203,7 @@ window.ECOLOGY_OF_CARE = {
       alt: "A speckled, iridescent European starling sings on a lichen-covered branch at sunset, with more starlings perched in the trees behind it."
     },
     {
-      id: "07", collection: "receiving", organism: "Namib fog-basking beetle", scientificName: "Onymacris unguicularis",
+      id: "07", translation: "functional", collection: "receiving", organism: "Namib fog-basking beetle", scientificName: "Onymacris unguicularis",
       theme: "Accessibility", heading: "Receive what is already flowing",
       observation: "In the Namib Desert, coastal fog carries precious moisture inland. When fog arrives, the fog-basking beetle climbs a sand dune, faces into the wind and lowers its head to collect water.",
       question: "How does nature access essential resources already flowing through its surroundings?",
@@ -228,7 +233,7 @@ window.ECOLOGY_OF_CARE = {
       alt: "On a sand dune in drifting fog, a dark beetle with lengthwise grooves on its back stands head-down on long legs, droplets beading along the grooves."
     },
     {
-      id: "08", collection: "receiving", organism: "Resurrection plant", scientificName: "Selaginella lepidophylla",
+      id: "08", translation: "reflective", collection: "receiving", organism: "Resurrection plant", scientificName: "Selaginella lepidophylla",
       theme: "Acceptance", heading: "Unfold without expectations",
       observation: "During extended periods without water, the resurrection plant curls inward, forming a protective structure around living tissues. When moisture returns, its stems gradually unfold. Unfolding and the recovery of living processes are not the same thing.",
       question: "How does nature create conditions for renewed activity without requiring every process to resume at once?",
@@ -258,7 +263,7 @@ window.ECOLOGY_OF_CARE = {
       alt: "On desert ground, a resurrection plant curled into a tight patterned ball sits in front of the same plant opened up and green."
     },
     {
-      id: "09", collection: "receiving", organism: "Resident killer whale", scientificName: "Orcinus orca",
+      id: "09", translation: "functional", collection: "receiving", organism: "Resident killer whale", scientificName: "Orcinus orca",
       theme: "Provisioning", heading: "", subtitle: "Provisioning · Functional translation",
       observation: "Northern resident killer whales live in enduring family groups. They frequently share fish with close maternal relatives, even when food is not returned in equal amounts.",
       question: "How does nature distribute resources without requiring an equivalent contribution in return?",
@@ -289,7 +294,7 @@ window.ECOLOGY_OF_CARE = {
       alt: "Underwater among kelp and sunbeams, an adult killer whale carries a salmon in its mouth while a younger whale swims close beside it and another whale passes above."
     },
     {
-      id: "10", collection: "receiving", organism: "Arbuscular mycorrhizal fungus", scientificName: "Rhizophagus irregularis",
+      id: "10", translation: "functional", collection: "receiving", organism: "Arbuscular mycorrhizal fungus", scientificName: "Rhizophagus irregularis",
       theme: "Interdependence", heading: "Extend your reach",
       observation: "Beneath the soil, fine fungal filaments extend beyond the reach of plant roots, accessing nutrients in spaces roots cannot directly reach. Through symbiosis, plant and fungus exchange essential resources.",
       question: "How does nature extend access to essential resources beyond an individual’s direct reach?",
@@ -320,7 +325,7 @@ window.ECOLOGY_OF_CARE = {
       alt: "Underground, a golden root is wrapped in fine glowing fungal threads; a close-up circle shows branching arbuscules inside a root cell, labeled carbon from the plant and nutrients to the plant."
     },
     {
-      id: "11", collection: "receiving", organism: "Matabele ant", scientificName: "Megaponera analis",
+      id: "11", translation: "functional", collection: "receiving", organism: "Matabele ant", scientificName: "Megaponera analis",
       theme: "Responsiveness", heading: "", subtitle: "Responsiveness · Functional translation",
       observation: "Matabele ants tend the wounds of injured nestmates. When wounds become infected, workers selectively apply antimicrobial secretions that help protect the injured ants from infection-related mortality.",
       question: "How does nature adapt the support it provides to the needs of an individual?",

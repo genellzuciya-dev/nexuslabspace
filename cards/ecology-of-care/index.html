@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Ecology of Care · Questions for Nature</title>
-<meta name="description" content="Eleven lessons from the living world on living with loss, creating conditions for restoration, and making care easier to receive.">
+<meta name="description" content="Twelve lessons from the living world on living with loss, creating conditions for restoration, and making care easier to receive.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,6 +64,10 @@ h1{font:700 clamp(42px,6.6vw,74px)/1.02 var(--serif);color:var(--deep);margin:0 
 .edition{font:italic 600 clamp(20px,2.5vw,26px)/1.3 var(--serif);color:var(--coral);margin:0 0 18px}
 .lede{font:500 clamp(17px,1.8vw,19px)/1.6 var(--sans);max-width:560px;margin:0 0 12px}
 .hint{display:inline-block;font:500 12px/1.5 var(--mono);letter-spacing:.06em;background:var(--lime);padding:6px 10px;margin:4px 0 0}
+.roster{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,48px);gap:10px}
+.roster button{width:48px;height:48px;padding:0;border-radius:50%;border:2.5px solid var(--ring);background:#fff;overflow:hidden;cursor:pointer;display:block;transition:transform .15s}
+.roster button:hover{transform:translateY(-2px)}
+.roster img{width:100%;height:100%;object-fit:cover;display:block}
 .venn{width:100%;max-width:430px;justify-self:center}
 .venn svg{width:100%;height:auto;display:block;overflow:visible}
 .venn .c{cursor:pointer;transition:opacity .2s, transform .2s;transform-box:fill-box;transform-origin:center}
@@ -247,9 +251,10 @@ dialog::backdrop{background:#12393Acc}
     <div>
       <p class="eyebrow">Questions for Nature · Companion Edition</p>
       <h1 id="title">The Ecology of Care</h1>
-      <p class="edition">Eleven interactive field cards</p>
-      <p class="lede">Eleven lessons from the living world on living with loss, creating conditions for restoration, and making care easier to receive.</p>
+      <p class="edition">Twelve interactive field cards</p>
+      <p class="lede">Twelve lessons from the living world on living with loss, creating conditions for restoration, and making care easier to receive.</p>
       <p class="hint">Explore in any order, at your own pace. Select a card to turn it over.</p>
+      <ul class="roster" id="roster" aria-label="All twelve organisms"></ul>
     </div>
     <div class="venn" id="venn">
       <svg viewBox="0 0 420 370" role="img" aria-labelledby="vennT">
@@ -286,7 +291,7 @@ dialog::backdrop{background:#12393Acc}
 
   <nav class="cats" aria-label="Show cards by section">
     <span>Show</span>
-    <button class="cat" data-filter="all" aria-pressed="true">All eleven cards</button>
+    <button class="cat" data-filter="all" aria-pressed="true">All twelve cards</button>
     <button class="cat" data-filter="loss" aria-pressed="false" style="--dot:var(--c-loss)"><i></i>Death and Grief</button>
     <button class="cat" data-filter="restoration" aria-pressed="false" style="--dot:var(--c-restoration)"><i></i>Depression</button>
     <button class="cat" data-filter="receiving" aria-pressed="false" style="--dot:var(--c-receiving)"><i></i>Creating Conditions for Receiving</button>
@@ -395,6 +400,9 @@ dialog::backdrop{background:#12393Acc}
       '<ol class="grid">'+list.map(function(c){ return '<li id="tile-'+c.id+'"><div class="theme-head"><p class="theme-word"><span>'+c.id+'</span>'+esc(c.theme)+'</p>'+pill(c)+'</div>'+front(c,true)+'</li>'; }).join('')+'</ol></section>';
   });
   host.innerHTML = html;
+  document.getElementById('roster').innerHTML = cards.map(function(c){
+    return '<li><button type="button" data-id="'+c.id+'" style="--ring:'+colls[c.collection].color+'" aria-label="Open card '+c.id+': '+esc(c.organism)+', '+esc(c.theme)+'" title="'+c.id+' · '+esc(c.organism)+'"><img src="'+c.artPath+'" alt="" loading="lazy"></button></li>';
+  }).join('');
 
   // filtering
   var venn = document.getElementById('venn');
@@ -436,6 +444,10 @@ dialog::backdrop{background:#12393Acc}
   dlg.addEventListener('close', function(){
     history.replaceState(null,'',location.pathname+location.search);
     var t = opener || document.querySelector('#tile-'+cards[cur].id+' .open'); if(t) t.focus();
+  });
+  document.getElementById('roster').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    open(cards.findIndex(function(c){ return c.id===b.dataset.id; }), b);
   });
   host.addEventListener('click', function(e){
     var b = e.target.closest('.open'); if(!b) return;

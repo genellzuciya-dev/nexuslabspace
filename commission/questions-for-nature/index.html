@@ -32,9 +32,12 @@ h1{font:700 clamp(40px,6vw,66px)/1.04 var(--serif);margin:0 0 8px}
 .foot a{color:inherit}
 
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
-.fan{position:relative;height:340px}
-.fan img{position:absolute;width:150px;aspect-ratio:1/1.25;object-fit:cover;border-radius:14px;border:6px solid var(--paper);box-shadow:0 18px 30px -18px #12393A99;top:30px;left:50%;transform-origin:50% 120%}
-.fan img:nth-child(1){transform:translateX(-50%) rotate(-24deg)}.fan img:nth-child(2){transform:translateX(-50%) rotate(-12deg)}.fan img:nth-child(3){transform:translateX(-50%) rotate(0)}.fan img:nth-child(4){transform:translateX(-50%) rotate(12deg)}.fan img:nth-child(5){transform:translateX(-50%) rotate(24deg)}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 14px;align-content:center;max-width:470px;justify-self:end;width:100%}
+.mini{background:var(--paper);border:1px solid #EADCC0;border-radius:14px;padding:8px 8px 12px;text-align:center;box-shadow:0 14px 24px -16px #12393A80;display:flex;flex-direction:column;gap:6px}
+.mini img{width:100%;height:auto;border-radius:8px;display:block}
+.mini b{font-family:var(--serif);font-weight:700;color:var(--deep);font-size:14px;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.mini span{font-family:var(--sans);font-weight:700;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+.mini:nth-child(1){transform:rotate(-3deg)}.mini:nth-child(2){transform:rotate(2deg) translateY(8px)}.mini:nth-child(3){transform:rotate(-1.5deg)}.mini:nth-child(4){transform:rotate(2.5deg)}.mini:nth-child(5){transform:rotate(-1deg) translateY(8px)}.mini:nth-child(6){transform:rotate(3deg)}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .facts li{font:600 13px var(--sans);background:#fff;border:1px solid #C9DCDD;border-radius:999px;padding:6px 12px}
 .facts li.lime{background:var(--lime);border-color:var(--lime)}
@@ -66,7 +69,7 @@ h1{font:700 clamp(40px,6vw,66px)/1.04 var(--serif);margin:0 0 8px}
 .fine{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .fine h2{font:600 18px/1.3 var(--serif);margin:0 0 6px}
 .fine p{font:500 14px/1.6 var(--sans);margin:0}
-@media (max-width:860px){.hero,.order,.fine{grid-template-columns:1fr}.fan{height:260px}.fan img{width:118px}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.hero,.order,.fine{grid-template-columns:1fr}.deck{justify-self:center;max-width:420px}.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){main,.site{padding-left:16px;padding-right:16px}.steps{grid-template-columns:1fr}.card{padding:18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -89,12 +92,13 @@ h1{font:700 clamp(40px,6vw,66px)/1.04 var(--serif);margin:0 0 8px}
         <li>Delivered by email</li>
       </ul>
     </div>
-    <div class="fan" aria-hidden="true">
-      <img src="../../cards/ecology-of-care/art/card-08.jpg" alt="">
-      <img src="../../cards/ecology-of-care/art/card-06.jpg" alt="">
-      <img src="../../cards/ecology-of-care/art/card-04.jpg" alt="">
-      <img src="../../cards/ecology-of-care/art/card-07.jpg" alt="">
-      <img src="../../cards/ecology-of-care/art/card-10.jpg" alt="">
+    <div class="deck" aria-hidden="true">
+      <div class="mini"><img src="art/roadrunner.webp" alt="" width="480" height="345"><b>Greater roadrunner</b><span>Recover</span></div>
+      <div class="mini"><img src="art/hummingbird.webp" alt="" width="480" height="345"><b>Ruby-throated hummingbird</b><span>Save ahead</span></div>
+      <div class="mini"><img src="art/pika.webp" alt="" width="480" height="345"><b>American pika</b><span>Right-size</span></div>
+      <div class="mini"><img src="art/harvester-ant.webp" alt="" width="480" height="345"><b>Red harvester ant</b><span>Weigh the cost</span></div>
+      <div class="mini"><img src="art/tetrahymena.webp" alt="" width="480" height="345"><b>Tetrahymena</b><span>Test both</span></div>
+      <div class="mini"><img src="art/dolphin.webp" alt="" width="480" height="345"><b>Bottlenose dolphin</b><span>Take turns</span></div>
     </div>
   </section>
 

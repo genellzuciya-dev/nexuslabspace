@@ -327,7 +327,7 @@ dialog::backdrop{background:#12393Acc}
   <div class="rwrap" id="rWrap" data-side="front"></div>
 </dialog>
 
-<script src="cards.js?v=13"></script>
+<script src="cards.js?v=14"></script>
 <script>
 (function(){
   var D = window.ECOLOGY_OF_CARE, cards = D.cards, colls = {}, ART = D.art || {};
@@ -401,6 +401,19 @@ dialog::backdrop{background:#12393Acc}
       '<ol class="grid">'+list.map(function(c){ return '<li id="tile-'+c.id+'"><div class="theme-head"><p class="theme-word"><span>'+c.id+'</span>'+esc(c.theme)+'</p>'+pill(c)+'</div>'+front(c,true)+'</li>'; }).join('')+'</ol></section>';
   });
   host.innerHTML = html;
+  /* Same card height across all sections when cards sit side by side */
+  function equalize(){
+    var items = [].slice.call(host.querySelectorAll('.grid>li'));
+    items.forEach(function(li){ li.style.minHeight=''; });
+    if(window.innerWidth < 601) return;
+    var max = 0; items.forEach(function(li){ max = Math.max(max, li.getBoundingClientRect().height); });
+    items.forEach(function(li){ li.style.minHeight = Math.ceil(max)+'px'; });
+  }
+  var eqT; function eqLater(){ clearTimeout(eqT); eqT = setTimeout(equalize, 120); }
+  window.addEventListener('resize', eqLater);
+  host.addEventListener('load', eqLater, true);  /* lazy images change card heights as they arrive */
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(equalize);
+  window.addEventListener('load', equalize); equalize();
   document.getElementById('roster').innerHTML = cards.map(function(c){
     return '<li><button type="button" data-id="'+c.id+'" style="--ring:'+colls[c.collection].color+'" aria-label="Open card '+c.id+': '+esc(c.organism)+', '+esc(c.theme)+'" title="'+c.id+' · '+esc(c.organism)+'"><img src="'+c.artPath+'" alt="" loading="lazy"></button></li>';
   }).join('');

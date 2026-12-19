@@ -57,7 +57,7 @@ window.ECOLOGY_OF_CARE = {
     },
     {
       id: "02", translation: "functional", collection: "loss", organism: "Great tit", scientificName: "Parus major",
-      theme: "Continuity", heading: "", subtitle: "Continuity · Functional translation",
+      theme: "Continuity", heading: "What is shared can live on",
       observation: "In a field experiment, wild great tits learned a new way of opening a feeding puzzle from other birds. The local tradition persisted into the following winter, even though many members of the group had changed.",
       question: "How does nature preserve knowledge when the individuals who carry it are no longer present?",
       biology: [
@@ -174,7 +174,7 @@ window.ECOLOGY_OF_CARE = {
     },
     {
       id: "06", translation: "functional", collection: "restoration", organism: "European starling", scientificName: "Sturnus vulgaris",
-      theme: "Reengagement", heading: "", subtitle: "Reengagement · Functional translation",
+      theme: "Reengagement", heading: "Make room for enjoyment without pressure",
       observation: "European starlings sing outside the breeding season, often within flocks, without directing their songs at a mate or rival. Research links this singing to intrinsic reward.",
       question: "How does nature sustain engagement without requiring an immediate external reward?",
       biology: [
@@ -204,7 +204,7 @@ window.ECOLOGY_OF_CARE = {
     },
     {
       id: "07", translation: "functional", collection: "restoration", organism: "Western honeybee", scientificName: "Apis mellifera",
-      theme: "Flexibility", heading: "", subtitle: "Flexibility · Functional translation",
+      theme: "Flexibility", heading: "Allow responsibilities to shift",
       observation: "Honeybee workers usually progress from nursing to foraging as they age. When colony conditions change, some older foragers can return to nursing duties.",
       question: "How does nature reorganize responsibilities when conditions change?",
       biology: [
@@ -294,7 +294,7 @@ window.ECOLOGY_OF_CARE = {
     },
     {
       id: "10", translation: "functional", collection: "receiving", organism: "Resident killer whale", scientificName: "Orcinus orca",
-      theme: "Provisioning", heading: "", subtitle: "Provisioning · Functional translation",
+      theme: "Provisioning", heading: "Receive without immediate repayment",
       observation: "Northern resident killer whales live in enduring family groups. They frequently share fish with close maternal relatives, even when food is not returned in equal amounts.",
       question: "How does nature distribute resources without requiring an equivalent contribution in return?",
       biology: [
@@ -356,7 +356,7 @@ window.ECOLOGY_OF_CARE = {
     },
     {
       id: "12", translation: "functional", collection: "receiving", organism: "Matabele ant", scientificName: "Megaponera analis",
-      theme: "Responsiveness", heading: "", subtitle: "Responsiveness · Functional translation",
+      theme: "Responsiveness", heading: "Match care to the need",
       observation: "Matabele ants tend the wounds of injured nestmates. When wounds become infected, workers selectively apply antimicrobial secretions that help protect the injured ants from infection-related mortality.",
       question: "How does nature adapt the support it provides to the needs of an individual?",
       biology: [

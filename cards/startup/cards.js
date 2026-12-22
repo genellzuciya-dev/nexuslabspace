@@ -1,0 +1,92 @@
+/* Questions for Nature, Discovery Edition: The Startup Ecosystem.
+   One source of truth for all card copy. index.html renders everything from this file.
+   To add a card: change its status to "published" and fill in the same fields as the cards above it.
+   Cards marked "forthcoming" show a name only. */
+window.STARTUP_DISCOVERY = {
+  translations: {
+    functional: { label: "Functional translation", text: "Abstracts a documented biological mechanism into a transferable design principle." },
+    reflective: { label: "Reflective translation", text: "Uses observations or stories from nature as prompts for reflection without claiming a direct functional mechanism." }
+  },
+  categories: [
+    { id: "find-support", title: "Find Support" },
+    { id: "test-small", title: "Test Small" },
+    { id: "build-reserves", title: "Build Reserves" }
+  ],
+  cards: [
+    {
+      id: "01", slug: "mississippi-kite", status: "published", category: "find-support", translation: "functional",
+      name: "Mississippi kite", scientificName: "Ictinia mississippiensis", functionWord: "Regulating",
+      art: { front: "art/mississippi-kite-front.jpg", back: "art/mississippi-kite-back.jpg",
+        frontAlt: "Risograph illustration of an adult Mississippi kite sheltering a white, downy chick in a nest of red twigs, with a yellow sun behind.",
+        backAlt: "Risograph illustration of a grown Mississippi kite flying past a yellow sun." },
+      front: "Mississippi kite chicks hatch helpless and covered in white down. During early development, their parents provide warmth and shade, protecting them from changing environmental conditions.",
+      question: "But how does that support change as the chick grows?",
+      headline: "Support evolves with growth.",
+      science: "In a study of nine nests, overnight brooding became intermittent at two nests during week three and ended at most nests during week four. No brooding was recorded during week five. Rain also extended female nest attendance.",
+      principle: "Adapt the type, intensity, and duration of support to the changing needs of a developing system.",
+      ask: "What kind of support would help you grow into your next stage?",
+      explore: "Identify one capability you’re developing within your business. Explore what resources, relationships, or expertise could support its growth.",
+      references: [
+        { short: "Bader & Bednarz", source: "Journal of Raptor Research 2011", url: "https://doi.org/10.3356/JRR-10-71.1", onCard: true,
+          full: "Bader, T. J., & Bednarz, J. C. (2011). Parental Care and Diet of Mississippi Kites (Ictinia mississippiensis) in Eastern Arkansas. Journal of Raptor Research, 45(2), 109–118.",
+          note: "See page 113, Table 1 and Figure 1." },
+        { url: "https://www.allaboutbirds.org/guide/Mississippi_Kite/", full: "Cornell Lab of Ornithology. Mississippi Kite. All About Birds.", note: "Supplementary natural history." }
+      ],
+      limits: [
+        "The study documents parental behavior. It did not directly measure when chicks can regulate their own temperature.",
+        "The research summary was reviewed from a transcription of the relevant findings, not the full publication."
+      ]
+    },
+    {
+      id: "02", slug: "rock-ant", status: "published", category: "find-support", translation: "functional",
+      name: "Rock ant", scientificName: "Temnothorax albipennis", functionWord: "Guiding",
+      art: { front: "art/rock-ant-front.jpg", back: "art/rock-ant-back.jpg",
+        frontAlt: "Risograph illustration of two rock ants walking up a slope. The follower’s antennae touch the leader.",
+        backAlt: "Risograph close-up of a rock ant’s head and antennae." },
+      front: "When a rock ant discovers a food source or suitable new nest, it can guide another ant along the route. Rather than carrying its nestmate to the destination, it leads it in a process called tandem running.",
+      question: "How does a follower learn to find its own way?",
+      headline: "Guidance is a two-way exchange.",
+      science: "The follower maintains antennal contact while learning landmarks along the route. The leader monitors the follower as they travel. In one study, 19 of 74 successful tandem runs were led by former followers. Repeated independent journeys helped ants refine their routes.",
+      principle: "Pair responsive guidance with opportunities for independent practice to develop transferable knowledge.",
+      ask: "What could you learn today that you might guide someone through tomorrow?",
+      explore: "Identify a capability you want to develop. Explore how mentorship, feedback, and independent experimentation could help you build knowledge that you can eventually share with others.",
+      references: [
+        { short: "Sasaki et al.", source: "Journal of Experimental Biology 2020", url: "https://doi.org/10.1242/jeb.221408", onCard: true,
+          full: "Sasaki, T., Danczak, L., Thompson, B., Morshed, T., & Pratt, S. C. (2020). Route learning during tandem running in the rock ant Temnothorax albipennis. Journal of Experimental Biology, 223, jeb221408.",
+          note: "Source of the 19 of 74 figure." },
+        { short: "Richardson et al.", source: "Proceedings of the Royal Society B 2018", url: "https://doi.org/10.1098/rspb.2017.2726", onCard: true,
+          full: "Richardson, T. O., et al. (2018). The influence of the few: a stable ‘oligarchy’ controls information flow in house-hunting ants. Proceedings of the Royal Society B, 285, 20172726." }
+      ],
+      limits: ["The 19 of 74 figure counts successful tandem runs led by former followers. It is not the percentage of followers who became leaders."]
+    },
+    {
+      id: "03", slug: "slime-mold", status: "published", category: "test-small", translation: "functional",
+      name: "Slime mold", scientificName: "Physarum polycephalum", functionWord: "Prioritizing",
+      art: { front: "art/slime-mold-front.jpg", back: "art/slime-mold-back.jpg",
+        frontAlt: "Risograph illustration of a yellow slime mold spreading in fans and branching tubes between oat flakes.",
+        backAlt: "Risograph close-up of thick yellow slime mold tubes with thinner branches beside an oat flake." },
+      front: "In an experiment, researchers arranged 36 food sources to represent cities around Tokyo. Within 26 hours, a slime mold formed a transport network with efficiency comparable to that of the Tokyo railway system.",
+      question: "How does it discover which pathways are worth maintaining?",
+      headline: "Exploration informs focus.",
+      science: "The slime mold explores widely before consolidating its network. Tubes carrying more internal fluid tend to thicken, while others shrink and their material is recycled. Some additional connections remain, providing alternative routes if a pathway is disrupted.",
+      principle: "Use feedback to concentrate resources on promising pathways while preserving connections that support resilience.",
+      ask: "What could you discover by testing small before investing big?",
+      explore: "Experiment with a few promising ideas. Notice which generate learning, demand, or meaningful connections. Let those discoveries guide your next investment while keeping valuable alternatives open.",
+      references: [
+        { short: "Tero et al.", source: "Science 2010", url: "https://doi.org/10.1126/science.1177894", onCard: true,
+          full: "Tero, A., et al. (2010). Rules for Biologically Inspired Adaptive Network Design. Science, 327(5964), 439–442.",
+          extra: { label: "PubMed record", url: "https://pubmed.ncbi.nlm.nih.gov/20093467/" } },
+        { short: "Fricker et al.", source: "Adaptive Networks 2009", url: "https://doi.org/10.1007/978-3-642-01284-6_4", onCard: true,
+          full: "Fricker, M. D., Boddy, L., Nakagaki, T., & Bebber, D. P. (2009). Adaptive Biological Networks. In Adaptive Networks, pp. 51–70." }
+      ],
+      limits: [
+        "The 26 hours come from one experimental time-lapse. They are not a universal time for forming a network.",
+        "Transport efficiency was comparable, but the Tokyo railway network performed better in fault tolerance.",
+        "The experiment observed the organism itself. The published rules for how tubes grow and shrink are a mathematical model of that behavior."
+      ]
+    },
+    { id: "04", status: "forthcoming", category: "test-small", name: "Desert annuals" },
+    { id: "05", status: "forthcoming", category: "build-reserves", name: "Bumblebee queen" },
+    { id: "06", status: "forthcoming", category: "build-reserves", name: "Clark’s nutcracker" }
+  ]
+};

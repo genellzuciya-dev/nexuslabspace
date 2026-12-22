@@ -85,7 +85,33 @@ window.STARTUP_DISCOVERY = {
         "The experiment observed the organism itself. The published rules for how tubes grow and shrink are a mathematical model of that behavior."
       ]
     },
-    { id: "04", status: "forthcoming", category: "test-small", name: "Desert annuals" },
+    {
+      id: "04", slug: "texas-storks-bill", status: "published", category: "test-small", translation: "functional",
+      name: "Texas stork’s bill", scientificName: "Erodium texanum", functionWord: "Hedging",
+      art: { front: "art/texas-storks-bill-front.jpg", back: "art/texas-storks-bill-back.jpg",
+        frontAlt: "Risograph illustration of a Texas stork’s bill plant with purple flowers and long, pointed fruits in the desert, with dormant seeds in the soil beside its roots.",
+        backAlt: "Risograph close-up of a five-petaled purple Texas stork’s bill flower." },
+      front: "Winter rains bring annual wildflowers to life in the Sonoran Desert. Yet even when conditions favor germination, some viable seeds remain dormant beneath the soil, preserving opportunities for future seasons.",
+      question: "Why don’t all the seeds germinate when the rain arrives?",
+      headline: "Not everything needs to bloom at once.",
+      science: "Desert annuals distribute reproductive risk across years through seed dormancy. A 25-year study of nine Sonoran Desert annual species, including Texas stork’s bill, examined how persistent seed banks and differing responses to weather contribute to population persistence.",
+      principle: "Distribute commitments across time while preserving resources for future opportunities.",
+      ask: "What could you plant now and allow to bloom later?",
+      explore: "Consider the ideas you’re developing. Explore how staggering their launches could create room for learning, adaptation, and future opportunities.",
+      references: [
+        { short: "Angert et al.", source: "PNAS 2009", url: "https://doi.org/10.1073/pnas.0904512106", onCard: true,
+          full: "Angert, A. L., Huxman, T. E., Chesson, P., & Venable, D. L. (2009). Functional tradeoffs determine species coexistence via the storage effect. Proceedings of the National Academy of Sciences, 106(28), 11641–11645.",
+          extra: { label: "Open-access full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2710622/" } },
+        { short: "Pake & Venable", source: "Ecology 1996", url: "https://doi.org/10.2307/2265540", onCard: true,
+          full: "Pake, C. E., & Venable, D. L. (1996). Seed banks in desert annuals: Implications for persistence and coexistence in variable environments. Ecology, 77(5), 1427–1435.",
+          note: "Reviewed at the abstract level. It documents between-year seed banks in 17 Sonoran Desert annual species." }
+      ],
+      limits: [
+        "These are findings about a community of desert annuals. They do not give a germination rate for Texas stork’s bill.",
+        "Bet-hedging describes how a species spreads its own reproductive risk across years. The storage effect is broader: it describes how seed banks and different responses to weather help several species coexist.",
+        "Seeds do not predict the weather. Germination depends on rainfall, temperature and each seed’s dormancy."
+      ]
+    },
     { id: "05", status: "forthcoming", category: "build-reserves", name: "Bumblebee queen" },
     { id: "06", status: "forthcoming", category: "build-reserves", name: "Clark’s nutcracker" }
   ]

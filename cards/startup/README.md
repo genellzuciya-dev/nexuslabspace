@@ -11,7 +11,7 @@ Questions for Nature cards for startup founders. Separate from Justin's page (`/
 - `art/`: illustrations cropped from the supplied card images, with no baked-in text.
 
 ## Add a forthcoming card
-Set its `status` to `"published"`, fill in the same fields as card 03, and add `art/<name>-front.jpg` and `art/<name>-back.jpg`. The Venn labels, section, research notes and closing list update themselves.
+Set its `status` to `"published"`, fill in the same fields as card 04 (or card 05 for a back with a labeled drawing), and add `art/<name>-front.jpg` and `art/<name>-back.jpg`. The Venn labels, section, research notes and closing list update themselves.
 
 ## Research notes (internal)
 - **01 kite:** NotebookLM evaluated a transcription of the findings, not the full publication. The nest counts and weeks were also matched to published excerpts of Bader & Bednarz 2011. At one of the nine nests, brooding ended in week three because the female was lost to a predator. Do not add the unverified 95% thermoregulation figure or specific yearling helper duties.
@@ -19,3 +19,4 @@ Set its `status` to `"published"`, fill in the same fields as card 03, and add `
 - **03 slime mold:** 26 hours is the last panel of Tero et al. 2010, Figure 1. Do not claim conscious planning, perfect optimization or removal of every redundant link, and do not equate flow only with revenue.
 - **03 Fricker et al. 2009:** page range shown as 51–70 (Springer's chapter page). The brief said 51–66.
 - **04 Texas stork's bill:** Angert et al. 2009 used 1982 to 2007 data on nine species, including *Erodium texanum*. Pake & Venable 1996 was reviewed at the abstract level. Do not give *E. texanum* a germination percentage, use the unverified "below 50% across eight species" claim, turn germination rates into launch percentages, or suggest that delayed ideas are failures.
+- **05 Long-beaked stork's bill:** Abraham et al. 2012 was added because it studied *E. gruinum* itself (coiling, one-way hairs, daily humidity cycle). Ronzan et al. 2025 measured *E. gruinum* awns but did not test burial. Jung et al. 2014 took its force measurements from *Pelargonium carnosum*. Evangelista et al. 2011 is *E. cicutarium* (the crevice observation). That the hairs resist withdrawal in *E. gruinum* is an interpretation of their one-way direction, not a measured value. Do not use burial success rates from artificial seeds.

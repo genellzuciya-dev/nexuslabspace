@@ -74,6 +74,16 @@ h1{font:700 clamp(34px,7vw,54px)/1.06 var(--serif);margin:0 0 16px;text-wrap:bal
 .head img{display:block;width:100%;height:auto;border-radius:10px}
 .nm{font:italic 500 19px/1.2 var(--serif);color:var(--coral-text)}
 .answer{font:700 27px/1.08 var(--serif);margin:6px 0 0}
+/* Optional labeled drawing and steps (card.figure) */
+.head.solo{display:block}.head.solo .answer{font-size:30px}
+.anat{display:grid;grid-template-columns:52% 1fr;gap:14px;align-items:center;margin:0 0 12px}
+.anat>div{position:relative}.anat img,.steps img{display:block;width:100%;height:auto}
+.dot{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--deep);color:#fff;font:700 12px/1 var(--sans);font-style:normal}
+.anat>div .dot{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--paper)}
+.anat ol{list-style:none;margin:0;padding:0;display:grid;gap:9px;font:500 13.5px/1.35 var(--sans)}
+.anat li{display:grid;grid-template-columns:20px 1fr;gap:8px}.anat li b{display:block}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;padding:0;font:italic 500 15px/1.3 var(--serif);text-align:center}
+.steps img{aspect-ratio:1/1.12;object-fit:cover;object-position:50% 70%;border-radius:8px;margin-bottom:5px}
 .pr{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px}
 .pr h4{display:inline-block;background:var(--chartreuse);border-radius:999px;font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;padding:8px 14px}
 .pr p{font:700 16.5px/1.4 var(--sans)}
@@ -100,6 +110,7 @@ h1{font:700 clamp(34px,7vw,54px)/1.06 var(--serif);margin:0 0 16px;text-wrap:bal
 .recap a:hover b{text-decoration:underline}
 .fine{font-size:14px;line-height:1.55;color:var(--soft);margin:0}
 @media (max-width:480px){.card{padding:20px 20px 16px}.kinds{grid-template-columns:1fr;gap:18px}.front .name{font-size:36px}.front .txt{font-size:17px}.front .q{font-size:27px}.venn text{font-size:22px}.venn .o{font-size:16.5px}.venn .core{font-size:18px}.top,.foot{letter-spacing:.06em;font-size:11.5px}.foot button{letter-spacing:.04em}.answer{font-size:25px}}
+@media (max-width:360px){.anat{grid-template-columns:1fr}.anat>div{max-width:230px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 @media print{body{background:none}.turn,.foot button{display:none}.pair{display:block}.card,.card.back{transform:none;visibility:visible;box-shadow:none;break-inside:avoid;margin-bottom:20px}}
 </style>
@@ -130,7 +141,7 @@ h1{font:700 clamp(34px,7vw,54px)/1.06 var(--serif);margin:0 0 16px;text-wrap:bal
 <main id="groups"></main>
 <section class="close"><h2 class="h">What connects these cards</h2><ol class="recap" id="recap"></ol>
   <p class="fine">Each card links to its research. The design principles and questions are interpretations, following the biomimicry practice of abstracting strategies from living systems.</p></section>
-<script src="cards.js?v=2"></script>
+<script src="cards.js?v=3"></script>
 <script>
 {
 const D=window.STARTUP_DISCOVERY,$=id=>document.getElementById(id);
@@ -140,9 +151,11 @@ const live=D.cards.filter(c=>c.status==='published');
 const sci=(s,c)=>e(s).replace(e(c.scientificName),`<i>${e(c.scientificName)}</i>`);
 // Venn labels: category names plus the organisms in each, read from the data
 const pos=[[116,118],[384,118],[250,352]];
-$('vl').innerHTML=D.categories.map((g,i)=>{const [x,y]=pos[i];return `<text x="${x}" y="${y}">${e(g.title)}</text>`+D.cards.filter(c=>c.category===g.id).map((c,k)=>`<text class="o" x="${x-(i===0?4:i===1?-4:0)}" y="${y+25+k*20}">${e(c.name)}</text>`).join('')}).join('');
+$('vl').innerHTML=D.categories.map((g,i)=>{const L=D.cards.filter(c=>c.category===g.id).flatMap(c=>c.shortLines||[c.name]),x=pos[i][0],y=pos[i][1]-Math.max(0,L.length-2)*10;return `<text x="${x}" y="${y}">${e(g.title)}</text>`+L.map((n,k)=>`<text class="o" x="${x-(i===0?4:i===1?-4:0)}" y="${y+25+k*20}">${e(n)}</text>`).join('')}).join('');
 $('vd').textContent=D.categories.map(g=>g.title+': '+D.cards.filter(c=>c.category===g.id).map(c=>c.name).join(', ')).join('. ')+'. Shared center: a startup that can sustain itself.';
 $('kinds').innerHTML=Object.entries(D.translations).map(([k,t])=>`<div><dt><span class="pill ${k}">${e(t.label)}</span></dt><dd>${e(t.text)}</dd></div>`).join('');
+const anatomy=f=>`<div class="anat"><div><img src="${f.image}" alt="${e(f.alt)}">${f.labels.map((l,i)=>`<i class="dot" aria-hidden="true" style="left:${l.x}%;top:${l.y}%">${i+1}</i>`).join('')}</div><ol>${f.labels.map((l,i)=>`<li><i class="dot" aria-hidden="true">${i+1}</i><span><b>${e(l.name)}</b>${e(l.text)}</span></li>`).join('')}</ol></div>`;
+const steps=f=>`<ol class="steps">${f.steps.map(t=>`<li><img src="${t.image}" alt="${e(t.alt)}">${e(t.name)}</li>`).join('')}</ol>`;
 const card=c=>`<div class="slot" id="card-${c.id}"><section class="pair" aria-label="${e(c.name)} card">
 <article class="card front"><div class="top"><span>Questions for Nature</span><b>${c.id} / A</b></div>
 <img class="art" src="${c.art.front}" alt="${e(c.art.frontAlt)}">
@@ -150,15 +163,15 @@ const card=c=>`<div class="slot" id="card-${c.id}"><section class="pair" aria-la
 <p class="txt">${e(c.front)}</p><p class="q">${e(c.question)}</p>
 <div class="foot"><span>Nexus Lab Space / Startup Discovery</span><button type="button" data-flip aria-label="Turn over the ${e(c.name)} card">Turn over ›</button></div></article>
 <article class="card back"><div class="top"><span>Questions for Nature</span><b>${c.id} / B</b></div>
-<div class="head"><div><p class="nm">${e(c.name)}</p><h3 class="answer">${e(c.headline)}</h3></div><img src="${c.art.back}" alt="${e(c.art.backAlt)}"></div>
-<p class="txt">${e(c.science)}</p><div class="pr"><h4>Design principle</h4><p>${e(c.principle)}</p></div>
+<div class="head${c.figure?' solo':''}"><div><p class="nm">${e(c.name)}</p><h3 class="answer">${e(c.headline)}</h3></div>${c.figure?'':`<img src="${c.art.back}" alt="${e(c.art.backAlt)}">`}</div>
+${c.figure?anatomy(c.figure):''}<p class="txt">${e(c.science)}</p>${c.figure?steps(c.figure):''}<div class="pr"><h4>Design principle</h4><p>${e(c.principle)}</p></div>
 <p class="q">${e(c.ask)}</p><p class="txt act">${e(c.explore)}</p>
 <div class="foot refs"><b>Research</b><div>${c.references.filter(r=>r.onCard).map(r=>link(r.url,`${e(r.short)} · <i>${e(r.source)}</i>`)).join('')}</div></div></article></section>
 <button type="button" class="turn" data-flip data-main aria-pressed="false" aria-label="Turn over the ${e(c.name)} card">Turn over ↻</button>
 <details class="notes"><summary>Research notes and limits: ${e(c.name)}</summary>
 <p><span class="pill ${c.translation}">${e(D.translations[c.translation].label)}</span></p>
-<h4>References</h4><ul>${c.references.map(r=>`<li>${sci(r.full,c)} ${link(r.url,e(r.url.replace('https://','')))}${r.note?` ${e(r.note)}`:''}${r.extra?` ${link(r.extra.url,e(r.extra.label))}`:''}</li>`).join('')}</ul>
-<h4>What the research does and doesn’t show</h4><ul>${c.limits.map(l=>`<li>${e(l)}</li>`).join('')}</ul></details></div>`;
+<h4>References</h4><ul>${c.references.map(r=>`<li>${sci(r.full,c)} ${link(r.url,e(r.url.replace('https://','')))}${r.note?` ${sci(r.note,c)}`:''}${r.extra?` ${link(r.extra.url,e(r.extra.label))}`:''}</li>`).join('')}</ul>
+<h4>What the research does and doesn’t show</h4><ul>${c.limits.map(l=>`<li>${sci(l,c)}</li>`).join('')}</ul>${c.examples?`<h4>${e(c.examplesTitle)}</h4><ul>${c.examples.map(l=>`<li>${e(l)}</li>`).join('')}</ul><p>${e(c.examplesNote)}</p>`:''}</details></div>`;
 $('groups').innerHTML=D.categories.map(g=>{const all=D.cards.filter(c=>c.category===g.id),on=all.filter(c=>c.status==='published'),soon=all.filter(c=>c.status!=='published');
  return `<section class="group" id="${g.id}"><h2 class="h">${e(g.title)}</h2>${on.length?`<div class="deck">${on.map(card).join('')}</div>`:''}${soon.length?`<p class="soon">Forthcoming: ${soon.map(c=>e(c.name)).join(' and ')}</p>`:''}</section>`}).join('');
 $('recap').innerHTML=live.map(c=>`<li><a href="#card-${c.id}"><img src="${c.art.front}" alt=""><span><b>${e(c.headline)}</b>${e(c.name)}</span></a></li>`).join('');

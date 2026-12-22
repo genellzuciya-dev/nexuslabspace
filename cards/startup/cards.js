@@ -112,7 +112,67 @@ window.STARTUP_DISCOVERY = {
         "Seeds do not predict the weather. Germination depends on rainfall, temperature and each seed’s dormancy."
       ]
     },
-    { id: "05", status: "forthcoming", category: "build-reserves", name: "Bumblebee queen" },
-    { id: "06", status: "forthcoming", category: "build-reserves", name: "Clark’s nutcracker" }
+    {
+      id: "05", slug: "long-beaked-storks-bill", status: "published", category: "test-small", translation: "functional",
+      name: "Long-beaked stork’s bill", shortLines: ["Long-beaked", "stork’s bill"], scientificName: "Erodium gruinum", functionWord: "Anchoring",
+      art: { front: "art/long-beaked-storks-bill-front.jpg",
+        frontAlt: "Risograph illustration of a stork’s bill seed standing tip down on stony ground, with a tightly twisted, hairy awn that extends into a long, curved tail." },
+      /* Optional: a labeled drawing and step sequence. When present, it takes the place of the small back image. Marker x and y are percentages of the drawing. */
+      figure: {
+        image: "art/long-beaked-storks-bill-anatomy.jpg",
+        alt: "Drawing of the seed: a pointed capsule, a tightly twisted awn with fine hairs, and a long, curved tail.",
+        labels: [
+          { x: 64, y: 12, name: "Hygroscopic awn", text: "coils and uncoils with humidity" },
+          { x: 75.5, y: 47, name: "Backward-pointing hairs", text: "resist withdrawal" },
+          { x: 83, y: 83, name: "Seed capsule", text: "with pointed tip" }
+        ],
+        steps: [
+          { image: "art/long-beaked-storks-bill-step-1.jpg", name: "Searching", alt: "The seed lies on the soil surface with its tail raised." },
+          { image: "art/long-beaked-storks-bill-step-2.jpg", name: "Drilling", alt: "The seed points down into a crevice as the awn coils." },
+          { image: "art/long-beaked-storks-bill-step-3.jpg", name: "Anchoring", alt: "The seed and the twisted part of the awn sit deeper in the soil." }
+        ]
+      },
+      front: "A stork’s bill seed can move across the ground and work its way into the soil without muscles or motors. The movement is powered by something that naturally changes throughout the day.",
+      question: "How does a seed plant itself?",
+      headline: "Build in the ability to take root.",
+      science: "As humidity rises and falls, the seed’s spiral appendage coils and uncoils. Against suitable soil crevices, this movement helps drive the seed into the ground. Backward-pointing hairs resist withdrawal, helping each cycle build upon the last.",
+      principle: "Harness recurring environmental changes to generate progress, and incorporate mechanisms that preserve each gain.",
+      ask: "What could help your business take root a little deeper each day?",
+      explore: "Identify something that happens regularly in your business. Explore how each occurrence could build lasting knowledge, strengthen relationships, or create reusable resources.",
+      references: [
+        { short: "Abraham et al.", source: "J. R. Soc. Interface 2012", url: "https://doi.org/10.1098/rsif.2011.0395", onCard: true,
+          full: "Abraham, Y., Tamburu, C., Klein, E., Dunlop, J. W. C., Fratzl, P., Raviv, U., & Elbaum, R. (2012). Tilted cellulose arrangement as a novel mechanism for hygroscopic coiling in the stork’s bill awn. Journal of the Royal Society Interface, 9(69), 640–647.",
+          note: "Studied Erodium gruinum: how the awn coils, and the one-way hairs on its coiling part.",
+          extra: { label: "Open-access full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3284132/" } },
+        { short: "Ronzan et al.", source: "Scientific Reports 2025", url: "https://doi.org/10.1038/s41598-025-09186-6", onCard: true,
+          full: "Ronzan, M., Mariani, S., Cecchini, L., Filippeschi, C., Dante, S., Pugno, N. M., & Mazzolai, B. (2025). Structural and mechanical properties of humidity-responsive Geraniaceae awns. Scientific Reports, 15, 21289.",
+          note: "Measured the awns of Erodium gruinum and Pelargonium appendiculatum. It did not test burial in soil.",
+          extra: { label: "Open-access full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219170/" } },
+        { short: "Jung et al.", source: "Integrative and Comparative Biology 2014", url: "https://doi.org/10.1093/icb/icu026", onCard: true,
+          full: "Jung, W., Kim, W., & Kim, H.-Y. (2014). Self-burial mechanics of hygroscopically responsive awns. Integrative and Comparative Biology, 54(6), 1034–1042.",
+          note: "Comparative research: its force measurements come from a related plant, Pelargonium carnosum." },
+        { url: "https://doi.org/10.1242/jeb.050567",
+          full: "Evangelista, D., Hotton, S., & Dumais, J. (2011). The mechanics of explosive dispersal and self-burial in the seeds of the filaree, Erodium cicutarium (Geraniaceae). Journal of Experimental Biology, 214(4), 521–529.",
+          note: "Comparative research on a related species. It describes seeds lodging in crevices and drilling into the ground." }
+      ],
+      limits: [
+        "The coiling awn and its one-way hairs are documented in Erodium gruinum. The best direct observations of burial come from a related species, Erodium cicutarium.",
+        "Not every seed buries itself. It depends on loose or cracked soil, an uneven surface and repeated changes in humidity.",
+        "The hairs resist backward movement. They do not make progress irreversible.",
+        "The movement comes from the awn’s material responding to moisture, not from living metabolism.",
+        "The searching, drilling and anchoring drawings are a simplified concept, not a measured sequence."
+      ],
+      examplesTitle: "Where progress can build in a business",
+      examples: [
+        "Customer conversations that build reusable knowledge.",
+        "Project delivery that produces reusable tools and templates.",
+        "Experiments that contribute to a growing evidence base.",
+        "Community interactions that strengthen relationships.",
+        "Repeated workflows that gradually develop organizational capability."
+      ],
+      examplesNote: "The principle is not simply automation. It is about using what already happens around you and keeping the value each cycle generates."
+    },
+    { id: "06", status: "forthcoming", category: "build-reserves", name: "Bumblebee queen", functionWord: "Establishing" },
+    { id: "07", status: "forthcoming", category: "build-reserves", name: "Clark’s nutcracker", functionWord: "Buffering" }
   ]
 };

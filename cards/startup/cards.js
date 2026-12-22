@@ -8,9 +8,9 @@ window.STARTUP_DISCOVERY = {
     reflective: { label: "Reflective translation", text: "Uses observations or stories from nature as prompts for reflection without claiming a direct functional mechanism." }
   },
   categories: [
-    { id: "find-support", title: "Find Support" },
-    { id: "test-small", title: "Test Small" },
-    { id: "build-reserves", title: "Build Reserves" }
+    { id: "find-support", letter: "A", title: "Find Support", color: "#2546C7", ink: "#fff" },
+    { id: "test-small", letter: "B", title: "Test Small", color: "#FF5048", ink: "#191822" },
+    { id: "build-reserves", letter: "C", title: "Build Reserves", color: "#C4ED35", ink: "#191822" }
   ],
   cards: [
     {
@@ -174,7 +174,7 @@ window.STARTUP_DISCOVERY = {
     },
     {
       id: "06", slug: "common-eastern-bumblebee", status: "published", category: "build-reserves", translation: "functional",
-      name: "Common eastern bumblebee", scientificName: "Bombus impatiens", functionWord: "Establishing",
+      name: "Common eastern bumblebee", shortLines: ["Bumblebee queen"], scientificName: "Bombus impatiens", functionWord: "Establishing",
       art: { front: "art/common-eastern-bumblebee-front.jpg", back: "art/common-eastern-bumblebee-back.jpg",
         frontAlt: "Risograph illustration of a lone bumblebee queen tending irregular wax brood cells and storage pots in a sheltered nest.",
         backAlt: "Risograph illustration of a bumblebee queen with two smaller workers on their nest." },
@@ -220,6 +220,53 @@ window.STARTUP_DISCOVERY = {
       ],
       examplesNote: "More capacity does not have to mean hiring employees or growing into a large organization. The aim is to expand your agency and make more space for meaningful work."
     },
-    { id: "07", status: "forthcoming", category: "build-reserves", name: "Clark’s nutcracker", functionWord: "Buffering" }
+    {
+      id: "07", slug: "clarks-nutcracker", status: "published", category: "build-reserves", translation: "functional",
+      name: "Clark’s nutcracker", scientificName: "Nucifraga columbiana", functionWord: "Buffering",
+      art: { front: "art/clarks-nutcracker-front.jpg", back: "art/clarks-nutcracker-back.jpg",
+        frontAlt: "Risograph illustration of a gray Clark’s nutcracker with black and white wings, holding a pine seed in its long bill beside whitebark pine cones, with snowy mountains behind.",
+        backAlt: "Risograph illustration of a Clark’s nutcracker holding a pine seed." },
+      /* Optional: one captioned picture shown under the science text. */
+      diagram: { title: "Distributed reserves across the landscape", image: "art/clarks-nutcracker-landscape.jpg",
+        alt: "Three small groups of pine seeds, spaced apart in the ground among rocks, shrubs and trees below snowy mountains.",
+        note: "A concept drawing, not a map of real caches." },
+      front: "In late summer and autumn, Clark’s nutcrackers harvest thousands of pine seeds. Rather than keeping them in one place, they bury small groups of seeds throughout the landscape, returning to retrieve them long after the harvest has ended.",
+      question: "How does a bird make a brief period of abundance last for months?",
+      headline: "Make abundance last beyond its season.",
+      science: "One field study estimated that a nutcracker could store 35,000 whitebark pine seeds across approximately 9,500 caches in a season. Using spatial memory and environmental landmarks, the bird retrieves stored food months later, when fresh seeds are less available.",
+      principle: "Accumulate resources during abundance, distribute reserves, and maintain reliable ways to access them when needed.",
+      ask: "What could you set aside today to sustain you through a leaner season?",
+      explore: "Identify a resource you currently have in abundance. Explore how you could preserve, distribute, and organize some of it for future use.",
+      references: [
+        { short: "Tomback", source: "Journal of Animal Ecology 1982", url: "https://doi.org/10.2307/3976", onCard: true,
+          full: "Tomback, D. F. (1982). Dispersal of whitebark pine seeds by Clark’s nutcracker: a mutualism hypothesis. Journal of Animal Ecology, 51(2), 451–467.",
+          note: "Source of the seasonal estimates (pp. 457–459, Table 3) and an average of 3.7 seeds per cache." },
+        { short: "Kamil & Jones", source: "Nature 1997", url: "https://doi.org/10.1038/36840", onCard: true,
+          full: "Kamil, A. C., & Jones, J. E. (1997). The seed-storing corvid Clark’s nutcracker learns geometric relationships among landmarks. Nature, 390, 276–279.",
+          note: "Birds learned to find the point halfway between two landmarks." },
+        { short: "Lorenz et al.", source: "The Auk 2011", url: "https://doi.org/10.1525/auk.2011.10101", onCard: true,
+          full: "Lorenz, T. J., Sullivan, K. A., Bakian, A. V., & Aubry, C. A. (2011). Cache-site selection in Clark’s Nutcracker (Nucifraga columbiana). The Auk, 128(2), 237–247.",
+          note: "Tracked where birds place caches across the landscape." },
+        { url: "https://doi.org/10.1016/S0003-3472(05)80302-1",
+          full: "Balda, R. P., & Kamil, A. C. (1992). Long-term spatial memory in Clark’s nutcracker, Nucifraga columbiana. Animal Behaviour, 44(4), 761–769.",
+          note: "Tested memory for caches after 11 to 285 days in captivity." }
+      ],
+      limits: [
+        "The 35,000 seeds and 9,500 caches are estimates from one field study, scaled up from observed harvesting. They are not counts, and they are not typical of every bird or year.",
+        "Not every cache is buried. In another study, birds caching at high elevations placed most seeds above ground.",
+        "Not every seed is recovered. Some are lost, eaten by other animals or left to grow into new trees.",
+        "Spreading caches out is observed. That it reduces losses in any one place is an inference, and it does not remove loss.",
+        "Memory was tested in captivity. Birds still found caches after 285 days, but made more errors.",
+        "Caching takes time, energy and memory. The bird is not calculating risk or predicting hardship."
+      ],
+      examplesTitle: "Reserves a business can build",
+      examples: [
+        "Preserve some of what you have while it is available, such as savings, materials or completed content.",
+        "Avoid depending on a single storage place or source, for example by keeping backups.",
+        "Keep it organized so you can find it: documented lessons, reusable design assets and shared tools.",
+        "Keep up professional relationships and intellectual property as reserves too."
+      ],
+      examplesNote: "This is not a target for how much to save, or a reason to accumulate without limit."
+    }
   ]
 };

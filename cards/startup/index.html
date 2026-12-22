@@ -21,38 +21,49 @@ html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;background:linear-gradient(#DDF1F4 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#DDF1F4 1px,transparent 1px) 0 0/24px 24px,#F7FCFD;color:var(--deep);font:500 17px/1.6 var(--sans)}
 a{color:inherit}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ultramarine);outline-offset:3px;border-radius:4px}
-.bar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;max-width:1000px;margin:0 auto;padding:16px 20px 12px;border-bottom:1px solid #2E787A;font:500 12px var(--mono);letter-spacing:.04em;color:#2E787A}
+.bar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;max-width:1200px;margin:0 auto;padding:16px 20px 12px;border-bottom:1px solid #2E787A;font:500 12px var(--mono);letter-spacing:.04em;color:#2E787A}
 .logo{font:600 12px/1.15 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--deep);text-decoration:none}.logo b{display:block;font-weight:500;letter-spacing:.2em}
-.hero{max-width:720px;margin:0 auto;padding:52px 20px 0;text-align:center}
+.hero{max-width:1200px;margin:0 auto;padding:44px 28px 0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
+.hero p{max-width:560px}
 .eyebrow{font:600 13px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#00707A;margin:0 0 14px}
 h1{font:700 clamp(34px,7vw,54px)/1.06 var(--serif);margin:0 0 16px;text-wrap:balance}
 .sub{font:italic 500 clamp(21px,3.6vw,26px)/1.3 var(--serif);color:var(--coral-text);margin:0 0 10px;text-wrap:balance}
-.origin{max-width:640px;margin:26px auto 0;padding:0 20px}
-.origin p{margin:0 0 16px}
 .strong{font:700 clamp(21px,3.4vw,25px)/1.3 var(--serif)}
 .pill{display:inline-block;font:600 13px/1.3 var(--sans);padding:5px 12px;border-radius:999px}
 .functional{background:#DCEFE1;color:#075B42}.reflective{background:#E2EBFB;color:#2546C7}
-.frame{max-width:860px;margin:44px auto 0;padding:0 20px;text-align:center}
+.frame{max-width:1200px;margin:44px auto 0;padding:0 28px}
 .h{font:700 clamp(27px,4.6vw,36px)/1.1 var(--serif);margin:0 0 10px}
-.frame>p{max-width:560px;margin:0 auto}
-.venn{display:block;width:100%;max-width:500px;height:auto;margin:22px auto 8px}
+.venn{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.venn g.c{cursor:pointer;transition:opacity .2s}.venn.filtered g.c{opacity:.3}.venn.filtered g.c.on{opacity:1}
 .venn circle{mix-blend-mode:multiply}
 .venn text{text-anchor:middle;fill:var(--deep);font:700 21px var(--serif)}
 .venn .o{font:500 14.5px var(--sans)}
 .venn .core{font:700 15.5px/1 var(--sans)}
-.kinds{display:grid;grid-template-columns:1fr 1fr;gap:24px;text-align:left;max-width:720px;margin:20px auto 0;font-size:15px;line-height:1.55;border-top:1px solid var(--rule);padding-top:20px}
-.kinds dt{margin:0 0 8px}.kinds dd{margin:0}
-.group{scroll-margin-top:16px;padding:64px 16px 0}
-.group>.h{text-align:center;margin-bottom:28px}
-.deck{display:flex;flex-direction:column;align-items:center;gap:56px}
-.slot{width:min(430px,100%);scroll-margin-top:20px;display:flex;flex-direction:column;align-items:center;gap:16px}
-/* Both faces share one grid cell, so a card grows with its longest side and text never shrinks to fit. */
-.pair{display:grid;width:100%;perspective:1800px;cursor:pointer}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+.panel{background:#ffffffc9;border:1px solid #CFE3E5;border-radius:16px;padding:20px 22px;font-size:15px;line-height:1.55}
+.panel p{margin:0 0 14px}.panel p:last-child{margin:0}.panel .pill{margin:0 0 10px}
+.roster{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.roster a{display:block;border-radius:50%;border:3px solid var(--ring);transition:transform .2s}.roster a:hover{transform:translateY(-3px)}
+.roster img{display:block;width:50px;height:50px;border-radius:50%;object-fit:cover}
+.hint{max-width:1200px;margin:32px auto 0;padding:0 28px;font-weight:600}
+.show{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:1200px;margin:14px auto 0;padding:0 28px}
+.show button{display:inline-flex;align-items:center;gap:9px;font:600 14px var(--sans);color:var(--deep);background:#fff;border:1.5px solid var(--deep);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.show button[aria-pressed=true]{background:var(--deep);color:#fff}.show i{width:12px;height:12px;border-radius:50%;background:var(--dot);border:1px solid var(--deep)}
+.group{max-width:1200px;margin:52px auto 0;padding:0 28px;scroll-margin-top:16px}.group[hidden]{display:none}
+.rule{display:flex;align-items:center;gap:16px;margin:0 0 20px;font:500 13px/1.4 var(--mono);color:#00707A;text-align:center}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:var(--rule)}
+.ghead{display:flex;align-items:center;gap:16px;margin:0 0 26px}.ghead .h{margin:0}
+.badge{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--deep);font:700 21px/1 var(--serif)}
+/* Cards sit side by side within each circle's section */
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:48px 28px;align-items:start}
+.slot{scroll-margin-top:20px;display:flex;flex-direction:column;align-items:center;gap:16px}
+/* The pair takes the height of the side that is showing. Text never shrinks to fit. */
+.pair{position:relative;width:100%;perspective:1800px;cursor:pointer}
 .card.front{gap:12px}.front .verb{margin-bottom:-2px}.front .sci{margin-top:-6px}
-.card{grid-area:1/1;display:flex;flex-direction:column;min-height:calc(min(430px,100vw - 32px)*1.5);background:var(--paper);border-radius:22px;box-shadow:0 1px 0 #d4ccb8,0 16px 30px -18px #12393A99;padding:24px 26px 20px;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .7s cubic-bezier(.3,.7,.2,1),visibility 0s .35s}
-.card.back{transform:rotateY(180deg);visibility:hidden}
-.flipped .front{transform:rotateY(-180deg);visibility:hidden}
-.flipped .back{transform:none;visibility:visible}
+.card{display:flex;flex-direction:column;min-height:var(--fh,0);background:var(--paper);border-radius:22px;box-shadow:0 1px 0 #d4ccb8,0 16px 30px -18px #12393A99;padding:24px 26px 20px;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .7s cubic-bezier(.3,.7,.2,1),visibility 0s .35s}
+.card.back{transform:rotateY(180deg);visibility:hidden;position:absolute;top:0;left:0;right:0}
+.flipped .front{transform:rotateY(-180deg);visibility:hidden;position:absolute;top:0;left:0;right:0}
+.flipped .back{transform:none;visibility:visible;position:relative}
 .top,.foot{display:flex;justify-content:space-between;gap:10px;font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .top{border-bottom:1px solid var(--rule);padding-bottom:12px}
 .top b,.foot b,.foot button{flex:none;color:var(--coral-text);font-weight:700;white-space:nowrap}
@@ -60,7 +71,7 @@ h1{font:700 clamp(34px,7vw,54px)/1.06 var(--serif);margin:0 0 16px;text-wrap:bal
 .foot button{font:inherit;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:none;border:0;padding:12px 0 12px 12px;margin:-12px 0;cursor:pointer}
 .art{display:block;width:100%;height:auto;max-height:270px;object-fit:cover;object-position:50% 30%;border-radius:12px;margin:16px 0 0}
 /* Spare height on a front is shared out between its parts */
-.front .verb{margin-top:auto}.front .txt{font-size:18.5px;margin:0 0 auto}.front .name{font-size:44px}
+.front .verb{margin-top:auto}.front .txt{font-size:17px;margin:0 0 auto}.front .name{font-size:36px}
 .verb{align-self:center;background:var(--chartreuse);border-radius:999px;font:700 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:9px 16px 9px 18px;margin:0 0 10px}
 .name{font:700 38px/1.05 var(--serif);text-align:center;margin:0}
 .sci{display:flex;align-items:center;gap:12px;font:italic 400 18px/1.3 var(--serif);text-align:center;margin:6px 0 auto}
@@ -68,7 +79,7 @@ h1{font:700 clamp(34px,7vw,54px)/1.06 var(--serif);margin:0 0 16px;text-wrap:bal
 :where(.card p){margin:0}
 .txt{font:500 16.5px/1.5 var(--sans);color:#1c2f2f}
 .q{font:italic 500 26px/1.16 var(--serif);color:var(--coral-text);text-wrap:balance}
-.front .q{font-size:32px;margin:0 0 auto}
+.front .q{font-size:27px;margin:0 0 auto}
 .front>*{flex:none}
 .head{display:grid;grid-template-columns:1fr 36%;gap:14px;align-items:start;margin:16px 0 14px}
 .head img{display:block;width:100%;height:auto;border-radius:10px}
@@ -90,6 +101,9 @@ h1{font:700 clamp(34px,7vw,54px)/1.06 var(--serif);margin:0 0 16px;text-wrap:bal
 .stages li{position:relative}.stages img{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 6px}
 .stages b{display:block;width:fit-content;margin:0 auto 5px;padding:4px 10px;border-radius:999px;background:#F3D3EC}
 .stages li+li::before{content:"→";position:absolute;left:-30px;top:52px;font:700 26px/1 var(--sans);color:var(--coral-text)}
+/* Optional captioned picture (card.diagram) */
+.dia{margin:14px 0 0}.dia b{display:block;font:700 14px/1.3 var(--sans);color:var(--coral-text);text-align:center;margin:0 0 8px}
+.dia img{display:block;width:100%;height:auto;border-radius:10px}.dia figcaption{font:italic 500 14px/1.35 var(--serif);text-align:center;margin-top:6px}
 .pr{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px}
 .pr h4{display:inline-block;background:var(--chartreuse);border-radius:999px;font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;padding:8px 14px}
 .pr p{font:700 16.5px/1.4 var(--sans)}
@@ -105,17 +119,17 @@ h1{font:700 clamp(34px,7vw,54px)/1.06 var(--serif);margin:0 0 16px;text-wrap:bal
 .notes summary{cursor:pointer;font-weight:600;padding:12px 2px}
 .notes h4{font:700 15px var(--sans);margin:12px 0 6px}
 .notes ul{margin:0 0 14px;padding-left:20px}.notes li{margin:0 0 8px;overflow-wrap:anywhere}
-.soon{max-width:430px;margin:0 auto;text-align:center;font:italic 500 21px/1.4 var(--serif);color:var(--soft)}
-.deck+.soon{margin-top:44px}
-.close{max-width:620px;margin:0 auto;padding:76px 20px 70px}
-.close .h{text-align:center;margin-bottom:18px}
-.recap{list-style:none;margin:0 0 28px;padding:0}
+.soon{font:italic 500 21px/1.4 var(--serif);color:var(--soft)}
+.close{max-width:1200px;margin:0 auto;padding:72px 28px 70px}
+.close .h{margin-bottom:18px}
+.recap{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}
 .recap a{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--rule)}
 .recap img{width:92px;height:62px;object-fit:cover;border-radius:8px;display:block}
 .recap b{display:block;color:var(--deep);font:700 22px/1.2 var(--serif)}.recap span{font-size:15px;color:var(--soft)}
 .recap a:hover b{text-decoration:underline}
 .fine{font-size:14px;line-height:1.55;color:var(--soft);margin:0}
-@media (max-width:480px){.card{padding:20px 20px 16px}.kinds{grid-template-columns:1fr;gap:18px}.front .name{font-size:36px}.front .txt{font-size:17px}.front .q{font-size:27px}.venn text{font-size:22px}.venn .o{font-size:16.5px}.venn .core{font-size:18px}.top,.foot{letter-spacing:.06em;font-size:11.5px}.foot button{letter-spacing:.04em}.answer{font-size:25px}}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:26px;padding-top:32px}.panels{grid-template-columns:1fr}}
+@media (max-width:480px){.hero,.frame,.hint,.show,.group,.close{padding-left:16px;padding-right:16px}.card{padding:20px 20px 16px}.venn text{font-size:22px}.venn .o{font-size:16.5px}.venn .core{font-size:18px}.top,.foot{letter-spacing:.06em;font-size:11.5px}.foot button{letter-spacing:.04em}.answer{font-size:25px}}
 @media (max-width:360px){.anat{grid-template-columns:1fr}.anat>div{max-width:230px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 @media print{body{background:none}.turn,.foot button{display:none}.pair{display:block}.card,.card.back{transform:none;visibility:visible;box-shadow:none;break-inside:avoid;margin-bottom:20px}}
@@ -124,30 +138,32 @@ h1{font:700 clamp(34px,7vw,54px)/1.06 var(--serif);margin:0 0 16px;text-wrap:bal
 <body>
 <div class="bar"><a class="logo" href="/">Nexus<b>Lab Space</b></a><span>Questions for Nature</span></div>
 <header class="hero">
-  <p class="eyebrow">Questions for Nature<br>Discovery Edition</p>
-  <h1>The Startup Ecosystem</h1>
-  <p class="sub">What can living systems teach us about becoming self-sustaining?</p>
-</header>
-<section class="origin" aria-label="Origin story">
-  <p>This collection was inspired by the story of <a href="https://www.9news.com/article/life/animals/baby-bird-rescued-tortilla-amarillo-texas/285-5bba1fd9-43bf-4a35-885d-6ed8d6b27a23" target="_blank" rel="noopener">Taquito, a Mississippi kite chick</a> rescued in Amarillo, Texas, in July 2024. A family used a warmed tortilla to provide temporary warmth to the vulnerable chick.</p>
-  <p><span class="pill reflective">Reflective inspiration</span> The tortilla is a story of human care, not an evolved biological mechanism.</p>
-  <p>The story invites us to explore the conditions that allow something new to grow, develop capacity, and sustain itself.</p>
-  <p class="strong">Becoming self-sustaining does not mean becoming self-sufficient. Living systems remain interconnected throughout their lives.</p>
-</section>
-<section class="frame">
-  <h2 class="h">Three complementary activities</h2>
-  <p>They aren’t stages. They can happen in any order, and often at the same time.</p>
-  <svg class="venn" viewBox="0 0 500 460" role="img" aria-labelledby="vt vd"><title id="vt">Three overlapping circles: Find Support, Test Small and Build Reserves</title><desc id="vd"></desc>
-    <circle cx="172" cy="162" r="142" fill="#F187D4" fill-opacity=".5" stroke="#12393A"/><circle cx="328" cy="162" r="142" fill="#C4ED35" fill-opacity=".6" stroke="#12393A"/><circle cx="250" cy="298" r="142" fill="#FFD52E" fill-opacity=".55" stroke="#12393A"/>
-    <g id="vl"></g>
-    <text class="core" x="250" y="183">A startup</text><text class="core" x="250" y="203">that can</text><text class="core" x="250" y="223">sustain</text><text class="core" x="250" y="243">itself</text>
+  <div>
+    <p class="eyebrow">Questions for Nature<br>Discovery Edition</p>
+    <h1>The Startup Ecosystem</h1>
+    <p class="sub">What can living systems teach us about becoming self-sustaining?</p>
+    <p class="strong">Becoming self-sustaining does not mean becoming self-sufficient. Living systems remain interconnected throughout their lives.</p>
+    <ul class="roster" id="roster" aria-label="Go to a card"></ul>
+  </div>
+  <svg class="venn" id="venn" viewBox="22 12 456 436" role="img" aria-labelledby="vt vd"><title id="vt">Three overlapping circles: Find Support, Test Small and Build Reserves</title><desc id="vd"></desc>
+    <g class="c" data-f="find-support"><circle cx="172" cy="162" r="142" fill="#2546C7" fill-opacity=".17" stroke="#2546C7" stroke-width="2.5"/></g><g class="c" data-f="test-small"><circle cx="328" cy="162" r="142" fill="#FF5048" fill-opacity=".17" stroke="#FF5048" stroke-width="2.5"/></g><g class="c" data-f="build-reserves"><circle cx="250" cy="298" r="142" fill="#C4ED35" fill-opacity=".32" stroke="#7C9A12" stroke-width="2.5"/></g>
+    <g id="vl" pointer-events="none"></g>
+    <g pointer-events="none"><text class="core" x="250" y="183">A startup</text><text class="core" x="250" y="203">that can</text><text class="core" x="250" y="223">sustain</text><text class="core" x="250" y="243">itself</text></g>
   </svg>
-  <dl class="kinds" id="kinds"></dl>
+</header>
+<section class="frame" aria-label="About this collection">
+  <div class="panels" id="panels">
+    <div class="panel"><span class="pill reflective">Reflective inspiration</span>
+      <p>This collection was inspired by the story of <a href="https://www.9news.com/article/life/animals/baby-bird-rescued-tortilla-amarillo-texas/285-5bba1fd9-43bf-4a35-885d-6ed8d6b27a23" target="_blank" rel="noopener">Taquito, a Mississippi kite chick</a> rescued in Amarillo, Texas, in July 2024. A family used a warmed tortilla to provide temporary warmth to the vulnerable chick.</p>
+      <p>The tortilla is a story of human care, not an evolved biological mechanism. It invites us to explore the conditions that allow something new to grow, develop capacity, and sustain itself.</p></div>
+  </div>
 </section>
+<p class="hint">The three circles complement each other. They aren’t stages, so start anywhere. Select a card to turn it over.</p>
+<nav class="show" id="show" aria-label="Show cards by circle"></nav>
 <main id="groups"></main>
 <section class="close"><h2 class="h">What connects these cards</h2><ol class="recap" id="recap"></ol>
   <p class="fine">Each card links to its research. The design principles and questions are interpretations, following the biomimicry practice of abstracting strategies from living systems.</p></section>
-<script src="cards.js?v=4"></script>
+<script src="cards.js?v=5"></script>
 <script>
 {
 const D=window.STARTUP_DISCOVERY,$=id=>document.getElementById(id);
@@ -159,10 +175,14 @@ const sci=(s,c)=>e(s).replace(e(c.scientificName),`<i>${e(c.scientificName)}</i>
 const pos=[[116,118],[384,118],[250,352]];
 $('vl').innerHTML=D.categories.map((g,i)=>{const L=D.cards.filter(c=>c.category===g.id).flatMap(c=>c.shortLines||[c.name]),x=pos[i][0],y=pos[i][1]-Math.max(0,L.length-2)*10;return `<text x="${x}" y="${y}">${e(g.title)}</text>`+L.map((n,k)=>`<text class="o" x="${x-(i===0?4:i===1?-4:0)}" y="${y+25+k*20}">${e(n)}</text>`).join('')}).join('');
 $('vd').textContent=D.categories.map(g=>g.title+': '+D.cards.filter(c=>c.category===g.id).map(c=>c.name).join(', ')).join('. ')+'. Shared center: a startup that can sustain itself.';
-$('kinds').innerHTML=Object.entries(D.translations).map(([k,t])=>`<div><dt><span class="pill ${k}">${e(t.label)}</span></dt><dd>${e(t.text)}</dd></div>`).join('');
+$('panels').insertAdjacentHTML('beforeend',`<div class="panel">${Object.entries(D.translations).map(([k,t])=>`<span class="pill ${k}">${e(t.label)}</span><p>${e(t.text)}</p>`).join('')}</div>`);
+const cat=Object.fromEntries(D.categories.map(g=>[g.id,g]));
+$('roster').innerHTML=live.map(c=>`<li><a href="#card-${c.id}" style="--ring:${cat[c.category].color}"><img src="${c.art.front}" alt="${e(c.name)}"></a></li>`).join('');
+$('show').innerHTML=[{id:'all',title:'All cards'},...D.categories].map(g=>`<button type="button" data-f="${g.id}" aria-pressed="${g.id==='all'}">${g.color?`<i style="--dot:${g.color}"></i>`:''}${e(g.title)}</button>`).join('');
 const anatomy=f=>`<div class="anat"><div><img src="${f.image}" alt="${e(f.alt)}">${f.labels.map((l,i)=>`<i class="dot" aria-hidden="true" style="left:${l.x}%;top:${l.y}%">${i+1}</i>`).join('')}</div><ol>${f.labels.map((l,i)=>`<li><i class="dot" aria-hidden="true">${i+1}</i><span><b>${e(l.name)}</b>${e(l.text)}</span></li>`).join('')}</ol></div>`;
 const steps=f=>`<ol class="steps">${f.steps.map(t=>`<li><img src="${t.image}" alt="${e(t.alt)}">${e(t.name)}</li>`).join('')}</ol>`;
 const stages=f=>`<div class="stages"><h4>${e(f.title)}</h4><ol>${f.items.map(t=>`<li><img src="${t.image}" alt="${e(t.alt)}"><b>${e(t.name)}</b>${e(t.text)}</li>`).join('')}</ol></div>`;
+const dia=f=>`<figure class="dia"><b>${e(f.title)}</b><img src="${f.image}" alt="${e(f.alt)}"><figcaption>${e(f.note)}</figcaption></figure>`;
 const card=c=>`<div class="slot" id="card-${c.id}"><section class="pair" aria-label="${e(c.name)} card">
 <article class="card front"><div class="top"><span>Questions for Nature</span><b>${c.id} / A</b></div>
 <img class="art" src="${c.art.front}" alt="${e(c.art.frontAlt)}">
@@ -171,7 +191,7 @@ const card=c=>`<div class="slot" id="card-${c.id}"><section class="pair" aria-la
 <div class="foot"><span>Nexus Lab Space / Startup Discovery</span><button type="button" data-flip aria-label="Turn over the ${e(c.name)} card">Turn over ›</button></div></article>
 <article class="card back"><div class="top"><span>Questions for Nature</span><b>${c.id} / B</b></div>
 <div class="head${c.figure?' solo':''}"><div><p class="nm">${e(c.name)}</p><h3 class="answer">${e(c.headline)}</h3></div>${c.figure?'':`<img src="${c.art.back}" alt="${e(c.art.backAlt)}">`}</div>
-${c.figure?anatomy(c.figure):''}<p class="txt">${e(c.science)}</p>${c.figure?steps(c.figure):''}${c.stages?stages(c.stages):''}<div class="pr"><h4>Design principle</h4><p>${e(c.principle)}</p></div>
+${c.figure?anatomy(c.figure):''}<p class="txt">${e(c.science)}</p>${c.figure?steps(c.figure):''}${c.stages?stages(c.stages):''}${c.diagram?dia(c.diagram):''}<div class="pr"><h4>Design principle</h4><p>${e(c.principle)}</p></div>
 <p class="q">${e(c.ask)}</p><p class="txt act">${e(c.explore)}</p>
 <div class="foot refs"><b>Research</b><div>${c.references.filter(r=>r.onCard).map(r=>link(r.url,`${e(r.short)} · <i>${e(r.source)}</i>`)).join('')}</div></div></article></section>
 <button type="button" class="turn" data-flip data-main aria-pressed="false" aria-label="Turn over the ${e(c.name)} card">Turn over ↻</button>
@@ -180,7 +200,7 @@ ${c.figure?anatomy(c.figure):''}<p class="txt">${e(c.science)}</p>${c.figure?ste
 <h4>References</h4><ul>${c.references.map(r=>`<li>${sci(r.full,c)} ${link(r.url,e(r.url.replace('https://','')))}${r.note?` ${sci(r.note,c)}`:''}${r.extra?` ${link(r.extra.url,e(r.extra.label))}`:''}</li>`).join('')}</ul>
 <h4>What the research does and doesn’t show</h4><ul>${c.limits.map(l=>`<li>${sci(l,c)}</li>`).join('')}</ul>${c.examples?`<h4>${e(c.examplesTitle)}</h4><ul>${c.examples.map(l=>`<li>${e(l)}</li>`).join('')}</ul><p>${e(c.examplesNote)}</p>`:''}</details></div>`;
 $('groups').innerHTML=D.categories.map(g=>{const all=D.cards.filter(c=>c.category===g.id),on=all.filter(c=>c.status==='published'),soon=all.filter(c=>c.status!=='published');
- return `<section class="group" id="${g.id}"><h2 class="h">${e(g.title)}</h2>${on.length?`<div class="deck">${on.map(card).join('')}</div>`:''}${soon.length?`<p class="soon">Forthcoming: ${soon.map(c=>e(c.name)).join(' and ')}</p>`:''}</section>`}).join('');
+ return `<section class="group" id="${g.id}"><p class="rule">${all.map(c=>e(c.functionWord)).join(' · ')}</p><div class="ghead"><span class="badge" aria-hidden="true" style="background:${g.color};color:${g.ink}">${g.letter}</span><h2 class="h">${e(g.title)}</h2></div>${on.length?`<div class="deck">${on.map(card).join('')}</div>`:''}${soon.length?`<p class="soon">Forthcoming: ${soon.map(c=>e(c.name)).join(' and ')}</p>`:''}</section>`}).join('');
 $('recap').innerHTML=live.map(c=>`<li><a href="#card-${c.id}"><img src="${c.art.front}" alt=""><span><b>${e(c.headline)}</b>${e(c.name)}</span></a></li>`).join('');
 document.querySelectorAll('.slot').forEach(s=>{
  const p=s.querySelector('.pair'),[f,k]=p.querySelectorAll('.card'),m=s.querySelector('[data-main]'),n=s.querySelector('.name').textContent;
@@ -190,6 +210,14 @@ document.querySelectorAll('.slot').forEach(s=>{
  p.addEventListener('click',ev=>{if(!ev.target.closest('a')&&!String(getSelection()))flip()});
  m.addEventListener('click',flip);sync();
 });
+// Show one circle's cards, from the buttons or the diagram
+const pick=f=>{document.querySelectorAll('.group').forEach(g=>g.hidden=f!=='all'&&g.id!==f);document.querySelectorAll('#show button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));$('venn').classList.toggle('filtered',f!=='all');document.querySelectorAll('.venn g.c').forEach(g=>g.classList.toggle('on',g.dataset.f===f));level()};
+$('show').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)pick(b.dataset.f)});
+document.querySelectorAll('.venn g.c').forEach(g=>g.addEventListener('click',()=>{pick(g.dataset.f);$('show').scrollIntoView()}));
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#card-"]');if(a){const g=document.querySelector(a.getAttribute('href')).closest('.group');if(g.hidden)pick('all')}});
+// Fronts in a section match the tallest one, so a row lines up
+function level(){document.querySelectorAll('.deck').forEach(d=>{d.style.setProperty('--fh','0px');if(getComputedStyle(d).gridTemplateColumns.split(' ').length<2)return;const h=Math.max(...[...d.querySelectorAll('.front')].map(f=>f.offsetHeight));if(h)d.style.setProperty('--fh',h+'px')})}
+level();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;level()}});addEventListener('load',level);if(document.fonts)document.fonts.ready.then(level);
 if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
 }
 </script>

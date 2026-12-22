@@ -230,7 +230,7 @@ window.STARTUP_DISCOVERY = {
       diagram: { title: "Distributed reserves across the landscape", image: "art/clarks-nutcracker-landscape.jpg",
         alt: "Three small groups of pine seeds, spaced apart in the ground among rocks, shrubs and trees below snowy mountains.",
         note: "A concept drawing, not a map of real caches." },
-      front: "In late summer and autumn, Clark’s nutcrackers harvest thousands of pine seeds. Rather than keeping them in one place, they bury small groups of seeds throughout the landscape, returning to retrieve them long after the harvest has ended.",
+      front: "In late summer and autumn, Clark’s nutcrackers harvest thousands of pine seeds. Rather than keeping them in one place, they store small groups of seeds throughout the landscape, returning to retrieve them long after the harvest has ended.",
       question: "How does a bird make a brief period of abundance last for months?",
       headline: "Make abundance last beyond its season.",
       science: "One field study estimated that a nutcracker could store 35,000 whitebark pine seeds across approximately 9,500 caches in a season. Using spatial memory and environmental landmarks, the bird retrieves stored food months later, when fresh seeds are less available.",

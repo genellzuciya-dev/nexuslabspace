@@ -298,8 +298,8 @@
 .ww-card[hidden]{display:none}@keyframes wwCard{from{opacity:0;transform:translateY(-10px)}}
 .ww-card h3{margin:0;font-size:1.3rem;line-height:1.2}.ww-card p{margin:.45rem 0 0;font-size:.98rem;line-height:1.5}.ww-card .p{font-weight:700;color:#12393A}
 @media (min-width:1001px){.ww-oys{margin-top:-1.2rem}}
-.ww-card .a{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;margin-top:.85rem}.ww-card .more{font-weight:600;color:#12393A;text-underline-offset:3px;padding:.5rem 0}
-.ww-card .go{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:999px;background:#B8FF3C;border:1.5px solid #12161A;color:#12161A;font-weight:700;text-decoration:none}.ww-card .go:hover{background:#12161A;color:#fff}
+.ww-card .a{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin-top:.85rem}.ww-card .more{font-weight:600;font-size:.95rem;white-space:nowrap;color:#12393A;text-underline-offset:3px;padding:.5rem 0}
+.ww-card .go{display:inline-flex;align-items:center;min-height:44px;padding:0 .95rem;font-size:.95rem;white-space:nowrap;border-radius:999px;background:#B8FF3C;border:1.5px solid #12161A;color:#12161A;font-weight:700;text-decoration:none}.ww-card .go:hover{background:#12161A;color:#fff}
 @media (max-width:1000px){.ww-card{margin-top:1rem}}@media (max-width:620px){.ww-ask{margin-top:1.4rem!important}}
 @media (prefers-reduced-motion:reduce){.ww-card{animation:none}}
 </style>
@@ -487,9 +487,10 @@ function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.tex
 function oy(k){return oys.filter(function(o){return o.dataset.k===k})[0];}
 function details(k){[].forEach.call(document.querySelectorAll('.op-detail'),function(d){d.hidden=d.dataset.k!==k});var t=document.getElementById(k==='fractional'?'fractional':'op-'+k);if(t)setTimeout(function(){t.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})},60);}
 function place(){if(!now)return;var n=getComputedStyle(wrap).gridTemplateColumns.split(' ').length,i=oys.indexOf(now),last=oys[Math.min(oys.length-1,Math.floor(i/n)*n+n-1)];if(last.nextElementSibling!==card)last.after(card);}
-function pick(o){var same=now===o;now=same?null:o;oys.forEach(function(x){var on=x===now;x.setAttribute('aria-pressed',on);x.setAttribute('aria-expanded',on)});card.hidden=true;if(!now)return;
+function pick(o){var same=now===o,y0=o.getBoundingClientRect().top;now=same?null:o;oys.forEach(function(x){var on=x===now;x.setAttribute('aria-pressed',on);x.setAttribute('aria-expanded',on)});card.hidden=true;if(!now)return;
  var k=o.dataset.k,d=A[k],a=el('div','a'),g=el('a','go',d[3]+' \u2192'),m=el('a','more','See full details');g.href=d[4];if(/^http/.test(d[4])){g.target='_blank';g.rel='noopener'}m.href=k==='fractional'?'#fractional':'#op-'+k;m.addEventListener('click',function(e){e.preventDefault();details(k)});
  a.append(g,m);card.replaceChildren(el('h3','',d[0]),el('p','',d[1]),el('p','p',d[2]),a);place();card.hidden=false;
+ /* closing a card in a row above must not slide this oyster away */var dy=o.getBoundingClientRect().top-y0;if(Math.abs(dy)>1)scrollBy({top:dy,behavior:'instant'});
  var b=card.getBoundingClientRect().bottom-innerHeight+18;if(b>0)scrollBy({top:Math.min(b,Math.max(0,o.getBoundingClientRect().top-90)),behavior:rm?'auto':'smooth'});}
 oys.forEach(function(o){o.addEventListener('click',function(){pick(o)})});
 addEventListener('resize',place);

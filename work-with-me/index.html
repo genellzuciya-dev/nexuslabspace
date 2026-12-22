@@ -273,11 +273,11 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hw-wc"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="38"/></filter></svg>
 
 <style>/* oysters beside the chooser */
-.ww-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,350px);gap:clamp(1rem,3vw,3rem);align-items:center}
+.ww-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,350px);gap:clamp(1rem,3vw,3rem);align-items:start}
 .ww-top .ww-pick{margin:0;max-width:none}
 .ww-oys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem 1rem;position:relative;z-index:1}
 .ww-oys .op-oy{padding:.2rem;animation:wwFloat 7s ease-in-out infinite;animation-delay:var(--fd,0s)}
-.ww-oys .op-oy:nth-child(even){margin-top:2.6rem;margin-bottom:-2.6rem}
+.ww-oys .op-oy:nth-of-type(even){margin-top:2.6rem;margin-bottom:-2.6rem}
 .ww-oys .op-oy svg{width:100%;max-width:190px;margin:0}
 .ww-oys .op-name{font-size:10.5px!important;padding:.38rem .7rem!important;letter-spacing:.1em;text-align:center;line-height:1.3}
 .ww-oys .op-oy.ww-hot .op-name{background:#B8FF3C;color:#12161A;border-color:#B8FF3C}
@@ -286,16 +286,29 @@
 @keyframes wwFloat{0%,100%{translate:0 0;rotate:0deg}33%{translate:0 -8px;rotate:-1.2deg}66%{translate:0 4px;rotate:1deg}}
 @media (prefers-reduced-motion:reduce){.ww-oys .op-oy{animation:none}}
 .op-detail,#fractional{scroll-margin-top:110px}
-@media (max-width:1000px){.ww-top{grid-template-columns:1fr}.ww-oys{grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px;margin:1rem auto 0}.ww-oys .op-oy:nth-child(even){margin:0}.ww-oys .op-oy:nth-child(3n+2){margin-top:2rem}}
-@media (max-width:620px){.ww-oys{grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem .8rem;max-width:360px}.ww-oys .op-oy:nth-child(3n+2){margin-top:0}.ww-oys .op-oy:nth-child(even){margin-top:1.6rem}.ww-oys .op-name{font-size:9.5px!important;padding:.32rem .55rem!important;white-space:normal}}
+@media (max-width:1000px){.ww-top{grid-template-columns:1fr}.ww-oys{grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px;margin:1rem auto 0}.ww-oys .op-oy:nth-of-type(even){margin:0}.ww-oys .op-oy:nth-of-type(3n+2){margin-top:2rem}}
+@media (max-width:620px){.ww-oys{grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem .8rem;max-width:360px}.ww-oys .op-oy:nth-of-type(3n+2){margin-top:0}.ww-oys .op-oy:nth-of-type(even){margin-top:1.6rem}.ww-oys .op-name{font-size:9.5px!important;padding:.32rem .55rem!important;white-space:normal}}
 .ww-oys{padding-bottom:2.6rem}@media (max-width:620px){.ww-oys{row-gap:0;padding-bottom:1rem}.ww-oys .op-oy svg{margin:-22% 0 -6%}}.ww-oys .op-name{white-space:normal;max-width:100%}
+/* oysters answer "where do I start?": labels are the visitor's words, and the card opens in place */
+.ww-ask{margin:0 0 .6rem!important;text-align:center;font-size:clamp(1.25rem,1rem + .8vw,1.55rem)!important;line-height:1.25!important}.ww-ask span{display:block;font:500 1rem/1.5 Montserrat,sans-serif;letter-spacing:0;color:#2c3438}
+.ww-oys .op-oy .op-name{font:600 13.5px/1.35 Montserrat,sans-serif!important;letter-spacing:0;text-transform:none;border-radius:16px;padding:.5rem .8rem!important;max-width:170px;text-wrap:balance}
+.ww-oys .op-oy:focus-visible{outline:3px solid #2E787A;outline-offset:2px;border-radius:18px}
+.ww-oys .op-oy[aria-pressed="true"]{animation:none;z-index:2}
+.ww-card{grid-column:1/-1;background:#fffdf6;border:1.5px solid #12393A;border-radius:18px;box-shadow:6px 6px 0 #B8FF3C;padding:1.1rem 1.2rem 1.15rem;margin:3.3rem 6px 1rem 0;color:#12161A;animation:wwCard .45s .25s cubic-bezier(.2,.9,.3,1.1) both}
+.ww-card[hidden]{display:none}@keyframes wwCard{from{opacity:0;transform:translateY(-10px)}}
+.ww-card h3{margin:0;font-size:1.3rem;line-height:1.2}.ww-card p{margin:.45rem 0 0;font-size:.98rem;line-height:1.5}.ww-card .p{font-weight:700;color:#12393A}
+@media (min-width:1001px){.ww-oys{margin-top:-1.2rem}}
+.ww-card .a{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin-top:.85rem}.ww-card .more{font-weight:600;font-size:.95rem;white-space:nowrap;color:#12393A;text-underline-offset:3px;padding:.5rem 0}
+.ww-card .go{display:inline-flex;align-items:center;min-height:44px;padding:0 .95rem;font-size:.95rem;white-space:nowrap;border-radius:999px;background:#B8FF3C;border:1.5px solid #12161A;color:#12161A;font-weight:700;text-decoration:none}.ww-card .go:hover{background:#12161A;color:#fff}
+@media (max-width:1000px){.ww-card{margin-top:1rem}}@media (max-width:620px){.ww-ask{margin-top:1.4rem!important}}
+@media (prefers-reduced-motion:reduce){.ww-card{animation:none}}
 </style>
 <section class="hw-hero ab-paper ww-hero" aria-labelledby="ww-h">
   <span class="wc wc-teal"></span><span class="wc wc-coral"></span><span class="wc wc-lime"></span>
   <div class="wrap">
     <p class="crumb hc-crumb"><a href="../">Nexus Lab Space</a> &middot; Work with me</p>
     <h1 id="ww-h">Work with me.</h1>
-    <div class="ww-top"><div class="ww-pick"><p class="ww-pick-k">Find the right engagement</p><table><thead><tr><th scope="col">Engagement</th><th scope="col">What it is for</th><th scope="col">Price / access</th><th scope="col">How to start</th></tr></thead><tbody><tr><th scope="row"><a href="#open-space" data-op="talks">Talks &amp; Workshops</a></th><td>Create a learning experience</td><td>By inquiry</td><td><a class="ww-act" href="../contact/?topic=talks#inquiry">Inquire &rarr;</a></td></tr><tr><th scope="row"><a href="#fractional" data-op="fractional">Strategic Advisory &amp; Fractional Leadership</a></th><td>Bring me onto your team</td><td>Custom engagement</td><td><a class="ww-act" href="../contact/?topic=fractional#inquiry">Inquire &rarr;</a></td></tr><tr><th scope="row"><a href="#open-space" data-op="scope">Project Scoping Call</a></th><td>Develop a project with me</td><td>Complimentary</td><td><a class="ww-act ww-direct" href="https://calendly.com/genell/project-inquiry" target="_blank" rel="noopener">Book directly &rarr;</a></td></tr><tr><th scope="row"><a href="#open-space" data-op="strategy">1:1 Focus Session</a></th><td>Work through a specific question</td><td>$250</td><td><a class="ww-act ww-direct" href="https://calendly.com/genell/strategy-call" target="_blank" rel="noopener">Book directly &rarr;</a></td></tr><tr><th scope="row"><a href="#open-space" data-op="call">1:1 Superpositioning Session</a></th><td>Explore what your idea could become</td><td>$750</td><td><a class="ww-act ww-direct" href="https://calendly.com/genell/superpositioning-call" target="_blank" rel="noopener">Book directly &rarr;</a></td></tr><tr><th scope="row"><a href="#open-space" data-op="collab">Collaborator Hours</a></th><td>Explore a potential partnership</td><td>By invitation</td><td><a class="ww-act" href="../contact/?topic=collaboration#inquiry">Start a conversation &rarr;</a></td></tr></tbody></table><p class="ww-pick-note">Tap an engagement or an oyster to see its details. <span class="ww-direct-k">Book directly</span> means you can schedule on my calendar right away.</p></div><div class="ww-oys" role="group" aria-label="Engagements: tap an oyster to see its details"><button type="button" class="op-oy" style="--fd:-5.2s" data-k="talks" aria-pressed="false" aria-controls="op-talks">
+    <div class="ww-top"><div class="ww-pick"><p class="ww-pick-k">Find the right engagement</p><table><thead><tr><th scope="col">Engagement</th><th scope="col">What it is for</th><th scope="col">Price / access</th><th scope="col">How to start</th></tr></thead><tbody><tr><th scope="row"><a href="#open-space" data-op="talks">Talks &amp; Workshops</a></th><td>Create a learning experience</td><td>By inquiry</td><td><a class="ww-act" href="../contact/?topic=talks#inquiry">Inquire &rarr;</a></td></tr><tr><th scope="row"><a href="#fractional" data-op="fractional">Strategic Advisory &amp; Fractional Leadership</a></th><td>Bring me onto your team</td><td>Custom engagement</td><td><a class="ww-act" href="../contact/?topic=fractional#inquiry">Inquire &rarr;</a></td></tr><tr><th scope="row"><a href="#open-space" data-op="scope">Project Scoping Call</a></th><td>Develop a project with me</td><td>Complimentary</td><td><a class="ww-act ww-direct" href="https://calendly.com/genell/project-inquiry" target="_blank" rel="noopener">Book directly &rarr;</a></td></tr><tr><th scope="row"><a href="#open-space" data-op="strategy">1:1 Focus Session</a></th><td>Work through a specific question</td><td>$250</td><td><a class="ww-act ww-direct" href="https://calendly.com/genell/strategy-call" target="_blank" rel="noopener">Book directly &rarr;</a></td></tr><tr><th scope="row"><a href="#open-space" data-op="call">1:1 Superpositioning Session</a></th><td>Explore what your idea could become</td><td>$750</td><td><a class="ww-act ww-direct" href="https://calendly.com/genell/superpositioning-call" target="_blank" rel="noopener">Book directly &rarr;</a></td></tr><tr><th scope="row"><a href="#open-space" data-op="collab">Collaborator Hours</a></th><td>Explore a potential partnership</td><td>By invitation</td><td><a class="ww-act" href="../contact/?topic=collaboration#inquiry">Start a conversation &rarr;</a></td></tr></tbody></table><p class="ww-pick-note">Tap an engagement to see its details. <span class="ww-direct-k">Book directly</span> means you can schedule on my calendar right away.</p></div><div class="ww-side"><h2 class="ww-ask" id="ww-ask">Not sure where to start? <span>Open an oyster.</span></h2><div class="ww-oys" role="group" aria-labelledby="ww-ask"><button type="button" class="op-oy" style="--fd:-5.2s" data-k="talks" aria-pressed="false" aria-expanded="false" aria-controls="ww-card">
           <svg viewBox="30 20 290 270" aria-hidden="true"><use class="op-bot" href="#oyBotShape"/><g class="op-pearl"><circle class="oy-glow" cx="160.1" cy="227.7" r="40" fill="url(#pearlGlow)"/>
             <g class="oy-pearl">
               <circle cx="160.1" cy="227.7" r="20" fill="url(#pearlBase)"/>
@@ -303,8 +316,8 @@
               <circle cx="160.1" cy="227.7" r="20" fill="none" stroke="var(--accent)" stroke-width="1.1"/>
               <ellipse cx="153.1" cy="220.7" rx="5.5" ry="3.5" fill="#fff" opacity=".85"/>
             </g></g><g class="op-top"><use href="#oyTopShape"/></g><g class="op-t" aria-hidden="true"><path class="op-arc a0" d="M186.1 201.7 a30 30 0 0 1 0 52" transform="translate(160.1 227.7) scale(1.0) translate(-160.1 -227.7)"/><path class="op-arc a1" d="M186.1 201.7 a30 30 0 0 1 0 52" transform="translate(160.1 227.7) scale(1.35) translate(-160.1 -227.7)"/><path class="op-arc a2" d="M186.1 201.7 a30 30 0 0 1 0 52" transform="translate(160.1 227.7) scale(1.7) translate(-160.1 -227.7)"/><path class="op-arc a0" d="M134.1 201.7 a30 30 0 0 0 0 52" transform="translate(160.1 227.7) scale(1.0) translate(-160.1 -227.7)"/><path class="op-arc a1" d="M134.1 201.7 a30 30 0 0 0 0 52" transform="translate(160.1 227.7) scale(1.35) translate(-160.1 -227.7)"/><path class="op-arc a2" d="M134.1 201.7 a30 30 0 0 0 0 52" transform="translate(160.1 227.7) scale(1.7) translate(-160.1 -227.7)"/><g class="op-pop" style="--dx:-60px;--dl:0.0s"><g transform="translate(160.1 217.7) scale(1.7)"><path d="M0 -7 C5 -5 5 4 0 7 C-5 4 -5 -5 0 -7Z" fill="#4fae6e" stroke="#12161A" stroke-width=".6"/></g></g><g class="op-pop" style="--dx:-25px;--dl:-0.5s"><g transform="translate(160.1 217.7) scale(1.7)"><g><rect x="-9" y="-7" width="18" height="12" rx="4" fill="#fff" stroke="#2E787A" stroke-width="1.4"/><path d="M-3 5 l-2 5 5-5" fill="#fff" stroke="#2E787A" stroke-width="1.4"/><circle cx="-4" cy="-1" r="1.2" fill="#2E787A"/><circle cx="0" cy="-1" r="1.2" fill="#2E787A"/><circle cx="4" cy="-1" r="1.2" fill="#2E787A"/></g></g></g><g class="op-pop" style="--dx:10px;--dl:-1.0s"><g transform="translate(160.1 217.7) scale(1.7)"><g><g stroke="#E4532C" stroke-width="1.2" stroke-linecap="round"><path d="M0 -15v-3"/><path d="M8.5 -11.5l2 -2"/><path d="M-8.5 -11.5l-2 -2"/><path d="M11.5 -4h3"/><path d="M-11.5 -4h-3"/></g><path d="M0 -12.5a7.5 7.5 0 0 1 4.4 13.6c-1 .8-1.3 1.8-1.3 3H-3.1c0-1.2-.3-2.2-1.3-3A7.5 7.5 0 0 1 0 -12.5Z" fill="#FFE27A" stroke="#E4532C" stroke-width="1.3"/><path d="M-1.6 4.1v-4l1.6 -2 1.6 2v4" fill="none" stroke="#E4532C" stroke-width=".8"/><rect x="-3.4" y="4.1" width="6.8" height="5.6" rx="1" fill="#C9CED1" stroke="#5c6670" stroke-width="1"/><path d="M-3.4 6h6.8M-3.4 7.9h6.8" stroke="#5c6670" stroke-width=".8"/><path d="M-1.8 9.7h3.6l-.8 1.8h-2Z" fill="#5c6670"/></g></g></g><g class="op-pop" style="--dx:40px;--dl:-1.5s"><g transform="translate(160.1 217.7) scale(1.7)"><path d="M0 -7 C5 -5 5 4 0 7 C-5 4 -5 -5 0 -7Z" fill="#7fd400" stroke="#12161A" stroke-width=".6"/></g></g><g class="op-pop" style="--dx:70px;--dl:-2.0s"><g transform="translate(160.1 217.7) scale(1.7)"><g><rect x="-9" y="-7" width="18" height="12" rx="4" fill="#fff" stroke="#2E787A" stroke-width="1.4"/><path d="M-3 5 l-2 5 5-5" fill="#fff" stroke="#2E787A" stroke-width="1.4"/><circle cx="-4" cy="-1" r="1.2" fill="#2E787A"/><circle cx="0" cy="-1" r="1.2" fill="#2E787A"/><circle cx="4" cy="-1" r="1.2" fill="#2E787A"/></g></g></g><g class="op-pop" style="--dx:-90px;--dl:-2.5s"><g transform="translate(160.1 217.7) scale(1.7)"><g><g stroke="#E4532C" stroke-width="1.2" stroke-linecap="round"><path d="M0 -15v-3"/><path d="M8.5 -11.5l2 -2"/><path d="M-8.5 -11.5l-2 -2"/><path d="M11.5 -4h3"/><path d="M-11.5 -4h-3"/></g><path d="M0 -12.5a7.5 7.5 0 0 1 4.4 13.6c-1 .8-1.3 1.8-1.3 3H-3.1c0-1.2-.3-2.2-1.3-3A7.5 7.5 0 0 1 0 -12.5Z" fill="#FFE27A" stroke="#E4532C" stroke-width="1.3"/><path d="M-1.6 4.1v-4l1.6 -2 1.6 2v4" fill="none" stroke="#E4532C" stroke-width=".8"/><rect x="-3.4" y="4.1" width="6.8" height="5.6" rx="1" fill="#C9CED1" stroke="#5c6670" stroke-width="1"/><path d="M-3.4 6h6.8M-3.4 7.9h6.8" stroke="#5c6670" stroke-width=".8"/><path d="M-1.8 9.7h3.6l-.8 1.8h-2Z" fill="#5c6670"/></g></g></g><g class="op-confetti"><rect x="157.1" y="224.7" width="6" height="3" rx="1" fill="#B8FF3C" style="--cx:-70px;--cy:-80px;--r:200deg;--cd:0s"/><rect x="157.1" y="224.7" width="6" height="3" rx="1" fill="#FF8A6B" style="--cx:60px;--cy:-95px;--r:-160deg;--cd:-0.3s"/><rect x="157.1" y="224.7" width="6" height="3" rx="1" fill="#5FC9C0" style="--cx:-40px;--cy:-110px;--r:120deg;--cd:-0.6s"/><rect x="157.1" y="224.7" width="6" height="3" rx="1" fill="#B8FF3C" style="--cx:85px;--cy:-60px;--r:240deg;--cd:-0.9s"/><rect x="157.1" y="224.7" width="6" height="3" rx="1" fill="#FFC2A6" style="--cx:-95px;--cy:-40px;--r:-200deg;--cd:-1.2s"/><rect x="157.1" y="224.7" width="6" height="3" rx="1" fill="#2E787A" style="--cx:25px;--cy:-120px;--r:180deg;--cd:-1.5s"/></g></g></svg>
-          <span class="op-name">Talks &amp; workshops</span>
-        </button><button type="button" class="op-oy" style="--fd:-1.3s" data-k="fractional" aria-pressed="false" aria-controls="fractional">
+          <span class="op-name">My group wants to learn together</span>
+        </button><button type="button" class="op-oy" style="--fd:-1.3s" data-k="fractional" aria-pressed="false" aria-expanded="false" aria-controls="ww-card">
           <svg viewBox="30 20 290 270" aria-hidden="true"><use class="op-bot" href="#oyBotShape"/><g class="op-pearl"><circle class="oy-glow" cx="160.1" cy="227.7" r="40" fill="url(#pearlGlow)"/>
             <g class="oy-pearl">
               <circle cx="160.1" cy="227.7" r="20" fill="url(#pearlBase)"/>
@@ -312,8 +325,8 @@
               <circle cx="160.1" cy="227.7" r="20" fill="none" stroke="var(--accent)" stroke-width="1.1"/>
               <ellipse cx="153.1" cy="220.7" rx="5.5" ry="3.5" fill="#fff" opacity=".85"/>
             </g></g><g class="op-top"><use href="#oyTopShape"/></g><g class="op-q op-net" aria-hidden="true"><rect class="nb" x="98" y="112" width="138" height="88" rx="7"/><line class="nl" style="--i:0" x1="112" y1="150" x2="140" y2="128"/><line class="nl" style="--i:1" x1="112" y1="150" x2="150" y2="170"/><line class="nl" style="--i:2" x1="140" y1="128" x2="184" y2="140"/><line class="nl" style="--i:3" x1="150" y1="170" x2="184" y2="140"/><line class="nl" style="--i:4" x1="150" y1="170" x2="196" y2="180"/><line class="nl" style="--i:5" x1="184" y1="140" x2="222" y2="156"/><line class="nl" style="--i:6" x1="196" y1="180" x2="222" y2="156"/><circle class="nd nk" style="--i:0" cx="112" cy="150" r="5"/><circle class="nd" style="--i:1" cx="140" cy="128" r="3.8"/><circle class="nd" style="--i:2" cx="150" cy="170" r="3.8"/><circle class="nd" style="--i:3" cx="184" cy="140" r="3.8"/><circle class="nd" style="--i:4" cx="196" cy="180" r="3.8"/><circle class="nd nk" style="--i:5" cx="222" cy="156" r="5"/></g></svg>
-          <span class="op-name">Fractional Leadership</span>
-        </button><button type="button" class="op-oy" style="--fd:-0.0s" data-k="scope" aria-pressed="false" aria-controls="op-scope">
+          <span class="op-name">My team needs ongoing guidance</span>
+        </button><button type="button" class="op-oy" style="--fd:-0.0s" data-k="scope" aria-pressed="false" aria-expanded="false" aria-controls="ww-card">
           <svg viewBox="30 20 290 270" aria-hidden="true"><use class="op-bot" href="#oyBotShape"/><g class="op-pearl"><circle class="oy-glow" cx="160.1" cy="227.7" r="40" fill="url(#pearlGlow)"/>
             <g class="oy-pearl">
               <circle cx="160.1" cy="227.7" r="20" fill="url(#pearlBase)"/>
@@ -321,8 +334,8 @@
               <circle cx="160.1" cy="227.7" r="20" fill="none" stroke="var(--accent)" stroke-width="1.1"/>
               <ellipse cx="153.1" cy="220.7" rx="5.5" ry="3.5" fill="#fff" opacity=".85"/>
             </g></g><g class="op-top"><use href="#oyTopShape"/></g><g class="op-q op-gantt" aria-hidden="true"><rect class="gf" x="98" y="112" width="136" height="92" rx="7"/><line class="gl" x1="98" y1="128" x2="234" y2="128"/><g class="gt"><rect x="104" y="117" width="10" height="5" rx="1.5"/><rect x="134" y="117" width="10" height="5" rx="1.5"/><rect x="164" y="117" width="10" height="5" rx="1.5"/><rect x="194" y="117" width="10" height="5" rx="1.5"/></g><rect class="gb b1" x="104" y="136" width="46" height="9" rx="4.5"/><rect class="gb b2" x="128" y="151" width="54" height="9" rx="4.5"/><rect class="gb b3" x="160" y="166" width="40" height="9" rx="4.5"/><rect class="gb b4" x="186" y="181" width="40" height="9" rx="4.5"/><path class="gd d1" d="M150 133 l4 7 -4 7 -4 -7z"/><path class="gd d2" d="M226 178 l4 7 -4 7 -4 -7z"/><line class="gn" x1="104" y1="130" x2="104" y2="200"/></g></svg>
-          <span class="op-name">Project scoping</span>
-        </button><button type="button" class="op-oy" style="--fd:-2.6s" data-k="strategy" aria-pressed="false" aria-controls="op-strategy">
+          <span class="op-name">I have a project to hire for</span>
+        </button><button type="button" class="op-oy" style="--fd:-2.6s" data-k="strategy" aria-pressed="false" aria-expanded="false" aria-controls="ww-card">
           <svg viewBox="30 20 290 270" aria-hidden="true"><use class="op-bot" href="#oyBotShape"/><g class="op-pearl"><circle class="oy-glow" cx="160.1" cy="227.7" r="40" fill="url(#pearlGlow)"/>
             <g class="oy-pearl">
               <circle cx="160.1" cy="227.7" r="20" fill="url(#pearlBase)"/>
@@ -330,8 +343,8 @@
               <circle cx="160.1" cy="227.7" r="20" fill="none" stroke="var(--accent)" stroke-width="1.1"/>
               <ellipse cx="153.1" cy="220.7" rx="5.5" ry="3.5" fill="#fff" opacity=".85"/>
             </g></g><g class="op-top"><use href="#oyTopShape"/></g><g class="op-q op-net" aria-hidden="true"><rect class="nb" x="98" y="112" width="138" height="88" rx="7"/><line class="nl" style="--i:0" x1="112" y1="150" x2="140" y2="128"/><line class="nl" style="--i:1" x1="112" y1="150" x2="150" y2="170"/><line class="nl" style="--i:2" x1="140" y1="128" x2="184" y2="140"/><line class="nl" style="--i:3" x1="150" y1="170" x2="184" y2="140"/><line class="nl" style="--i:4" x1="150" y1="170" x2="196" y2="180"/><line class="nl" style="--i:5" x1="184" y1="140" x2="222" y2="156"/><line class="nl" style="--i:6" x1="196" y1="180" x2="222" y2="156"/><circle class="nd nk" style="--i:0" cx="112" cy="150" r="5"/><circle class="nd" style="--i:1" cx="140" cy="128" r="3.8"/><circle class="nd" style="--i:2" cx="150" cy="170" r="3.8"/><circle class="nd" style="--i:3" cx="184" cy="140" r="3.8"/><circle class="nd" style="--i:4" cx="196" cy="180" r="3.8"/><circle class="nd nk" style="--i:5" cx="222" cy="156" r="5"/></g></svg>
-          <span class="op-name">Focus Session</span>
-        </button><button type="button" class="op-oy" style="--fd:-3.9s" data-k="call" aria-pressed="false" aria-controls="op-call">
+          <span class="op-name">I&rsquo;m stuck on one question</span>
+        </button><button type="button" class="op-oy" style="--fd:-3.9s" data-k="call" aria-pressed="false" aria-expanded="false" aria-controls="ww-card">
           <svg viewBox="30 20 290 270" aria-hidden="true"><use class="op-bot" href="#oyBotShape"/><g class="op-pearl"><circle class="oy-glow" cx="160.1" cy="227.7" r="40" fill="url(#pearlGlow)"/>
             <g class="oy-pearl">
               <circle cx="160.1" cy="227.7" r="20" fill="url(#pearlBase)"/>
@@ -344,8 +357,8 @@
             <path class="op-wave" d="M120 200 C135 170 150 230 165 190 S195 160 210 185"/><path class="op-wave w2" d="M110 215 C130 185 150 245 170 205 S205 175 225 200"/>
             <g class="op-sparks"><circle cx="130" cy="170" r="2.2"/><circle cx="196" cy="160" r="1.8"/><circle cx="210" cy="205" r="2"/><circle cx="118" cy="205" r="1.6"/><circle cx="175" cy="140" r="2.4"/></g>
           </g></svg>
-          <span class="op-name">Superpositioning</span>
-        </button><button type="button" class="op-oy" style="--fd:-6.5s" data-k="collab" aria-pressed="false" aria-controls="op-collab">
+          <span class="op-name">My idea could go many ways</span>
+        </button><button type="button" class="op-oy" style="--fd:-6.5s" data-k="collab" aria-pressed="false" aria-expanded="false" aria-controls="ww-card">
           <svg viewBox="30 20 290 270" aria-hidden="true"><use class="op-bot" href="#oyBotShape"/><g class="op-pearl"><circle class="oy-glow" cx="160.1" cy="227.7" r="40" fill="url(#pearlGlow)"/>
             <g class="oy-pearl">
               <circle cx="160.1" cy="227.7" r="20" fill="url(#pearlBase)"/>
@@ -353,8 +366,8 @@
               <circle cx="160.1" cy="227.7" r="20" fill="none" stroke="var(--accent)" stroke-width="1.1"/>
               <ellipse cx="153.1" cy="220.7" rx="5.5" ry="3.5" fill="#fff" opacity=".85"/>
             </g></g><g class="op-top"><use href="#oyTopShape"/></g><g class="op-q op-mutual" aria-hidden="true"><circle class="mu mu-a" cx="160.1" cy="165" r="22"/><circle class="mu mu-b" cx="160.1" cy="165" r="22"/><circle class="mu-core" cx="160.1" cy="165" r="5"/></g></svg>
-          <span class="op-name">Collaborator hours</span>
-        </button></div></div>
+          <span class="op-name">Our work could fit together</span>
+        </button><div class="ww-card" id="ww-card" aria-live="polite" hidden></div></div></div></div>
   </div>
 </section>
 <section id="fractional" class="fr-sec" aria-labelledby="fr-h"><div class="wrap fr-grid">
@@ -445,8 +458,6 @@ tabs.forEach(function(b,k){b.addEventListener('click',function(){go(k);play();ar
 document.querySelectorAll('.hc-go').forEach(function(a){a.addEventListener('click',function(e){if(!a.dataset.xp)return;e.preventDefault();jump(a.dataset.xp)})});
 stage.addEventListener('mouseenter',function(){stage.classList.add('paused')});stage.addEventListener('mouseleave',function(){stage.classList.remove('paused')});
 var m=location.hash.match(/^#explain-(ai|pr|bio|ex)$/),h=location.hash;var start=m?m[1]:(h==='#invention'?'inv':(h==='#biomimicry'?'bio':'ex'));var slideKey=(start==='ai'||start==='inv')?'pr':start;go(Math.max(0,order.indexOf(slideKey)));area(start);play();})();
-(function(){var oys=[].slice.call(document.querySelectorAll('.op-oy'));if(!oys.length)return;var dets=[].slice.call(document.querySelectorAll('.op-detail')),hint=document.querySelector('.op-hint');
-oys.forEach(function(o){o.addEventListener('click',function(){var k=o.dataset.k;oys.forEach(function(x){x.setAttribute('aria-pressed',x===o?'true':'false')});dets.forEach(function(d){d.hidden=d.dataset.k!==k});if(hint)hint.hidden=true;})});})();
 </script>
 
 <style>@media (min-width:1000px){#strategy .sc-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}.sc-mthumb{display:block;line-height:0;aspect-ratio:3/2;background:#F6F4EF}.sc-mthumb svg{width:100%;height:100%;display:block}</style>
@@ -463,14 +474,29 @@ oys.forEach(function(o){o.addEventListener('click',function(){var k=o.dataset.k;
 <style>/* scoping call: the Please note box in soft orange so people pause before booking */#op-scope .svc-prep{background:color-mix(in srgb,#FFC2A6 55%,#fff);border:1.5px solid #FF8A5C;border-left-width:5px;color:#3a2418}#op-scope .svc-prep b{color:#B4441C}</style>
 <style>.svc-purpose{margin:.9rem 0 0;padding:.6rem .8rem;border-radius:10px;border-left:4px solid #2E787A;background:rgba(46,120,122,.09);font-size:.98rem;line-height:1.45;color:#12393A}.svc-purpose b{display:block;font:600 .68rem "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#2E787A;margin-bottom:.15rem}#op-talks .svc-purpose{max-width:40rem;margin:.6rem 0 .8rem}.svc-ih2{margin-top:1.3rem!important}.svc-sp .svc-purpose{background:rgba(255,253,246,.1);border-left-color:#B8FF3C;color:#F3F1E8}.svc-sp .svc-purpose b{color:#B8FF3C}</style>
 <script>(function(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll("#strategy .sc-vid").forEach(function(v){v.removeAttribute("autoplay");v.pause();});}})();</script>
-<script>/* chooser table and oysters work together: hovering one lights the other; tapping either opens the oyster and goes to its details */(function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function oy(k){return document.querySelector('.ww-oys .op-oy[data-k="'+k+'"]');}
-function go(k){var t=k==='fractional'?document.getElementById('fractional'):(document.getElementById('op-'+k)||document.querySelector('.op-details'));if(t)setTimeout(function(){t.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})},60);}
-document.querySelectorAll('.ww-oys .op-oy').forEach(function(o){o.addEventListener('click',function(){var k=o.dataset.k;var h=document.querySelector('.op-hint');if(h&&k==='fractional')h.hidden=false;go(k);});});
-document.querySelectorAll('.ww-pick a[data-op]').forEach(function(a){var k=a.dataset.op,tr=a.closest('tr'),b=oy(k);a.addEventListener('click',function(e){if(!b)return;e.preventDefault();b.click();});
- if(tr&&b){['mouseenter','focusin'].forEach(function(ev){tr.addEventListener(ev,function(){b.classList.add('ww-hot');tr.classList.add('ww-hot')});b.addEventListener(ev,function(){b.classList.add('ww-hot');tr.classList.add('ww-hot')});});
- ['mouseleave','focusout'].forEach(function(ev){tr.addEventListener(ev,function(){b.classList.remove('ww-hot');tr.classList.remove('ww-hot')});b.addEventListener(ev,function(){b.classList.remove('ww-hot');tr.classList.remove('ww-hot')});});}});
-/* links from other pages, like #op-strategy, open that engagement */var hm=location.hash.match(/^#op-([a-z]+)$/);if(hm&&oy(hm[1]))oy(hm[1]).click();})();</script>
+<script>/* The table opens the full details below. The oysters answer "where do I start?" in place, without moving the page. */(function(){
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,oys=[].slice.call(document.querySelectorAll('.ww-oys .op-oy')),wrap=document.querySelector('.ww-oys'),card=document.getElementById('ww-card'),now=null;
+var A={
+talks:['Talks & Workshops','I design talks and hands-on sessions for conferences, universities, creative teams and community groups.','By inquiry','Inquire','../contact/?topic=talks#inquiry'],
+fractional:['Strategic Advisory & Fractional Leadership','I join your team part-time as a creative, strategic and technical leader.','Custom engagement','Inquire','../contact/?topic=fractional#inquiry'],
+scope:['Project Scoping Call','We talk through your goals, budget and timeline, and whether we\u2019re a good fit.','Complimentary \u00b7 20 minutes','Book directly','https://calendly.com/genell/project-inquiry'],
+strategy:['1:1 Focus Session','Bring one specific question. Leave with recommendations, next steps and your Field Notes.','$250 \u00b7 30 minutes','Book directly','https://calendly.com/genell/strategy-call'],
+call:['1:1 Superpositioning Session','We explore your idea through several disciplines. Then I keep researching and send you a package made for your idea.','$750 \u00b7 60 minutes, plus research','Book directly','https://calendly.com/genell/superpositioning-call'],
+collab:['Collaborator Hours','A conversation about how your work and mine could complement each other.','By invitation','Start a conversation','../contact/?topic=collaboration#inquiry']};
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n;}
+function oy(k){return oys.filter(function(o){return o.dataset.k===k})[0];}
+function details(k){[].forEach.call(document.querySelectorAll('.op-detail'),function(d){d.hidden=d.dataset.k!==k});var t=document.getElementById(k==='fractional'?'fractional':'op-'+k);if(t)setTimeout(function(){t.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})},60);}
+function place(){if(!now)return;var n=getComputedStyle(wrap).gridTemplateColumns.split(' ').length,i=oys.indexOf(now),last=oys[Math.min(oys.length-1,Math.floor(i/n)*n+n-1)];if(last.nextElementSibling!==card)last.after(card);}
+function pick(o){var same=now===o,y0=o.getBoundingClientRect().top;now=same?null:o;oys.forEach(function(x){var on=x===now;x.setAttribute('aria-pressed',on);x.setAttribute('aria-expanded',on)});card.hidden=true;if(!now)return;
+ var k=o.dataset.k,d=A[k],a=el('div','a'),g=el('a','go',d[3]+' \u2192'),m=el('a','more','See full details');g.href=d[4];if(/^http/.test(d[4])){g.target='_blank';g.rel='noopener'}m.href=k==='fractional'?'#fractional':'#op-'+k;m.addEventListener('click',function(e){e.preventDefault();details(k)});
+ a.append(g,m);card.replaceChildren(el('h3','',d[0]),el('p','',d[1]),el('p','p',d[2]),a);place();card.hidden=false;
+ /* closing a card in a row above must not slide this oyster away */var dy=o.getBoundingClientRect().top-y0;if(Math.abs(dy)>1)scrollBy({top:dy,behavior:'instant'});
+ var b=card.getBoundingClientRect().bottom-innerHeight+18;if(b>0)scrollBy({top:Math.min(b,Math.max(0,o.getBoundingClientRect().top-90)),behavior:rm?'auto':'smooth'});}
+oys.forEach(function(o){o.addEventListener('click',function(){pick(o)})});
+addEventListener('resize',place);
+[].forEach.call(document.querySelectorAll('.ww-pick a[data-op]'),function(a){var k=a.dataset.op,tr=a.closest('tr'),b=oy(k);a.addEventListener('click',function(e){e.preventDefault();details(k)});
+ if(tr&&b)[tr,b].forEach(function(n){['mouseenter','focusin'].forEach(function(ev){n.addEventListener(ev,function(){b.classList.add('ww-hot');tr.classList.add('ww-hot')})});['mouseleave','focusout'].forEach(function(ev){n.addEventListener(ev,function(){b.classList.remove('ww-hot');tr.classList.remove('ww-hot')})})});});
+/* links from other pages, like #op-strategy, open those details */var hm=location.hash.match(/^#op-([a-z]+)$/);if(hm&&A[hm[1]])details(hm[1]);})();</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d853ca4b579443448fcf821ccbe7f6e1"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

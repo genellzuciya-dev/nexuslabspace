@@ -176,7 +176,7 @@ window.STARTUP_DISCOVERY = {
       id: "06", slug: "common-eastern-bumblebee", status: "published", category: "build-reserves", translation: "functional",
       name: "Common eastern bumblebee", shortLines: ["Bumblebee queen"], scientificName: "Bombus impatiens", functionWord: "Establishing",
       art: { front: "art/common-eastern-bumblebee-front.jpg", back: "art/common-eastern-bumblebee-back.jpg",
-        frontAlt: "Risograph illustration of a lone bumblebee queen tending irregular wax brood cells and storage pots in a sheltered nest.",
+        frontAlt: "Risograph illustration of a lone bumblebee queen on closed, wax-covered brood clumps beside an open nectar pot in a sheltered nest.",
         backAlt: "Risograph illustration of a bumblebee queen with two smaller workers on their nest." },
       /* Optional: a side-by-side comparison shown under the science text. */
       stages: {

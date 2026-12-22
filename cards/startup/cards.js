@@ -172,7 +172,54 @@ window.STARTUP_DISCOVERY = {
       ],
       examplesNote: "The principle is not simply automation. It is about using what already happens around you and keeping the value each cycle generates."
     },
-    { id: "06", status: "forthcoming", category: "build-reserves", name: "Bumblebee queen", functionWord: "Establishing" },
+    {
+      id: "06", slug: "common-eastern-bumblebee", status: "published", category: "build-reserves", translation: "functional",
+      name: "Common eastern bumblebee", scientificName: "Bombus impatiens", functionWord: "Establishing",
+      art: { front: "art/common-eastern-bumblebee-front.jpg", back: "art/common-eastern-bumblebee-back.jpg",
+        frontAlt: "Risograph illustration of a lone bumblebee queen tending irregular wax brood cells and storage pots in a sheltered nest.",
+        backAlt: "Risograph illustration of a bumblebee queen with two smaller workers on their nest." },
+      /* Optional: a side-by-side comparison shown under the science text. */
+      stages: {
+        title: "Colony founding: a shift in capacity",
+        items: [
+          { image: "art/common-eastern-bumblebee-stage-1.jpg", name: "Founder (alone)", text: "Builds, forages, and raises the first brood.", alt: "A queen alone on her nest." },
+          { image: "art/common-eastern-bumblebee-stage-2.jpg", name: "With workers", text: "Queen increases egg laying and focuses on reproduction.", alt: "The queen on her nest with three smaller workers." }
+        ]
+      },
+      front: "In spring, a bumblebee queen begins her colony alone. She gathers food, builds her nest, lays eggs, and tends her developing brood. But her early efforts will transform what she is capable of doing.",
+      question: "How does a solitary queen expand her capacity?",
+      headline: "Build what helps you build.",
+      science: "The queen invests her early efforts in raising her first workers. Their presence changes her reproductive physiology, accelerating egg laying and improving her chances of survival. The capacity she has developed enables her to become more specialized.",
+      principle: "Invest early in resources that expand your future capacity and enable greater specialization.",
+      ask: "What could you build today that gives you more capacity tomorrow?",
+      explore: "Identify a responsibility that regularly consumes your time. Explore how a reusable tool, process, or partnership could create space for the work only you can do.",
+      references: [
+        { short: "Sarro et al.", source: "Conservation Physiology 2021", url: "https://doi.org/10.1093/conphys/coab047", onCard: true,
+          full: "Sarro, E., Sun, P., Mauck, K., Rodriguez-Arellano, D., Yamanaka, N., & Woodard, S. H. (2021). An organizing feature of bumble bee life history: worker emergence promotes queen reproduction and survival in young nests. Conservation Physiology, 9(1), coab047.",
+          note: "Open access. See Figures 3–7." },
+        { url: "https://doi.org/10.1016/j.anbehav.2021.12.005",
+          full: "Fisher, K., Sarro, E., Miranda, C. K., Guillen, B. M., & Woodard, S. H. (2022). Worker task organization in incipient bumble bee nests. Animal Behaviour, 185, 143–161.",
+          note: "Background on Bombus impatiens: once workers emerge they take on food collection and brood feeding, and the queen shifts mainly to egg laying." }
+      ],
+      limits: [
+        "Researchers added workers to young Bombus impatiens nests in a lab. Queens with workers had more active ovaries, laid eggs sooner, had higher juvenile hormone levels and died less often than queens alone.",
+        "The queens were unmated, had unlimited food and faced no predators, so results in the wild may differ.",
+        "The changes can reverse. When workers were removed, queens took longer to begin laying again.",
+        "The study did not measure how queens divide their time among tasks. The shift toward egg laying is described in Fisher et al. (2022). It is gradual, and that study did not track queens’ food tasks over time.",
+        "Juvenile hormone is one part of the change. The study did not show that it causes the whole transition.",
+        "The two nest drawings are a simplified concept, not a measured sequence."
+      ],
+      examplesTitle: "Where capacity can come from in a business",
+      examples: [
+        "Reusable tools and templates.",
+        "Digital products.",
+        "Knowledge repositories.",
+        "Strategic partnerships.",
+        "Repeatable operational processes.",
+        "Infrastructure that reduces recurring effort."
+      ],
+      examplesNote: "More capacity does not have to mean hiring employees or growing into a large organization. The aim is to expand your agency and make more space for meaningful work."
+    },
     { id: "07", status: "forthcoming", category: "build-reserves", name: "Clark’s nutcracker", functionWord: "Buffering" }
   ]
 };

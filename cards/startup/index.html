@@ -84,6 +84,12 @@ h1{font:700 clamp(34px,7vw,54px)/1.06 var(--serif);margin:0 0 16px;text-wrap:bal
 .anat li{display:grid;grid-template-columns:20px 1fr;gap:8px}.anat li b{display:block}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;padding:0;font:italic 500 15px/1.3 var(--serif);text-align:center}
 .steps img{aspect-ratio:1/1.12;object-fit:cover;object-position:50% 70%;border-radius:8px;margin-bottom:5px}
+/* Optional side-by-side comparison (card.stages) */
+.stages h4{font:700 14px/1.3 var(--sans);color:var(--coral-text);text-align:center;margin:16px 0 8px}
+.stages ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:34px;font:500 13.5px/1.4 var(--sans);text-align:center}
+.stages li{position:relative}.stages img{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 6px}
+.stages b{display:block;width:fit-content;margin:0 auto 5px;padding:4px 10px;border-radius:999px;background:#F3D3EC}
+.stages li+li::before{content:"→";position:absolute;left:-30px;top:52px;font:700 26px/1 var(--sans);color:var(--coral-text)}
 .pr{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px}
 .pr h4{display:inline-block;background:var(--chartreuse);border-radius:999px;font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;padding:8px 14px}
 .pr p{font:700 16.5px/1.4 var(--sans)}
@@ -141,7 +147,7 @@ h1{font:700 clamp(34px,7vw,54px)/1.06 var(--serif);margin:0 0 16px;text-wrap:bal
 <main id="groups"></main>
 <section class="close"><h2 class="h">What connects these cards</h2><ol class="recap" id="recap"></ol>
   <p class="fine">Each card links to its research. The design principles and questions are interpretations, following the biomimicry practice of abstracting strategies from living systems.</p></section>
-<script src="cards.js?v=3"></script>
+<script src="cards.js?v=4"></script>
 <script>
 {
 const D=window.STARTUP_DISCOVERY,$=id=>document.getElementById(id);
@@ -156,6 +162,7 @@ $('vd').textContent=D.categories.map(g=>g.title+': '+D.cards.filter(c=>c.categor
 $('kinds').innerHTML=Object.entries(D.translations).map(([k,t])=>`<div><dt><span class="pill ${k}">${e(t.label)}</span></dt><dd>${e(t.text)}</dd></div>`).join('');
 const anatomy=f=>`<div class="anat"><div><img src="${f.image}" alt="${e(f.alt)}">${f.labels.map((l,i)=>`<i class="dot" aria-hidden="true" style="left:${l.x}%;top:${l.y}%">${i+1}</i>`).join('')}</div><ol>${f.labels.map((l,i)=>`<li><i class="dot" aria-hidden="true">${i+1}</i><span><b>${e(l.name)}</b>${e(l.text)}</span></li>`).join('')}</ol></div>`;
 const steps=f=>`<ol class="steps">${f.steps.map(t=>`<li><img src="${t.image}" alt="${e(t.alt)}">${e(t.name)}</li>`).join('')}</ol>`;
+const stages=f=>`<div class="stages"><h4>${e(f.title)}</h4><ol>${f.items.map(t=>`<li><img src="${t.image}" alt="${e(t.alt)}"><b>${e(t.name)}</b>${e(t.text)}</li>`).join('')}</ol></div>`;
 const card=c=>`<div class="slot" id="card-${c.id}"><section class="pair" aria-label="${e(c.name)} card">
 <article class="card front"><div class="top"><span>Questions for Nature</span><b>${c.id} / A</b></div>
 <img class="art" src="${c.art.front}" alt="${e(c.art.frontAlt)}">
@@ -164,7 +171,7 @@ const card=c=>`<div class="slot" id="card-${c.id}"><section class="pair" aria-la
 <div class="foot"><span>Nexus Lab Space / Startup Discovery</span><button type="button" data-flip aria-label="Turn over the ${e(c.name)} card">Turn over ›</button></div></article>
 <article class="card back"><div class="top"><span>Questions for Nature</span><b>${c.id} / B</b></div>
 <div class="head${c.figure?' solo':''}"><div><p class="nm">${e(c.name)}</p><h3 class="answer">${e(c.headline)}</h3></div>${c.figure?'':`<img src="${c.art.back}" alt="${e(c.art.backAlt)}">`}</div>
-${c.figure?anatomy(c.figure):''}<p class="txt">${e(c.science)}</p>${c.figure?steps(c.figure):''}<div class="pr"><h4>Design principle</h4><p>${e(c.principle)}</p></div>
+${c.figure?anatomy(c.figure):''}<p class="txt">${e(c.science)}</p>${c.figure?steps(c.figure):''}${c.stages?stages(c.stages):''}<div class="pr"><h4>Design principle</h4><p>${e(c.principle)}</p></div>
 <p class="q">${e(c.ask)}</p><p class="txt act">${e(c.explore)}</p>
 <div class="foot refs"><b>Research</b><div>${c.references.filter(r=>r.onCard).map(r=>link(r.url,`${e(r.short)} · <i>${e(r.source)}</i>`)).join('')}</div></div></article></section>
 <button type="button" class="turn" data-flip data-main aria-pressed="false" aria-label="Turn over the ${e(c.name)} card">Turn over ↻</button>

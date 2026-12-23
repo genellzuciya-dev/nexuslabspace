@@ -18,6 +18,9 @@ Research notes:
 - Do not promise that thirty seconds of breathing works. A systematic review of breathing practices (Bentley et al. 2023, PMC10741869) found that effective ones avoided sessions under five minutes.
 - Art: `art/human-figure.webp` (human card) and `art/human-hands.webp` (shower example), supplied by Genell.
 
+## Header
+Logo mark: `art/tapestry-mark.svg` (also the browser tab icon). Braided threads: `art/braid.svg`, repeated across the page. Both are drawn in the section colors.
+
 ## Edit
 All card copy is in `cards.js`. After a change, bump `?v=` on its script tag in `index.html`. The folder has its own copy of the art, so either page can change or be removed without affecting the other.
 

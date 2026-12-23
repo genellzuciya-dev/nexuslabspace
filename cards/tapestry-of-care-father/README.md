@@ -1,9 +1,11 @@
-# The Ecology of Care · Companion Edition
+# Tapestry of Care · the edition written for one person
 
-Twelve interactive Questions for Nature cards (Risograph 2), in three sections: Death and Grief (01–03), Depression (04–07) and Creating Conditions for Receiving (08–12).
+Formerly The Ecology of Care. The first address, `/cards/ecology-of-care/`, was already shared: keep the forwarding page there so that link and its card links keep working. `/cards/tapestry-of-care/` is the general version; its page shell is the same apart from the `cards.js` version number, so make layout changes in both.
+
+Twelve interactive Questions for Nature cards (Risograph 2), in three sections: Living with Loss (01–03), Creating Conditions for Restoration (04–07) and Creating Conditions for Receiving (08–12).
 
 ## Route
-`/cards/ecology-of-care/` (unlisted: `noindex, nofollow`, not in the sitemap, no analytics).
+`/cards/tapestry-of-care-father/` (unlisted: `noindex, nofollow`, not in the sitemap, no analytics).
 Deep links: `#card-01` to `#card-12` open a card; `#loss`, `#restoration`, `#receiving` open a section.
 Justin's page (`/cards/justin/`) is unchanged.
 
@@ -21,7 +23,7 @@ Edit the `:root` block at the top of `index.html`. The page uses the Nexus Lab S
 Long bookmark cards. Card text scales with the card's width, so the gallery tiles and the reading view share one layout.
 
 ## Translation classification
-Each card has a `translation` field in `cards.js`: `"functional"` (Functional Translation, biomimicry) or `"reflective"` (Reflective Translation, bioinspiration). It shows as a written pill under the card's one-word theme in the gallery and above the card when it's open. Pill colors are `--fn-bg`/`--fn-text` and `--rf-bg`/`--rf-text` in `index.html`. The "How We Translate Nature" section explains both and sits between the Venn diagram and the cards.
+Each card has a `translation` field in `cards.js`: `"functional"` (Functional Translation, biomimicry) or `"reflective"` (Reflective Translation, bioinspiration). It shows as a written pill under the card's one-word theme in the gallery and above the card when it's open. Pill colors are `--fn-bg`/`--fn-text` and `--rf-bg`/`--rf-text` in `index.html`. The "How We Translate Nature" section explains both and sits between the threads and the cards.
 
 ## Change a card
 After editing `cards.js`, bump the `?v=` number on its `<script>` tag in `index.html` (for example `?v=12` to `?v=13`) so browsers load the new version instead of a saved copy.
@@ -58,4 +60,4 @@ Hay et al. (2024), listed on the honeybee card design, and the source for role-c
 Only references with confirmed bibliographic details are shown on the page.
 
 ## Tested
-Chromium at 1280, 390 and 320 px wide: no horizontal scrolling, keyboard opening and closing, focus returns to the card, arrow keys move between cards, deep links, section filters from the buttons and the Venn circles, reduced-motion styles. Fonts load from Google Fonts in production.
+Chromium at 1280, 390 and 320 px wide: no horizontal scrolling, keyboard opening and closing, focus returns to the card, arrow keys move between cards, deep links, section filters from the buttons and the threads, reduced-motion styles. Fonts load from Google Fonts in production.

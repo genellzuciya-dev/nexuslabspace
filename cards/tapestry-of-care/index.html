@@ -75,6 +75,7 @@ a{color:inherit}
 .checkin .sci-note a{color:var(--teal);text-underline-offset:3px}
 .asks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .asks li{background:#ffffffe6;border:1px solid #C9DCDD;border-top:8px solid var(--dot);border-radius:16px;padding:18px 18px 16px}
+.asks .ic{display:block;width:60px;height:60px;margin:0 0 12px}
 .asks .w{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-line);margin:0 0 8px}
 .asks h2{font:italic 700 24px/1.22 var(--serif);color:var(--deep);margin:0 0 10px}
 .asks p{font:500 15px/1.6 var(--sans);margin:0}
@@ -356,10 +357,10 @@ dialog::backdrop{background:#12393Acc}
     <p class="lede">You are part of nature too. Before you look to another living thing, you can start with yourself. These questions are only for you, and there is nothing to fill in.</p>
     <p class="sci-note">Your nervous system keeps track of what is happening inside your body, often without you noticing. Scientists call this <a href="https://doi.org/10.1016/j.bpsc.2017.12.004" target="_blank" rel="noopener">interoception</a>.</p>
     <ol class="asks">
-      <li style="--dot:var(--c-loss)"><p class="w">Where</p><h2>Where do I hold tension?</h2><p>It might be your jaw, your shoulders or your hands. It might also show in how you shut a door, wash a dish or type a message.</p></li>
-      <li style="--dot:var(--c-restoration)"><p class="w">What</p><h2>What tells me I’m running low?</h2><p>You might notice it in your energy, your emotions, your patience or how much you have room for.</p></li>
-      <li style="--dot:var(--c-receiving)"><p class="w">When</p><h2>When could I check in each day?</h2><p>Thirty seconds can be enough, inside something you already do: in the shower, while the kettle heats, or before you open the car door.</p></li>
-      <li style="--dot:#5FC9C0"><p class="w">How</p><h2>How could the next thing be gentler?</h2><p>You don’t have to stop what you’re doing. You can keep going, with a little more care for yourself.</p></li>
+      <li style="--dot:var(--c-loss)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="18" r="10" fill="#fff"/><path d="M8 57c0-15 8-22 24-22s24 7 24 22z" fill="#fff"/><circle cx="17" cy="45" r="5.5" fill="#FF5048"/><circle cx="47" cy="45" r="5.5" fill="#FF5048"/><path d="M6 34l-3-4M11 30l-1-5M58 34l3-4M53 30l1-5"/></svg><p class="w">Where</p><h2>Where do I hold tension?</h2><p>It might be your jaw, your shoulders or your hands. It might also show in how you shut a door, wash a dish or type a message.</p></li>
+      <li style="--dot:var(--c-restoration)"><svg class="ic" viewBox="11 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h36l-5 48H19z" fill="#fff"/><path d="M17.4 41c5-3 9 3 14.6 0s9.600-3 14.600 0L45 56H19z" fill="#6F8BEA"/><path d="M39 20h6M38.500 29h5"/></svg><p class="w">What</p><h2>What tells me I’m running low?</h2><p>You might notice it in your energy, your emotions, your patience or how much you have room for.</p></li>
+      <li style="--dot:var(--c-receiving)"><svg class="ic" viewBox="7 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 28h36v14a14 14 0 0 1-14 14h-8a14 14 0 0 1-14-14z" fill="#C4ED35"/><path d="M46 32h5a6 6 0 0 1 0 13h-5.500"/><path d="M20 20c-4-5 4-7 0-13M29 20c-4-5 4-7 0-13M38 20c-4-5 4-7 0-13"/></svg><p class="w">When</p><h2>When could I check in each day?</h2><p>Thirty seconds can be enough, inside something you already do: in the shower, while the kettle heats, or before you open the car door.</p></li>
+      <li style="--dot:#5FC9C0"><svg class="ic" viewBox="5 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 49C10 30 24 9 54 8c2 25-14 45-39 41z" fill="#5FC9C0"/><path d="M8 57C18 42 29 30 43 19M24 39l-1-13M33 29.500l0-12M22 42l14 1M31 32l14 0"/></svg><p class="w">How</p><h2>How could the next thing be gentler?</h2><p>You don’t have to stop what you’re doing. You can keep going, with a little more care for yourself.</p></li>
     </ol>
     <div class="story">
       <h2><span class="hl p">An example from my own day</span></h2>

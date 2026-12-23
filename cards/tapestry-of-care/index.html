@@ -74,6 +74,7 @@ a{color:inherit}
 .tabs a:hover{color:var(--teal)}
 .tabs a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;border-radius:999px;border:1.5px solid var(--deep);background:var(--c-loss);opacity:0;transition:opacity .15s}
 .tabs a[data-tab="check-in"]::after{background:#5FC9C0}
+.tabs a[data-tab="resources"]::after{background:#6F8BEA}
 .tabs a[aria-current="page"]::after{opacity:1}
 [data-view][hidden]{display:none}
 
@@ -122,6 +123,32 @@ a{color:inherit}
 .checkin .next img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
 .checkin .next small{display:block;font:500 13px/1.4 var(--sans);color:var(--teal-line)}
 .checkin .credit{font:500 13.5px/1.6 var(--sans);color:#2c4a4b;margin:28px 0 0}
+
+/* resources */
+.doulas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0}
+.doulas>section{background:#ffffffe6;border:1px solid #C9DCDD;border-top:8px solid var(--dot);border-radius:16px;padding:20px 22px}
+.doulas h2{font:700 26px/1.15 var(--serif);margin:0 0 8px}
+.doulas p{font:500 15.5px/1.6 var(--sans);margin:0 0 12px}
+.doulas a,.guide .go{color:var(--teal);font-weight:600;text-underline-offset:3px}
+.doulas .soon{font-size:14px;color:var(--teal-line);margin:0}
+.guide{background:var(--grain),var(--paper);color:var(--ink);border-radius:22px;box-shadow:0 0 0 1px #ead9b5,0 20px 36px -22px #12393A88;padding:28px 32px 30px;margin:18px 0 0}
+.guide h2{font:800 clamp(34px,4vw,46px)/1.05 var(--card-serif);margin:14px 0 6px}
+.guide .for{font:600 18px/1.4 var(--card-serif);margin:0;padding-bottom:16px;border-bottom:1.5px solid var(--ink)}
+.guide p,.guide li,.guide label{font:500 15.5px/1.6 var(--sans)}
+.guide p{margin:0 0 10px}
+.guide .open-note{max-width:760px;margin:16px 0 0}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;margin:22px 0 0}
+.guide h3{margin:0 0 6px;font:700 12px/1.35 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-coral)}
+.guide ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.guide .dots li{position:relative;padding-left:22px}
+.guide .dots li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--solar);box-shadow:inset 0 0 0 1px #e5b400}
+.guide .go{color:var(--ink)}
+.guide .wide{grid-column:1/-1}
+.helps{grid-template-columns:1fr 1fr;border:0;margin:0 0 12px!important}
+.helps label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.helps input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.guide .btn{color:var(--ink);border-color:var(--ink);background:var(--paper)}
+.guide .last{font:italic 700 25px/1.28 var(--card-serif);margin:26px 0 0}
 
 /* hero */
 .hero{max-width:1200px;margin:0 auto;padding:44px 28px 8px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
@@ -291,10 +318,11 @@ dialog::backdrop{background:#12393Acc}
   .rwrap[data-side="front"] .back,.rwrap[data-side="back"] .front{display:none}
 }
 @media (max-width:600px){
+  .doulas,.gcols,.helps{grid-template-columns:1fr}.guide{padding:22px 18px 24px}
   .checkin .story{grid-template-columns:1fr;gap:18px}
   .asks,.checkin .next ul{grid-template-columns:1fr}
   .mast-in{padding-top:14px}.logo{gap:12px}.logo img{width:48px;height:48px}.logo-word{font-size:28px}.logo-sub{font-size:9.5px;letter-spacing:.06em}
-  .tabs{width:100%;gap:22px}.tabs a{font-size:15px}
+  .tabs{width:100%;gap:4px 16px;flex-wrap:wrap}.tabs a{font-size:14px}
   .rbar{padding:8px 10px;gap:6px}
   .rbar .where{font-size:11px;width:100%}
   .rbtns{gap:6px;width:100%}
@@ -331,6 +359,7 @@ dialog::backdrop{background:#12393Acc}
     <nav class="tabs" aria-label="Tapestry of Care">
       <a href="#cards" data-tab="cards" aria-current="page">The cards</a>
       <a href="#check-in" data-tab="check-in">Check in with yourself</a>
+      <a href="#resources" data-tab="resources">Resources</a>
     </nav>
   </div>
   <div class="braid" aria-hidden="true"></div>
@@ -452,6 +481,85 @@ dialog::backdrop{background:#12393Acc}
       </ul>
     </div>
     <p class="credit">The where, what and when questions were inspired by a doula workshop on self-care.</p>
+  </section>
+</div>
+
+<div data-view="resources" hidden>
+  <section class="checkin" aria-labelledby="rs-title">
+    <h1 id="rs-title" tabindex="-1">Resources</h1>
+    <p class="edition">Doula support, for beginnings and endings.</p>
+    <p class="lede">A doula is a non-medical companion who offers practical and emotional support through a major life change. Many people know doulas from birth. Doulas also support people through dying, death and grief.</p>
+    <p class="ease">Doulas work alongside doctors, nurses, hospice teams and therapists. They don’t replace them.</p>
+    <div class="doulas">
+      <section style="--dot:var(--c-receiving)">
+        <h2>Birth doula</h2>
+        <p>Supports a person and their family through pregnancy, labor and birth. A postpartum doula supports the weeks that follow.</p>
+        <p><a href="https://dona.org/find-a-dona-certified-doula/" target="_blank" rel="noopener">Find a birth or postpartum doula (DONA International)</a></p>
+        <p class="soon">More birth resources are on the way.</p>
+      </section>
+      <section style="--dot:var(--c-restoration)">
+        <h2>Death doula</h2>
+        <p>Supports a dying person and the people who love them, before, during and after a death. Also called an end-of-life doula. A grief or bereavement doula focuses on the time after.</p>
+        <p><a href="https://nedalliance.org/" target="_blank" rel="noopener">Find an end-of-life doula (National End-of-Life Doula Alliance)</a></p>
+        <p class="soon">The guide below is the first death doula resource here.</p>
+      </section>
+    </div>
+
+    <h2 class="asks-h">A guide to share</h2>
+    <article class="guide" id="holding-space" aria-labelledby="hs-title">
+      <span class="htag">Death doula resource</span>
+      <h2 id="hs-title">Holding Space</h2>
+      <p class="for">For friends and neighbors supporting a family after the death of a child</p>
+      <p class="open-note">When we don’t know what to do, a steady, thoughtful presence can mean the most. You don’t have to use all of this. Read what feels right, share what feels useful, and let the rest simply be here.</p>
+      <div class="gcols">
+        <section>
+          <h3>Begin with a bereavement social worker</h3>
+          <p>A local hospice is a good first call. Ask for the bereavement or social work team. Many hospices offer grief support to the wider community, often for free, even if the family never used their care.</p>
+        </section>
+        <section>
+          <h3>Support for children and families</h3>
+          <p>Dougy Center supports grieving children, teens, young adults and families. Its directory lists more than 500 grief programs worldwide.</p>
+          <p><a class="go" href="https://www.dougy.org/program-finder" target="_blank" rel="noopener">Find a grief program near them</a></p>
+        </section>
+        <section class="wide">
+          <h3>Offer help they can say yes or no to</h3>
+          <p>“What do you need?” can be hard to answer in early grief. A short list is easier. Check what you and your community can truly offer, send it, and let the family choose. If they don’t reply, it isn’t personal. If they say yes to something, that’s your invitation to gather people around them.</p>
+          <ul class="helps" id="helps">
+            <li><label><input type="checkbox" value="Preparing or delivering a meal"> Preparing or delivering a meal</label></li>
+            <li><label><input type="checkbox" value="Groceries or errands"> Groceries or errands</label></li>
+            <li><label><input type="checkbox" value="Yard work"> Yard work</label></li>
+            <li><label><input type="checkbox" value="Laundry or dishes"> Laundry or dishes</label></li>
+            <li><label><input type="checkbox" value="Childcare for siblings"> Childcare for siblings</label></li>
+            <li><label><input type="checkbox" value="Rides to appointments"> Rides to appointments</label></li>
+            <li><label><input type="checkbox" value="Quiet company, with no need to talk"> Quiet company, with no need to talk</label></li>
+            <li><label><input type="checkbox" value="Check-ins on hard days, such as birthdays and holidays"> Check-ins on hard days, such as birthdays and holidays</label></li>
+          </ul>
+          <div class="copyrow"><button class="btn" type="button" id="copyHelps">Copy this list</button><span class="status" id="helpsStatus" aria-live="polite"></span></div>
+        </section>
+        <section>
+          <h3>If you organize meals</h3>
+          <ul class="dots">
+            <li>Give each person a date and time, so food doesn’t all arrive at once.</li>
+            <li>Ask about allergies and preferences first.</li>
+            <li>Leave food at the door without expecting a visit.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Words that can feel gentle</h3>
+          <ul class="dots">
+            <li>“I’m thinking of you and your family.”</li>
+            <li>“You don’t have to respond to this.”</li>
+            <li>“I’m here whenever you’re ready, and if that’s never, that’s okay too.”</li>
+          </ul>
+        </section>
+        <section class="wide">
+          <h3>Words to hold back</h3>
+          <p>“They’re in a better place.” “At least they aren’t suffering anymore.” These are usually said with love, and they can still hurt. “Let me know if you need anything” leaves the family with the work of asking, so offer something specific instead.</p>
+        </section>
+      </div>
+      <p class="last">Even if they can’t accept your help, reaching out still matters.</p>
+    </article>
+    <p class="credit">This guide grew out of advice from a doula who works with children and families.</p>
   </section>
 </div>
 </main>
@@ -611,13 +719,13 @@ dialog::backdrop{background:#12393Acc}
   function copy(text, statusId, ok){
     var st = statusId && document.getElementById(statusId);
     function done(){ if(st) st.textContent = ok; else live.textContent = ok; }
-    function fallback(){ var t=document.createElement('textarea'); t.value=text; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0'; dlg.appendChild(t); t.select(); try{ document.execCommand('copy'); done(); }catch(e){ if(st) st.textContent='Select the text to copy it.'; } t.remove(); }
+    function fallback(){ var t=document.createElement('textarea'); t.value=text; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0'; (dlg.open ? dlg : document.body).appendChild(t); t.select(); try{ document.execCommand('copy'); done(); }catch(e){ if(st) st.textContent='Select the text to copy it.'; } t.remove(); }
     if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done, fallback); } else fallback();
   }
   function open(i, from){ opener = from || null; show(i); if(!dlg.open) dlg.showModal(); document.getElementById('rClose').focus(); }
   function close(){ dlg.close(); }
   dlg.addEventListener('close', function(){
-    history.replaceState(null,'',location.pathname+location.search+(view==='check-in' ? '#check-in' : ''));
+    history.replaceState(null,'',location.pathname+location.search+(view==='cards' ? '' : '#'+view));
     var t = opener || document.querySelector('#tile-'+cards[cur].id+' .open'); if(t) t.focus();
   });
   document.getElementById('roster').addEventListener('click', function(e){
@@ -642,21 +750,29 @@ dialog::backdrop{background:#12393Acc}
 
   // tabs
   var view = 'cards';
+  function fromHash(){ var x = location.hash; return x==='#check-in' ? 'check-in' : (x==='#resources' || x==='#holding-space') ? 'resources' : 'cards'; }
   function setView(v, focus){
     view = v;
     document.querySelectorAll('[data-view]').forEach(function(d){ d.hidden = d.dataset.view!==v; });
     document.querySelectorAll('.tabs a').forEach(function(a){ if(a.dataset.tab===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     if(v==='cards') equalize();
-    if(focus){ window.scrollTo(0,0); if(v==='check-in') document.getElementById('ci-title').focus({preventScroll:true}); }
+    if(focus){ window.scrollTo(0,0); if(v!=='cards') document.getElementById(v==='check-in' ? 'ci-title' : 'rs-title').focus({preventScroll:true}); }
   }
-  document.querySelectorAll('a[href="#cards"],a[href="#check-in"]').forEach(function(a){ a.addEventListener('click', function(e){
+  document.querySelectorAll('a[href="#cards"],a[href="#check-in"],a[href="#resources"]').forEach(function(a){ a.addEventListener('click', function(e){
     e.preventDefault(); var v = a.hash.slice(1); if(v!==view) history.pushState(null,'', v==='cards' ? location.pathname+location.search : a.hash); setView(v, true);
   }); });
-  window.addEventListener('popstate', function(){ if(!dlg.open) setView(location.hash==='#check-in' ? 'check-in' : 'cards'); });
+  window.addEventListener('popstate', function(){ if(!dlg.open) setView(fromHash()); });
   document.querySelectorAll('.next [data-card]').forEach(function(b){ b.addEventListener('click', function(){ open(cards.findIndex(function(c){ return c.id===b.dataset.card; }), b); }); });
 
+  // help list: copies the ticked items, or the whole list if none are ticked. Nothing is saved.
+  document.getElementById('copyHelps').addEventListener('click', function(){
+    var all = [].slice.call(document.querySelectorAll('#helps input')), on = all.filter(function(i){ return i.checked; });
+    copy('Here are some ways we would love to help. Say yes to anything that would feel like a relief. There is no need to reply.\n\n'+(on.length ? on : all).map(function(i){ return '- '+i.value; }).join('\n'), 'helpsStatus', 'Copied. Paste it wherever you like.');
+  });
+
   // deep links
-  if(location.hash==='#check-in') setView('check-in');
+  if(fromHash()!=='cards') setView(fromHash());
+  if(location.hash==='#holding-space') document.getElementById('holding-space').scrollIntoView({block:'start'});
   var m = location.hash.match(/^#card-(\d\d)$/);
   if(m){ var i = cards.findIndex(function(c){ return c.id===m[1]; }); if(i>=0) open(i); }
   else if(['#loss','#restoration','#receiving'].indexOf(location.hash)>=0){ setFilter(location.hash.slice(1), true); }

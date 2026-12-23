@@ -69,13 +69,31 @@ a{color:inherit}
 /* check in */
 .checkin{max-width:1200px;margin:0 auto;padding:40px 28px 0}
 .checkin .lede{max-width:680px}
-.checkin .sci-note{font:500 15px/1.6 var(--sans);max-width:680px;margin:0 0 26px;color:#2c4a4b}
-.checkin .sci-note a{color:var(--teal);text-underline-offset:3px}
+.hcard{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);background:var(--grain),var(--paper);color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #ead9b5,0 20px 36px -22px #12393A88;margin:26px 0 0}
+.hart{padding:18px 0 18px 18px;align-self:center}
+.human{display:block;width:100%;height:auto;border-radius:10px}
+.hbody{padding:24px 30px 22px}
+.htag{display:inline-block;font:700 12px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#191822;background:var(--solar);padding:7px 12px 6px;border-radius:4px 12px 4px 10px;transform:rotate(-1.2deg)}
+.hname{font:800 44px/1 var(--card-serif);margin:12px 0 4px}
+.hsci{font:600 17px/1.3 var(--card-serif);margin:0;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.hbody h3{margin:16px 0 5px;font:700 12px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-coral)}
+.hbody p,.hbody li{font:500 15.5px/1.6 var(--sans);margin:0}
+.hbody ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hbody li{position:relative;padding-left:22px}
+.hbody li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--solar);box-shadow:inset 0 0 0 1px #e5b400}
+.hbody .hl{padding:6px 12px 5px;border-radius:4px 12px 4px 10px}
+.hbody .hcarry{font:italic 700 25px/1.28 var(--card-serif);margin-top:8px}
+.hbody details{margin:14px 0 0;border-top:1px solid var(--rule-pink)}
+.hbody summary{font-size:12px;letter-spacing:.11em}
+.hbody summary::after{font-size:20px}
+.hcites a{color:var(--ink);text-underline-offset:3px}
+.hbody .hlimits{background:#fff9ea;border:1px dashed #d6c49a;border-radius:10px;padding:10px 14px;margin:12px 0 6px;font-size:14px}
+.asks-h{font:700 clamp(24px,2.8vw,30px)/1.15 var(--serif);margin:40px 0 14px}
 .asks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .asks li{background:#ffffffe6;border:1px solid #C9DCDD;border-top:8px solid var(--dot);border-radius:16px;padding:18px 18px 16px}
 .asks .ic{display:block;width:60px;height:60px;margin:0 0 12px}
 .asks .w{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-line);margin:0 0 8px}
-.asks h2{font:italic 700 24px/1.22 var(--serif);color:var(--deep);margin:0 0 10px}
+.asks h3{font:italic 700 24px/1.22 var(--serif);color:var(--deep);margin:0 0 10px}
 .asks p{font:500 15px/1.6 var(--sans);margin:0}
 .checkin .story{background:var(--grain),var(--paper);color:var(--ink);border-radius:22px;box-shadow:0 0 0 1px #ead9b5,0 20px 36px -26px #12393A88;padding:26px 28px;margin:26px 0 0;max-width:860px}
 .checkin .story h2{margin:0 0 12px;font:700 12px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase}
@@ -249,6 +267,7 @@ dialog::backdrop{background:#12393Acc}
 .rwrap .front{position:sticky;top:84px;min-height:0}
 
 @media (max-width:900px){
+  .hcard{grid-template-columns:1fr}.hart{padding:16px 16px 0}.human{max-width:360px;margin:0 auto}
   .asks,.checkin .next ul{grid-template-columns:1fr 1fr}
   .method .panels{grid-template-columns:1fr}
   .hero{grid-template-columns:1fr;gap:18px}
@@ -270,6 +289,7 @@ dialog::backdrop{background:#12393Acc}
   .grid{grid-template-columns:minmax(0,340px);justify-content:center}
 }
 @media (max-width:420px){
+  .hbody{padding:20px 18px 18px}
   .tabs,.checkin{padding-left:16px;padding-right:16px}.checkin .story{padding:20px 18px}
   .roster{grid-template-columns:repeat(4,48px)}
   .hero,.cats,.coll,.method{padding-left:16px;padding-right:16px}
@@ -348,12 +368,54 @@ dialog::backdrop{background:#12393Acc}
     <h1 id="ci-title" tabindex="-1">Check in with yourself</h1>
     <p class="edition">There is no rush here.</p>
     <p class="lede">You are part of nature too. Before you look to another living thing, you can start with yourself. These questions are only for you, and there is nothing to fill in.</p>
-    <p class="sci-note">Your nervous system keeps track of what is happening inside your body, often without you noticing. Scientists call this <a href="https://doi.org/10.1016/j.bpsc.2017.12.004" target="_blank" rel="noopener">interoception</a>.</p>
+    <article class="hcard" aria-labelledby="hc-name">
+      <div class="hart"><svg class="human" viewBox="0 0 360 446" role="img" aria-label="A simple human figure with one hand resting on the heart and the other on the belly, three threads passing behind." fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <defs><pattern id="hd" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2.500" cy="2.500" r="1.500" fill="#F187D4"/></pattern></defs>
+        <rect width="360" height="446" fill="#FFE9C7"/><rect y="236" width="360" height="210" fill="#5FC9C0"/><rect width="360" height="236" fill="url(#hd)"/>
+        <circle cx="180" cy="150" r="124" fill="#FFD52E"/>
+        <g stroke-width="15"><path d="M-10 196C70 160 110 250 180 236S300 180 370 214" stroke="#12393A"/><path d="M-10 196C70 160 110 250 180 236S300 180 370 214" stroke="#FF5048" stroke-width="10"/><path d="M-10 262C70 232 110 292 180 280S300 236 370 268" stroke="#12393A"/><path d="M-10 262C70 232 110 292 180 280S300 236 370 268" stroke="#2546C7" stroke-width="10"/><path d="M-10 328C70 304 110 344 180 332S300 296 370 324" stroke="#12393A"/><path d="M-10 328C70 304 110 344 180 332S300 296 370 324" stroke="#C4ED35" stroke-width="10"/></g>
+        <path d="M162 138h36v34c26 6 66 12 76 40 8 60-6 130-4 240H90c2-110-12-180-4-240 10-28 50-34 76-40z" fill="#2546C7" stroke="#12393A" stroke-width="3"/>
+        <circle cx="180" cy="104" r="45" fill="#2546C7" stroke="#12393A" stroke-width="3"/>
+        <circle cx="208" cy="246" r="46" fill="#FFD52E" opacity=".95"/><circle cx="208" cy="246" r="30" fill="#FF5048" opacity=".55"/>
+        <path d="M262 222C292 270 300 330 282 350C262 366 232 362 206 356" stroke="#12393A" stroke-width="43"/><path d="M262 222C292 270 300 330 282 350C262 366 232 362 206 356" stroke="#6F8BEA" stroke-width="37"/><g transform="translate(180 352) rotate(184)"><path d="M-22-15C-6-22 14-20 28-13c7 4 7 22 0 26-14 7-36 8-50 2z" fill="#FF8A7E" stroke="#12393A" stroke-width="3"/><path d="M4-7h23M4 0h25M4 7h23" stroke="#12393A" stroke-width="2"/></g>
+        <path d="M98 222C64 276 62 316 80 322C104 326 140 292 168 268" stroke="#12393A" stroke-width="43"/><path d="M98 222C64 276 62 316 80 322C104 326 140 292 168 268" stroke="#6F8BEA" stroke-width="37"/><g transform="translate(196 250) rotate(-34)"><path d="M-22-15C-6-22 14-20 28-13c7 4 7 22 0 26-14 7-36 8-50 2z" fill="#FF8A7E" stroke="#12393A" stroke-width="3"/><path d="M4-7h23M4 0h25M4 7h23" stroke="#12393A" stroke-width="2"/></g>
+      </svg></div>
+      <div class="hbody">
+        <span class="htag">Start here</span>
+        <h2 class="hname" id="hc-name">Human</h2>
+        <p class="hsci"><i>Homo sapiens</i> · Noticing</p>
+        <h3>Field observation</h3>
+        <p>Human bodies carry stress and loss. It can show up as tight shoulders, a tense jaw, restless sleep, little appetite, or a mind that keeps losing its place.</p>
+        <h3>Biological function</h3>
+        <p>Sense changing needs from within.</p>
+        <h3>A little about being human</h3>
+        <ul>
+          <li><b>Your body keeps you informed.</b> Your nervous system tracks what is happening inside you, often without you noticing. Scientists call this interoception.</li>
+          <li><b>Grief is physical too.</b> Sleep, appetite and concentration can all change after a loss. For most people, much of this settles with time.</li>
+          <li><b>Gentleness reaches the body.</b> In one study, people rested a hand on their heart and belly for 20 seconds. Their stress hormone levels ran lower, even though they didn’t report feeling calmer.</li>
+        </ul>
+        <h3>Design principle</h3>
+        <p><b>Offer small, optional steps, without strict rules or timers, so a tired person never feels pressured to do more than feels comfortable.</b></p>
+        <h3><span class="hl y">Something to carry with you</span></h3>
+        <p class="hcarry">You don’t have to feel calmer for gentleness to count.</p>
+        <details><summary>Explore the science</summary>
+          <ul class="hcites">
+            <li><a href="https://doi.org/10.1016/j.bpsc.2017.12.004" target="_blank" rel="noopener">Khalsa et al. (2018). Interoception and mental health: a roadmap.</a></li>
+            <li><a href="https://mider.openrepository.com/items/e4a6807d-1533-469c-b6ab-c82c753474a6" target="_blank" rel="noopener">Scoping review: the effect of psychological stress on masticatory (jaw) muscle electromyography.</a></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/27832595/" target="_blank" rel="noopener">Psychosocial stress alters the strength of reticulospinal input to the human upper trapezius (shoulder muscle).</a></li>
+            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6844541" target="_blank" rel="noopener">O’Connor (2019). Grief: a brief history of research on how body, mind, and brain adapt.</a></li>
+            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9216399" target="_blank" rel="noopener">Dreisoerner et al. (2021). Self-soothing touch and being hugged reduce cortisol responses to stress.</a></li>
+          </ul>
+          <p class="hlimits"><b>Limits of this research.</b> Everyone’s body responds differently, and these signs can have other causes. The touch study followed 159 healthy young adults, mostly students, through one stressful task. Heart rate did not change, and it did not study grief or depression.</p>
+        </details>
+      </div>
+    </article>
+    <h2 class="asks-h">Four questions to ask yourself</h2>
     <ol class="asks">
-      <li style="--dot:var(--c-loss)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="18" r="10" fill="#fff"/><path d="M8 57c0-15 8-22 24-22s24 7 24 22z" fill="#fff"/><circle cx="17" cy="45" r="5.5" fill="#FF5048"/><circle cx="47" cy="45" r="5.5" fill="#FF5048"/><path d="M6 34l-3-4M11 30l-1-5M58 34l3-4M53 30l1-5"/></svg><p class="w">Where</p><h2>Where do I hold tension?</h2><p>It might be your jaw, your shoulders or your hands. It might also show in how you shut a door, wash a dish or type a message.</p></li>
-      <li style="--dot:var(--c-restoration)"><svg class="ic" viewBox="11 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h36l-5 48H19z" fill="#fff"/><path d="M17.4 41c5-3 9 3 14.6 0s9.600-3 14.600 0L45 56H19z" fill="#6F8BEA"/><path d="M39 20h6M38.500 29h5"/></svg><p class="w">What</p><h2>What tells me I’m running low?</h2><p>You might notice it in your energy, your emotions, your patience or how much you have room for.</p></li>
-      <li style="--dot:var(--c-receiving)"><svg class="ic" viewBox="7 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 28h36v14a14 14 0 0 1-14 14h-8a14 14 0 0 1-14-14z" fill="#C4ED35"/><path d="M46 32h5a6 6 0 0 1 0 13h-5.500"/><path d="M20 20c-4-5 4-7 0-13M29 20c-4-5 4-7 0-13M38 20c-4-5 4-7 0-13"/></svg><p class="w">When</p><h2>When could I check in each day?</h2><p>Thirty seconds can be enough, inside something you already do: in the shower, while the kettle heats, or before you open the car door.</p></li>
-      <li style="--dot:#5FC9C0"><svg class="ic" viewBox="5 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 49C10 30 24 9 54 8c2 25-14 45-39 41z" fill="#5FC9C0"/><path d="M8 57C18 42 29 30 43 19M24 39l-1-13M33 29.500l0-12M22 42l14 1M31 32l14 0"/></svg><p class="w">How</p><h2>How could the next thing be gentler?</h2><p>You don’t have to stop what you’re doing. You can keep going, with a little more care for yourself.</p></li>
+      <li style="--dot:var(--c-loss)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="18" r="10" fill="#fff"/><path d="M8 57c0-15 8-22 24-22s24 7 24 22z" fill="#fff"/><circle cx="17" cy="45" r="5.5" fill="#FF5048"/><circle cx="47" cy="45" r="5.5" fill="#FF5048"/><path d="M6 34l-3-4M11 30l-1-5M58 34l3-4M53 30l1-5"/></svg><p class="w">Where</p><h3>Where do I hold tension?</h3><p>It might be your jaw, your shoulders or your hands. It might also show in how you shut a door, wash a dish or type a message.</p></li>
+      <li style="--dot:var(--c-restoration)"><svg class="ic" viewBox="11 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h36l-5 48H19z" fill="#fff"/><path d="M17.4 41c5-3 9 3 14.6 0s9.600-3 14.600 0L45 56H19z" fill="#6F8BEA"/><path d="M39 20h6M38.500 29h5"/></svg><p class="w">What</p><h3>What tells me I’m running low?</h3><p>You might notice it in your energy, your emotions, your patience or how much you have room for.</p></li>
+      <li style="--dot:var(--c-receiving)"><svg class="ic" viewBox="7 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 28h36v14a14 14 0 0 1-14 14h-8a14 14 0 0 1-14-14z" fill="#C4ED35"/><path d="M46 32h5a6 6 0 0 1 0 13h-5.500"/><path d="M20 20c-4-5 4-7 0-13M29 20c-4-5 4-7 0-13M38 20c-4-5 4-7 0-13"/></svg><p class="w">When</p><h3>When could I check in each day?</h3><p>Even thirty seconds is a place to start. It can sit inside something you already do: in the shower, while the kettle heats, or before you open the car door.</p></li>
+      <li style="--dot:#5FC9C0"><svg class="ic" viewBox="5 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 49C10 30 24 9 54 8c2 25-14 45-39 41z" fill="#5FC9C0"/><path d="M8 57C18 42 29 30 43 19M24 39l-1-13M33 29.500l0-12M22 42l14 1M31 32l14 0"/></svg><p class="w">How</p><h3>How could the next thing be gentler?</h3><p>You don’t have to stop what you’re doing. You can keep going, with a little more care for yourself. If it feels comfortable, rest a hand on your heart.</p></li>
     </ol>
     <div class="story">
       <h2><span class="hl p">An example from my own day</span></h2>

@@ -61,6 +61,38 @@ a{color:inherit}
 .foot .support a{color:var(--teal);text-underline-offset:3px}
 .foot .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 
+/* tabs: the cards, and check in with yourself */
+.tabs{max-width:1200px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px}
+.tabs a{font:600 14px/1.3 var(--sans);color:var(--deep);background:#fff;border:1.5px solid var(--deep);border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;text-align:center;text-decoration:none}
+.tabs a:hover{background:#EAF7F8}
+.tabs a[aria-current="page"]{background:var(--deep);color:#fff}
+[data-view][hidden]{display:none}
+
+/* check in */
+.checkin{max-width:1200px;margin:0 auto;padding:40px 28px 0}
+.checkin .lede{max-width:680px}
+.checkin .sci-note{font:500 15px/1.6 var(--sans);max-width:680px;margin:0 0 26px;color:#2c4a4b}
+.checkin .sci-note a{color:var(--teal);text-underline-offset:3px}
+.asks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.asks li{background:#ffffffe6;border:1px solid #C9DCDD;border-top:8px solid var(--dot);border-radius:16px;padding:18px 18px 16px}
+.asks .w{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-line);margin:0 0 8px}
+.asks h2{font:italic 700 24px/1.22 var(--serif);color:var(--deep);margin:0 0 10px}
+.asks p{font:500 15px/1.6 var(--sans);margin:0}
+.checkin .story{background:var(--grain),var(--paper);color:var(--ink);border-radius:22px;box-shadow:0 0 0 1px #ead9b5,0 20px 36px -26px #12393A88;padding:26px 28px;margin:26px 0 0;max-width:860px}
+.checkin .story h2{margin:0 0 12px;font:700 12px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase}
+.checkin .story .hl{padding:6px 12px 5px;border-radius:4px 12px 4px 10px}
+.checkin .story p{font:600 17px/1.6 var(--sans);margin:0 0 12px}
+.checkin .story p:last-child{font:italic 700 24px/1.28 var(--card-serif);margin:0}
+.checkin .ease{font:500 16px/1.6 var(--sans);max-width:680px;margin:24px 0 0}
+.checkin .next{margin:40px 0 0}
+.checkin .next h2{font:700 clamp(24px,2.8vw,30px)/1.15 var(--serif);margin:0 0 14px}
+.checkin .next ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.checkin .next button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1.5px solid var(--deep);border-radius:16px;padding:10px 14px;cursor:pointer;color:var(--deep);font:600 15px/1.35 var(--sans)}
+.checkin .next button:hover{background:#EAF7F8}
+.checkin .next img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.checkin .next small{display:block;font:500 13px/1.4 var(--sans);color:var(--teal-line)}
+.checkin .credit{font:500 13.5px/1.6 var(--sans);color:#2c4a4b;margin:28px 0 0}
+
 /* hero */
 .hero{max-width:1200px;margin:0 auto;padding:44px 28px 8px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
 .eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}
@@ -218,6 +250,7 @@ dialog::backdrop{background:#12393Acc}
 .rwrap .front{position:sticky;top:84px;min-height:0}
 
 @media (max-width:900px){
+  .asks,.checkin .next ul{grid-template-columns:1fr 1fr}
   .method .panels{grid-template-columns:1fr}
   .hero{grid-template-columns:1fr;gap:18px}
   .rwrap{grid-template-columns:minmax(0,440px);padding:14px 12px 22px}
@@ -226,6 +259,8 @@ dialog::backdrop{background:#12393Acc}
   .rwrap[data-side="front"] .back,.rwrap[data-side="back"] .front{display:none}
 }
 @media (max-width:600px){
+  .asks,.checkin .next ul{grid-template-columns:1fr}
+  .tabs a{flex:1;justify-content:center;padding:8px 12px}
   .rbar{padding:8px 10px;gap:6px}
   .rbar .where{font-size:11px;width:100%}
   .rbtns{gap:6px;width:100%}
@@ -236,6 +271,7 @@ dialog::backdrop{background:#12393Acc}
   .grid{grid-template-columns:minmax(0,340px);justify-content:center}
 }
 @media (max-width:420px){
+  .tabs,.checkin{padding-left:16px;padding-right:16px}.checkin .story{padding:20px 18px}
   .roster{grid-template-columns:repeat(4,48px)}
   .site,.hero,.cats,.coll,.method{padding-left:16px;padding-right:16px}
   .btn .t{display:none}
@@ -256,7 +292,13 @@ dialog::backdrop{background:#12393Acc}
   <span class="crumb">Questions for Nature</span>
 </header>
 
+<nav class="tabs" aria-label="Tapestry of Care">
+  <a href="#cards" data-tab="cards" aria-current="page">The cards</a>
+  <a href="#check-in" data-tab="check-in">Check in with yourself</a>
+</nav>
+
 <main id="main">
+<div data-view="cards">
   <section class="hero" aria-labelledby="title">
     <div>
       <p class="eyebrow">Questions for Nature · Companion Collection</p>
@@ -304,6 +346,41 @@ dialog::backdrop{background:#12393Acc}
   </nav>
 
   <div id="collections"></div>
+</div>
+
+<div data-view="check-in" hidden>
+  <section class="checkin" aria-labelledby="ci-title">
+    <p class="eyebrow">Tapestry of Care</p>
+    <h1 id="ci-title" tabindex="-1">Check in with yourself</h1>
+    <p class="edition">There is no rush here.</p>
+    <p class="lede">You are part of nature too. Before you look to another living thing, you can start with yourself. These questions are only for you, and there is nothing to fill in.</p>
+    <p class="sci-note">Your nervous system keeps track of what is happening inside your body, often without you noticing. Scientists call this <a href="https://doi.org/10.1016/j.bpsc.2017.12.004" target="_blank" rel="noopener">interoception</a>.</p>
+    <ol class="asks">
+      <li style="--dot:var(--c-loss)"><p class="w">Where</p><h2>Where do I hold tension?</h2><p>It might be your jaw, your shoulders or your hands. It might also show in how you shut a door, wash a dish or type a message.</p></li>
+      <li style="--dot:var(--c-restoration)"><p class="w">What</p><h2>What tells me I’m running low?</h2><p>You might notice it in your energy, your emotions, your patience or how much you have room for.</p></li>
+      <li style="--dot:var(--c-receiving)"><p class="w">When</p><h2>When could I check in each day?</h2><p>Thirty seconds can be enough, inside something you already do: in the shower, while the kettle heats, or before you open the car door.</p></li>
+      <li style="--dot:#5FC9C0"><p class="w">How</p><h2>How could the next thing be gentler?</h2><p>You don’t have to stop what you’re doing. You can keep going, with a little more care for yourself.</p></li>
+    </ol>
+    <div class="story">
+      <h2><span class="hl p">An example from my own day</span></h2>
+      <p>One of my favorite moments to check in with myself is in the shower. If I’m splashing water on my face over and over, trying to rush through, I slow down right then and there. I start being gentle with how I wash, how I step out and how I dry off.</p>
+      <p>It’s how I can tell I’m approaching my day from a state of rushing.</p>
+    </div>
+    <p class="ease">You don’t need an answer to every question. “I’m not sure” is an answer too. If checking in with your body feels uncomfortable today, you can leave it and go <a href="#cards">straight to the cards</a>.</p>
+    <div class="next">
+      <h2>If you noticed something, start with a card</h2>
+      <ul>
+        <li><button type="button" data-card="01"><img src="art/card-01.jpg" alt="" loading="lazy"><span>I’m missing someone<small>African savanna elephant</small></span></button></li>
+        <li><button type="button" data-card="04"><img src="art/card-04.jpg" alt="" loading="lazy"><span>I’m low on energy<small>Emperor penguin</small></span></button></li>
+        <li><button type="button" data-card="05"><img src="art/card-05.jpg" alt="" loading="lazy"><span>I’m low on company<small>Prairie vole</small></span></button></li>
+        <li><button type="button" data-card="06"><img src="art/card-06.jpg" alt="" loading="lazy"><span>I’m low on joy<small>European starling</small></span></button></li>
+        <li><button type="button" data-card="07"><img src="art/card-07.jpg" alt="" loading="lazy"><span>I’m carrying too much<small>Western honeybee</small></span></button></li>
+        <li><button type="button" data-card="08"><img src="art/card-08.jpg" alt="" loading="lazy"><span>It’s hard to ask for help<small>Namib fog-basking beetle</small></span></button></li>
+      </ul>
+    </div>
+    <p class="credit">The where, what and when questions were inspired by a doula workshop on self-care.</p>
+  </section>
+</div>
 </main>
 
 <footer class="foot">
@@ -467,7 +544,7 @@ dialog::backdrop{background:#12393Acc}
   function open(i, from){ opener = from || null; show(i); if(!dlg.open) dlg.showModal(); document.getElementById('rClose').focus(); }
   function close(){ dlg.close(); }
   dlg.addEventListener('close', function(){
-    history.replaceState(null,'',location.pathname+location.search);
+    history.replaceState(null,'',location.pathname+location.search+(view==='check-in' ? '#check-in' : ''));
     var t = opener || document.querySelector('#tile-'+cards[cur].id+' .open'); if(t) t.focus();
   });
   document.getElementById('roster').addEventListener('click', function(e){
@@ -490,7 +567,23 @@ dialog::backdrop{background:#12393Acc}
     if(e.key==='ArrowRight'){ show(cur+1, true); } else if(e.key==='ArrowLeft'){ show(cur-1, true); }
   });
 
+  // tabs
+  var view = 'cards';
+  function setView(v, focus){
+    view = v;
+    document.querySelectorAll('[data-view]').forEach(function(d){ d.hidden = d.dataset.view!==v; });
+    document.querySelectorAll('.tabs a').forEach(function(a){ if(a.dataset.tab===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    if(v==='cards') equalize();
+    if(focus){ window.scrollTo(0,0); if(v==='check-in') document.getElementById('ci-title').focus({preventScroll:true}); }
+  }
+  document.querySelectorAll('a[href="#cards"],a[href="#check-in"]').forEach(function(a){ a.addEventListener('click', function(e){
+    e.preventDefault(); var v = a.hash.slice(1); if(v!==view) history.pushState(null,'', v==='cards' ? location.pathname+location.search : a.hash); setView(v, true);
+  }); });
+  window.addEventListener('popstate', function(){ if(!dlg.open) setView(location.hash==='#check-in' ? 'check-in' : 'cards'); });
+  document.querySelectorAll('.next [data-card]').forEach(function(b){ b.addEventListener('click', function(){ open(cards.findIndex(function(c){ return c.id===b.dataset.card; }), b); }); });
+
   // deep links
+  if(location.hash==='#check-in') setView('check-in');
   var m = location.hash.match(/^#card-(\d\d)$/);
   if(m){ var i = cards.findIndex(function(c){ return c.id===m[1]; }); if(i>=0) open(i); }
   else if(['#loss','#restoration','#receiving'].indexOf(location.hash)>=0){ setFilter(location.hash.slice(1), true); }

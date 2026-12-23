@@ -1,6 +1,6 @@
 # Tapestry of Care · the edition written for one person
 
-Formerly The Ecology of Care. The first address, `/cards/ecology-of-care/`, was already shared: keep the forwarding page there so that link and its card links keep working. `/cards/tapestry-of-care/` is the general version; its page shell is the same apart from the `cards.js` version number, so make layout changes in both.
+Formerly The Ecology of Care. The first address, `/cards/ecology-of-care/`, was already shared: keep the forwarding page there so that link and its card links keep working. `/cards/tapestry-of-care/` is the general version; its page shell is the same apart from the `cards.js` version number and its "Check in with yourself" tab, so make layout changes in both.
 
 Twelve interactive Questions for Nature cards (Risograph 2), in three sections: Living with Loss (01–03), Creating Conditions for Restoration (04–07) and Creating Conditions for Receiving (08–12).
 

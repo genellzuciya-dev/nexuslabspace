@@ -18,6 +18,9 @@ Research notes:
 - Do not promise that thirty seconds of breathing works. A systematic review of breathing practices (Bentley et al. 2023, PMC10741869) found that effective ones avoided sessions under five minutes.
 - Art: `art/human-figure.webp` (human card) and `art/human-hands.webp` (shower example), supplied by Genell.
 
+## Resources
+Third tab (`#resources`), copy in `index.html` under `data-view="resources"`. `#holding-space` links straight to the guide for supporting a family after the death of a child. Keep it free of names, places and details of any real family. Directory links were checked December 2026: recheck now and then. Ticked items in the help list are never saved.
+
 ## Header
 Logo mark: `art/tapestry-mark.svg` (also the browser tab icon). Braided threads: `art/braid.svg`, repeated across the page. Both are drawn in the section colors.
 

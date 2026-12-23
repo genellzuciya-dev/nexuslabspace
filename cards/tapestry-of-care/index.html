@@ -69,20 +69,21 @@ a{color:inherit}
 /* check in */
 .checkin{max-width:1200px;margin:0 auto;padding:40px 28px 0}
 .checkin .lede{max-width:680px}
-.hcard{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);background:var(--grain),var(--paper);color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #ead9b5,0 20px 36px -22px #12393A88;margin:26px 0 0}
-.hart{padding:18px 0 18px 18px;align-self:center}
+.hcard{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);grid-template-areas:"art body" "keep body";grid-template-rows:auto 1fr;background:var(--grain),var(--paper);color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #ead9b5,0 20px 36px -22px #12393A88;margin:26px 0 0}
+.hart{grid-area:art;padding:18px 0 0 18px}
+.hkeep{grid-area:keep;padding:0 10px 24px 20px;align-self:center}
 .human{display:block;width:100%;height:auto;border-radius:10px}
-.hbody{padding:24px 30px 22px}
+.hbody{grid-area:body;padding:24px 30px 22px}
 .htag{display:inline-block;font:700 12px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#191822;background:var(--solar);padding:7px 12px 6px;border-radius:4px 12px 4px 10px;transform:rotate(-1.2deg)}
 .hname{font:800 44px/1 var(--card-serif);margin:12px 0 4px}
 .hsci{font:600 17px/1.3 var(--card-serif);margin:0;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
-.hbody h3{margin:16px 0 5px;font:700 12px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-coral)}
+.hcard h3{margin:16px 0 5px;font:700 12px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-coral)}
 .hbody p,.hbody li{font:500 15.5px/1.6 var(--sans);margin:0}
 .hbody ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .hbody li{position:relative;padding-left:22px}
 .hbody li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--solar);box-shadow:inset 0 0 0 1px #e5b400}
-.hbody .hl{padding:6px 12px 5px;border-radius:4px 12px 4px 10px}
-.hbody .hcarry{font:italic 700 25px/1.28 var(--card-serif);margin-top:8px}
+.hcard .hl{padding:6px 12px 5px;border-radius:4px 12px 4px 10px}
+.hcard .hcarry{font:italic 700 clamp(25px,2.8vw,36px)/1.24 var(--card-serif);margin:8px 0 0}
 .hbody details{margin:14px 0 0;border-top:1px solid var(--rule-pink)}
 .hbody summary{font-size:12px;letter-spacing:.11em}
 .hbody summary::after{font-size:20px}
@@ -95,7 +96,8 @@ a{color:inherit}
 .asks .w{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-line);margin:0 0 8px}
 .asks h3{font:italic 700 24px/1.22 var(--serif);color:var(--deep);margin:0 0 10px}
 .asks p{font:500 15px/1.6 var(--sans);margin:0}
-.checkin .story{background:var(--grain),var(--paper);color:var(--ink);border-radius:22px;box-shadow:0 0 0 1px #ead9b5,0 20px 36px -26px #12393A88;padding:26px 28px;margin:26px 0 0;max-width:860px}
+.checkin .story{background:var(--grain),var(--paper);color:var(--ink);border-radius:22px;box-shadow:0 0 0 1px #ead9b5,0 20px 36px -26px #12393A88;padding:26px 28px;margin:26px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:36px;align-items:center}
+.checkin .story img{display:block;width:100%;height:auto;border-radius:10px}
 .checkin .story h2{margin:0 0 12px;font:700 12px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase}
 .checkin .story .hl{padding:6px 12px 5px;border-radius:4px 12px 4px 10px}
 .checkin .story p{font:600 17px/1.6 var(--sans);margin:0 0 12px}
@@ -267,7 +269,7 @@ dialog::backdrop{background:#12393Acc}
 .rwrap .front{position:sticky;top:84px;min-height:0}
 
 @media (max-width:900px){
-  .hcard{grid-template-columns:1fr}.hart{padding:16px 16px 0}.human{max-width:360px;margin:0 auto}
+  .hcard{grid-template-columns:1fr;grid-template-areas:"art" "body" "keep";grid-template-rows:auto}.hart{padding:16px 16px 0}.hkeep{padding:0 30px 26px}.hcard .hkeep h3{margin-top:0}
   .asks,.checkin .next ul{grid-template-columns:1fr 1fr}
   .method .panels{grid-template-columns:1fr}
   .hero{grid-template-columns:1fr;gap:18px}
@@ -277,6 +279,7 @@ dialog::backdrop{background:#12393Acc}
   .rwrap[data-side="front"] .back,.rwrap[data-side="back"] .front{display:none}
 }
 @media (max-width:600px){
+  .checkin .story{grid-template-columns:1fr;gap:18px}
   .asks,.checkin .next ul{grid-template-columns:1fr}
   .tabs a{flex:1;justify-content:center;padding:8px 12px}
   .rbar{padding:8px 10px;gap:6px}
@@ -289,7 +292,7 @@ dialog::backdrop{background:#12393Acc}
   .grid{grid-template-columns:minmax(0,340px);justify-content:center}
 }
 @media (max-width:420px){
-  .hbody{padding:20px 18px 18px}
+  .hbody{padding:20px 18px 18px}.hkeep{padding:0 18px 22px}
   .tabs,.checkin{padding-left:16px;padding-right:16px}.checkin .story{padding:20px 18px}
   .roster{grid-template-columns:repeat(4,48px)}
   .hero,.cats,.coll,.method{padding-left:16px;padding-right:16px}
@@ -369,17 +372,7 @@ dialog::backdrop{background:#12393Acc}
     <p class="edition">There is no rush here.</p>
     <p class="lede">You are part of nature too. Before you look to another living thing, you can start with yourself. These questions are only for you, and there is nothing to fill in.</p>
     <article class="hcard" aria-labelledby="hc-name">
-      <div class="hart"><svg class="human" viewBox="0 0 360 446" role="img" aria-label="A simple human figure with one hand resting on the heart and the other on the belly, three threads passing behind." fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <defs><pattern id="hd" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2.500" cy="2.500" r="1.500" fill="#F187D4"/></pattern></defs>
-        <rect width="360" height="446" fill="#FFE9C7"/><rect y="236" width="360" height="210" fill="#5FC9C0"/><rect width="360" height="236" fill="url(#hd)"/>
-        <circle cx="180" cy="150" r="124" fill="#FFD52E"/>
-        <g stroke-width="15"><path d="M-10 196C70 160 110 250 180 236S300 180 370 214" stroke="#12393A"/><path d="M-10 196C70 160 110 250 180 236S300 180 370 214" stroke="#FF5048" stroke-width="10"/><path d="M-10 262C70 232 110 292 180 280S300 236 370 268" stroke="#12393A"/><path d="M-10 262C70 232 110 292 180 280S300 236 370 268" stroke="#2546C7" stroke-width="10"/><path d="M-10 328C70 304 110 344 180 332S300 296 370 324" stroke="#12393A"/><path d="M-10 328C70 304 110 344 180 332S300 296 370 324" stroke="#C4ED35" stroke-width="10"/></g>
-        <path d="M162 138h36v34c26 6 66 12 76 40 8 60-6 130-4 240H90c2-110-12-180-4-240 10-28 50-34 76-40z" fill="#2546C7" stroke="#12393A" stroke-width="3"/>
-        <circle cx="180" cy="104" r="45" fill="#2546C7" stroke="#12393A" stroke-width="3"/>
-        <circle cx="208" cy="246" r="46" fill="#FFD52E" opacity=".95"/><circle cx="208" cy="246" r="30" fill="#FF5048" opacity=".55"/>
-        <path d="M262 222C292 270 300 330 282 350C262 366 232 362 206 356" stroke="#12393A" stroke-width="43"/><path d="M262 222C292 270 300 330 282 350C262 366 232 362 206 356" stroke="#6F8BEA" stroke-width="37"/><g transform="translate(180 352) rotate(184)"><path d="M-22-15C-6-22 14-20 28-13c7 4 7 22 0 26-14 7-36 8-50 2z" fill="#FF8A7E" stroke="#12393A" stroke-width="3"/><path d="M4-7h23M4 0h25M4 7h23" stroke="#12393A" stroke-width="2"/></g>
-        <path d="M98 222C64 276 62 316 80 322C104 326 140 292 168 268" stroke="#12393A" stroke-width="43"/><path d="M98 222C64 276 62 316 80 322C104 326 140 292 168 268" stroke="#6F8BEA" stroke-width="37"/><g transform="translate(196 250) rotate(-34)"><path d="M-22-15C-6-22 14-20 28-13c7 4 7 22 0 26-14 7-36 8-50 2z" fill="#FF8A7E" stroke="#12393A" stroke-width="3"/><path d="M4-7h23M4 0h25M4 7h23" stroke="#12393A" stroke-width="2"/></g>
-      </svg></div>
+      <div class="hart"><img class="human" src="art/human-figure.webp" width="1100" height="749" alt="A blue human figure with one hand resting on the heart and the other on the belly, in front of a golden sun, with leaves and bands of color on each side."></div>
       <div class="hbody">
         <span class="htag">Start here</span>
         <h2 class="hname" id="hc-name">Human</h2>
@@ -396,8 +389,6 @@ dialog::backdrop{background:#12393Acc}
         </ul>
         <h3>Design principle</h3>
         <p><b>Offer small, optional steps, without strict rules or timers, so a tired person never feels pressured to do more than feels comfortable.</b></p>
-        <h3><span class="hl y">Something to carry with you</span></h3>
-        <p class="hcarry">You don’t have to feel calmer for gentleness to count.</p>
         <details><summary>Explore the science</summary>
           <ul class="hcites">
             <li><a href="https://doi.org/10.1016/j.bpsc.2017.12.004" target="_blank" rel="noopener">Khalsa et al. (2018). Interoception and mental health: a roadmap.</a></li>
@@ -409,6 +400,10 @@ dialog::backdrop{background:#12393Acc}
           <p class="hlimits"><b>Limits of this research.</b> Everyone’s body responds differently, and these signs can have other causes. The touch study followed 159 healthy young adults, mostly students, through one stressful task. Heart rate did not change, and it did not study grief or depression.</p>
         </details>
       </div>
+      <div class="hkeep">
+        <h3><span class="hl y">Something to carry with you</span></h3>
+        <p class="hcarry">You don’t have to feel calmer for gentleness to count.</p>
+      </div>
     </article>
     <h2 class="asks-h">Four questions to ask yourself</h2>
     <ol class="asks">
@@ -418,9 +413,12 @@ dialog::backdrop{background:#12393Acc}
       <li style="--dot:#5FC9C0"><svg class="ic" viewBox="5 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 49C10 30 24 9 54 8c2 25-14 45-39 41z" fill="#5FC9C0"/><path d="M8 57C18 42 29 30 43 19M24 39l-1-13M33 29.500l0-12M22 42l14 1M31 32l14 0"/></svg><p class="w">How</p><h3>How could the next thing be gentler?</h3><p>You don’t have to stop what you’re doing. You can keep going, with a little more care for yourself. If it feels comfortable, rest a hand on your heart.</p></li>
     </ol>
     <div class="story">
+      <div class="stext">
       <h2><span class="hl p">An example from my own day</span></h2>
       <p>One of my favorite moments to check in with myself is in the shower. If I’m splashing water on my face over and over, trying to rush through, I slow down right then and there. I start being gentle with how I wash, how I step out and how I dry off.</p>
       <p>It’s how I can tell I’m approaching my day from a state of rushing.</p>
+      </div>
+      <img src="art/human-hands.webp" width="800" height="1000" loading="lazy" alt="Two cupped hands holding water, with drops falling into ripples below, surrounded by pink and green leaves.">
     </div>
     <p class="ease">You don’t need an answer to every question. “I’m not sure” is an answer too. If checking in with your body feels uncomfortable today, you can leave it and go <a href="#cards">straight to the cards</a>.</p>
     <div class="next">

@@ -16,7 +16,7 @@ A second tab on this page only (`#check-in`). Its copy is in `index.html`, under
 Research notes:
 - 20 seconds comes from the self-soothing touch trial (Dreisoerner et al. 2021). Cortisol was lower than in the control group; heart rate and self-reported stress did not differ.
 - Do not promise that thirty seconds of breathing works. A systematic review of breathing practices (Bentley et al. 2023, PMC10741869) found that effective ones avoided sessions under five minutes.
-- The figure is a drawn placeholder. To replace it, swap the `<svg class="human">` for an image.
+- Art: `art/human-figure.webp` (human card) and `art/human-hands.webp` (shower example), supplied by Genell.
 
 ## Edit
 All card copy is in `cards.js`. After a change, bump `?v=` on its script tag in `index.html`. The folder has its own copy of the art, so either page can change or be removed without affecting the other.

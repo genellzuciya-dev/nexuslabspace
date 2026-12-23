@@ -32,7 +32,7 @@ window.ECOLOGY_OF_CARE = {
         "Scientists are still investigating why. These observations do not establish that elephants selectively mourn specific relatives."
       ],
       functionLabel: "Proposed",
-      function: "To acquire information from persistent environmental traces.",
+      function: "Explore the physical traces that remain after a life has ended.",
       designPrinciple: "Integrate opportunities to encounter meaningful traces of the past into the rhythms of everyday life.",
       lifeIntro: "Remembering your father doesn’t have to be something you set aside time for. His memory can accompany the things you already do.",
       examples: [
@@ -62,9 +62,9 @@ window.ECOLOGY_OF_CARE = {
       question: "How does nature preserve knowledge when the individuals who carry it are no longer present?",
       biology: [
         "In 2015, researchers introduced two trained birds into each experimental group. The new technique spread to an average of 75% of the birds.",
-        "The next winter, the established traditions persisted in the groups retested, despite substantial population turnover."
+        "The next winter, the established traditions persisted in the groups retested, even though many of the birds in them were new."
       ],
-      function: "Maintain learned behaviors across changes in group membership.",
+      function: "Pass learned knowledge from one community member to another, allowing shared traditions to continue even as the community changes over time.",
       mechanism: "Social learning, with birds adopting and keeping the technique most common in their group.",
       designPrinciple: "Distribute knowledge across a community so it can persist beyond its original source.",
       lifeIntro: "Your father shared different parts of himself with different people. A friend might remember a story you’ve never heard. A relative might know a recipe he loved. Someone he worked with might remember a skill he taught them. And you may already carry expressions, habits and ways of seeing the world that you learned from him.",
@@ -90,7 +90,7 @@ window.ECOLOGY_OF_CARE = {
         "Unlike a simple branching network, a lemon leaf’s veins form interconnected loops. These loops provide alternative pathways that allow fluid to travel around localized damage.",
         "Surrounding connections can help maintain resource distribution when an established pathway is interrupted."
       ],
-      function: "To maintain resource distribution following localized network damage.",
+      function: "Keep essential resources flowing through alternative pathways when a usual pathway is interrupted.",
       designPrinciple: "Establish interconnected pathways that allow essential resources to reach their destination through alternative routes.",
       lifeIntro: "Your father may have been someone you turned to for advice, encouragement, reassurance or companionship. No one can replace him. Different people can offer different kinds of care.",
       examples: [
@@ -119,7 +119,7 @@ window.ECOLOGY_OF_CARE = {
         "Emperor penguins form dynamic huddles that shelter individuals from wind, reduce exposure to cold and create a shared microclimate.",
         "Researchers estimate that penguins free to huddle have a metabolic rate about 21% lower, on average, than penguins unable to huddle effectively. Rather than generating more energy, they modify the conditions that determine how much they need."
       ],
-      function: "To sustain essential physiological processes under resource constraints.",
+      function: "Conserve energy by creating shared conditions that make essential needs easier to meet.",
       designPrinciple: "Modify surrounding conditions to reduce the energy required to maintain essential functions.",
       lifeIntro: "Depression and the pressures of preparing for exams can make even familiar activities feel more demanding. Rather than expecting yourself to find more energy, some of the demands surrounding you can become smaller.",
       examples: [
@@ -150,7 +150,7 @@ window.ECOLOGY_OF_CARE = {
         "In laboratory studies, prairie voles housed alone for several weeks showed less interest in normally rewarding experiences.",
         "In separate experiments, female prairie voles recovering from a stressor alongside bonded partners showed lower stress hormone levels and fewer anxiety-like behaviors than those recovering alone. Oxytocin signaling in the hypothalamus contributed to this response."
       ],
-      function: "To regulate physiological stress responses through social interactions.",
+      function: "Help regulate the body’s response to stress through supportive social connections.",
       designPrinciple: "Couple internal regulatory processes with supportive external relationships.",
       lifeIntro: "When experiencing depression, familiar activities may feel less rewarding. Even spending time with other people can require considerable energy. Yet connection doesn’t have to involve conversation, emotional disclosure or active participation.",
       examples: [
@@ -180,7 +180,7 @@ window.ECOLOGY_OF_CARE = {
       biology: [
         "Experiments show that starlings develop a preference for places associated with undirected singing. Further research implicates endogenous opioid signaling in facilitating this behavior."
       ],
-      function: "Sustain engagement in learned vocal behavior.",
+      function: "Sustain engagement through the rewarding qualities of an activity itself.",
       mechanism: "Intrinsic reward.",
       designPrinciple: "Make potentially rewarding activities accessible without attaching performance demands or requiring external validation.",
       lifeIntro: "Your fiddle doesn’t always have to be an instrument you’re learning to master. It can also be something you explore simply for the experience of making sound.",
@@ -210,7 +210,7 @@ window.ECOLOGY_OF_CARE = {
       biology: [
         "Experiments show that honeybee worker roles are flexible. When nurse bees are removed, older foragers can revert to nursing. Changes in colony conditions influence behavioral and physiological development."
       ],
-      function: "Maintain essential collective functions through flexible task allocation.",
+      function: "Keep essential work going by allowing responsibilities to shift as the needs of the community change.",
       mechanism: "Adaptive division of labor.",
       designPrinciple: "Adjust the distribution, timing and scope of responsibilities to match available capacity.",
       lifeIntro: "The expectations placed upon you may have remained the same, even though your circumstances have changed. Some responsibilities could be adjusted rather than carried at their usual intensity:",
@@ -241,7 +241,7 @@ window.ECOLOGY_OF_CARE = {
         "The beetle positions its body at approximately 23 degrees to the horizontal, facing into incoming fog. Water droplets accumulate on the body, merge and flow toward the mouth with assistance from gravity.",
         "In a four-species comparison, researchers found behavior more important than structural adaptations for this species’ fog collection. The beetle intercepts moisture already moving through its environment."
       ],
-      function: "To intercept and channel existing environmental moisture flows.",
+      function: "Access essential resources already flowing through the surroundings.",
       designPrinciple: "Align points of access with existing resource flows to reduce the effort required to acquire essential resources.",
       lifeIntro: "Receiving support can require more energy than you have available. Recognizing what you need, reaching out, explaining yourself and coordinating help can become responsibilities. But not every resource needs to begin with your effort.",
       examples: [
@@ -271,7 +271,7 @@ window.ECOLOGY_OF_CARE = {
         "The plant’s stems contain layers of tissue that respond differently to moisture. As water becomes scarce, they curl inward, shielding vulnerable tissues from harsh light and heat.",
         "When water returns, stems unfold through a physical, hydration-driven process that does not require active metabolism. Recovery of living processes depends on additional cellular mechanisms that preserve viability. Visible unfolding and internal physiological recovery are distinct."
       ],
-      function: "Protect living tissues during resource scarcity while preserving capacity to resume physiological activity.",
+      function: "Preserve the ability to resume living processes when favorable conditions return.",
       designPrinciple: "Preserve internal viability and enable different functions to resume without requiring simultaneous reactivation.",
       lifeIntro: "Receiving care doesn’t mean you have to demonstrate that it’s working. Expectations to feel better, become more social or return to familiar activities can become another source of pressure.",
       examples: [
@@ -300,7 +300,7 @@ window.ECOLOGY_OF_CARE = {
       biology: [
         "A 2016 study found that prey sharing was concentrated among maternal relatives, with adult females most likely to share. Researchers found no evidence of direct, equivalent reciprocity. Sustained provisioning can carry costs for providers."
       ],
-      function: "Provide resources to group members through asymmetric sharing.",
+      function: "Sustain family members through shared nourishment, even when individual contributions are unequal.",
       mechanism: "Kin-directed food provisioning.",
       designPrinciple: "Allow resources to flow asymmetrically within enduring relationships while respecting the capacity of those providing them.",
       lifeIntro: "Not every meaningful relationship operates as an exchange. Psychologists distinguish communal relationships, where people respond to one another’s needs, from relationships based on equivalent repayment. If someone offers you a meal, shares their time or makes your day easier, it doesn’t necessarily create a debt.",
@@ -332,7 +332,7 @@ window.ECOLOGY_OF_CARE = {
         "Plant roots absorb nutrients from surrounding soil; some can become depleted within their immediate reach. Fine fungal filaments called hyphae extend beyond these areas and reach smaller soil spaces.",
         "Inside root cortical cells, branching arbuscules provide interfaces for exchange. The fungus supplies mineral nutrients, especially phosphorus, while receiving plant-derived carbon compounds, including fats the fungus cannot make itself."
       ],
-      function: "Extend access to limiting nutrients through symbiotic relationships.",
+      function: "Extend access to essential resources through interconnected relationships and resource exchange.",
       designPrinciple: "Extend resource access through complementary networks that reach beyond an individual’s direct capacity.",
       lifeIntro: "Sometimes the resources you need are available, but accessing them requires considerable energy. Finding information, comparing options, making appointments and coordinating assistance can be overwhelming. You don’t have to navigate every pathway independently.",
       examples: [
@@ -357,12 +357,12 @@ window.ECOLOGY_OF_CARE = {
     {
       id: "12", translation: "functional", collection: "receiving", organism: "Matabele ant", scientificName: "Megaponera analis",
       theme: "Responsiveness", heading: "Match care to the need",
-      observation: "Matabele ants tend the wounds of injured nestmates. When wounds become infected, workers selectively apply antimicrobial secretions that help protect the injured ants from infection-related mortality.",
+      observation: "Matabele ants tend the wounds of injured nestmates. When wounds become infected, workers selectively apply antimicrobial secretions that help the injured ants survive.",
       question: "How does nature adapt the support it provides to the needs of an individual?",
       biology: [
-        "A 2023 study showed that workers distinguish infected from uninfected wounds. They apply antimicrobial secretions from their metapleural glands, reducing mortality in experimentally infected ants. Changes in surface chemicals may help them detect infection."
+        "A 2023 study showed that workers distinguish infected from uninfected wounds. They apply antimicrobial secretions from their metapleural glands, helping more of the infected ants survive. Changes in surface chemicals may help them detect infection."
       ],
-      function: "Provide condition-dependent care to injured nestmates.",
+      function: "Support survival and recovery by adapting care to changing needs.",
       mechanism: "Chemical cues and targeted wound care.",
       designPrinciple: "Match the type and timing of assistance to an individual’s needs while distributing responsibility for providing care.",
       lifeIntro: "Your needs may change from one day to the next. Sometimes companionship might be helpful. Other times, having fewer things to manage might be more valuable. With your permission, people who care about you might:",

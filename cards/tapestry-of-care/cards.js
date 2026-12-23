@@ -1,19 +1,19 @@
-/* The Ecology of Care, loved ones version: card data. One source of truth for all card copy.
+/* Tapestry of Care: card data. One source of truth for all card copy.
    Written for anyone grieving a loved one: no named relationship, gender, job or hobby.
    Edit text here; index.html renders everything from this file.
    Examples written "Lead: text" show the lead in bold. */
-window.ECOLOGY_OF_CARE = {
+window.TAPESTRY_OF_CARE = {
   /* How each card translates its biology. Each card's "translation" field uses one of these keys. */
   translations: {
     functional: { label: "Functional Translation", approach: "Biomimicry" },
     reflective: { label: "Reflective Translation", approach: "Bioinspiration" }
   },
   collections: [
-    { id: "loss", letter: "A", title: "Death and Grief", short: "Death and Grief", color: "var(--c-loss)",
+    { id: "loss", letter: "A", title: "Living with Loss", support: "Death and Grief", short: "Living with Loss", color: "var(--c-loss)",
       human: "How do I continue living when someone foundational to my life is gone?",
       nature: "How does nature maintain continuity following the loss of something foundational to its existence?",
       themes: "Remembrance · Continuity · Adaptation" },
-    { id: "restoration", letter: "B", title: "Depression", short: "Depression", color: "var(--c-restoration)",
+    { id: "restoration", letter: "B", title: "Creating Conditions for Restoration", support: "Depression", short: "Restoration", color: "var(--c-restoration)",
       human: "How does nature deal with depression, regardless of its origin?",
       nature: "How does nature sustain essential functions, regulate internal processes and create conditions for restoring functioning during and after disruption?",
       themes: "Sustaining · Regulation · Reengagement · Flexibility" },

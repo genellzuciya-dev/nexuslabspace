@@ -10,6 +10,9 @@ The first address, `/cards/ecology-of-care-loved-ones/`, forwards here and keeps
 ## Sections
 Living with Loss (small line: Death, Grief and Remembrance), Creating Conditions for Restoration (small line: Exhaustion, Overwhelm, Loneliness, Loss of Joy, Depression), Creating Conditions for Receiving (small line: Asking for Help, Accepting Care and Support). The small line is `support` in `cards.js`; the thread and filter labels are in `index.html`. Each thread in the opening artwork links to its section, and the woven part shows all twelve cards.
 
+## Check in with yourself
+A second tab on this page only (`#check-in`). Its copy is in `index.html`, under `data-view="check-in"`. Nothing is collected or saved. The interoception line is from Khalsa et al. (2018), doi 10.1016/j.bpsc.2017.12.004.
+
 ## Edit
 All card copy is in `cards.js`. After a change, bump `?v=` on its script tag in `index.html`. The folder has its own copy of the art, so either page can change or be removed without affecting the other.
 

@@ -9,15 +9,15 @@ window.TAPESTRY_OF_CARE = {
     reflective: { label: "Reflective Translation", approach: "Bioinspiration" }
   },
   collections: [
-    { id: "loss", letter: "A", title: "Living with Loss", support: "Death and Grief", short: "Living with Loss", color: "var(--c-loss)",
+    { id: "loss", letter: "A", title: "Living with Loss", support: "Death, Grief and Remembrance", short: "Living with Loss", color: "var(--c-loss)",
       human: "How do I continue living when someone foundational to my life is gone?",
       nature: "How does nature maintain continuity following the loss of something foundational to its existence?",
       themes: "Remembrance · Continuity · Adaptation" },
-    { id: "restoration", letter: "B", title: "Creating Conditions for Restoration", support: "Depression", short: "Restoration", color: "var(--c-restoration)",
+    { id: "restoration", letter: "B", title: "Creating Conditions for Restoration", support: "Exhaustion, Overwhelm, Loneliness, Loss of Joy, Depression", short: "Restoration", color: "var(--c-restoration)",
       human: "How does nature deal with depression, regardless of its origin?",
       nature: "How does nature sustain essential functions, regulate internal processes and create conditions for restoring functioning during and after disruption?",
       themes: "Sustaining · Regulation · Reengagement · Flexibility" },
-    { id: "receiving", letter: "C", title: "Creating Conditions for Receiving", short: "Receiving", color: "var(--c-receiving)",
+    { id: "receiving", letter: "C", title: "Creating Conditions for Receiving", support: "Asking for Help, Accepting Care and Support", short: "Receiving", color: "var(--c-receiving)",
       human: "How can I make it easier for nourishment or care to reach me?",
       nature: "How does nature make essential resources accessible without requiring repeated, energetically demanding efforts to acquire them?",
       themes: "Accessibility · Acceptance · Provisioning · Interdependence · Responsiveness" }

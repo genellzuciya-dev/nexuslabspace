@@ -1,6 +1,6 @@
 # The Startup Ecosystem · Discovery Edition
 
-Questions for Nature cards for startup founders. Separate from Justin's page (`/cards/justin/`) and The Ecology of Care (`/cards/ecology-of-care/`).
+Questions for Nature cards for startup founders. Separate from Justin's page (`/cards/justin/`) and Tapestry of Care (`/cards/tapestry-of-care/` and `/cards/tapestry-of-care-vance/`).
 
 ## Route
 `/cards/startup/` (unlisted: `noindex, nofollow`, not in the sitemap). Deep links: `#card-01`, `#find-support`, `#test-small`, `#build-reserves`.

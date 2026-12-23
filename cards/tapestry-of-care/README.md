@@ -1,6 +1,6 @@
 # Tapestry of Care · a companion collection
 
-The same twelve cards as `/cards/tapestry-of-care-father/`, with the "In your life" copy written for anyone grieving a loved one. It names no relationship, gender, school or hobby. The edition written for one person is at that address.
+The same twelve cards as `/cards/tapestry-of-care-vance/`, with the "In your life" copy written for anyone grieving a loved one. It names no relationship, gender, school or hobby. The edition written for one person is at that address.
 
 ## Route
 `/cards/tapestry-of-care/` (unlisted: `noindex, nofollow`, not in the sitemap).
@@ -16,4 +16,4 @@ All card copy is in `cards.js`. After a change, bump `?v=` on its script tag in 
 Keep copy neutral: "your loved one" and "they/them", and "work or school" rather than exams.
 
 ## Science
-Observations, biology, functions, design principles, research limits and citations match the original. Research checks, art status and layout notes are in `/cards/tapestry-of-care-father/README.md`; a science correction in one `cards.js` needs making in the other.
+Observations, biology, functions, design principles, research limits and citations match the original. Research checks, art status and layout notes are in `/cards/tapestry-of-care-vance/README.md`; a science correction in one `cards.js` needs making in the other.

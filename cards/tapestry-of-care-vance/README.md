@@ -5,7 +5,7 @@ Formerly The Ecology of Care. The first address, `/cards/ecology-of-care/`, was 
 Twelve interactive Questions for Nature cards (Risograph 2), in three sections: Living with Loss (01–03), Creating Conditions for Restoration (04–07) and Creating Conditions for Receiving (08–12).
 
 ## Route
-`/cards/tapestry-of-care-father/` (unlisted: `noindex, nofollow`, not in the sitemap, no analytics).
+`/cards/tapestry-of-care-vance/` (unlisted: `noindex, nofollow`, not in the sitemap, no analytics).
 Deep links: `#card-01` to `#card-12` open a card; `#loss`, `#restoration`, `#receiving` open a section.
 Justin's page (`/cards/justin/`) is unchanged.
 

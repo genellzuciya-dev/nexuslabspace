@@ -193,6 +193,8 @@ details[open] summary::after{transform:rotate(90deg)}
 .cites a{color:var(--ink);text-underline-offset:3px;word-break:break-word}
 .back .limits{background:#fff9ea;border:1px dashed #d6c49a;border-radius:10px;padding:2.4cqw 3cqw}
 .back .note{font-size:max(12.5px,3cqw);opacity:.85}
+.back .voice{display:flex;gap:1.6cqw;font-weight:600;opacity:1}
+.back .voice .star{color:var(--ink-coral)}
 .bbot{position:relative;z-index:1;display:block;height:auto;pointer-events:none;margin-top:-2cqw}
 .bbot.full{width:100%}
 .bbot.right{width:58%;margin-left:auto;margin-top:-8cqw}
@@ -385,7 +387,8 @@ dialog::backdrop{background:#12393Acc}
       '<div class="sec"><h3><span class="hl y">Something to carry with you</span></h3><p class="carry">'+esc(c.takeaway)+'</p></div>'+
       '<div class="sec"><h3><span class="hl p">For someone who cares about you</span></h3><p class="msg">'+esc(c.supporterMessage)+'</p>'+
         '<div class="copyrow"><button class="btn" id="copyMsg">Copy this message</button><span class="status" id="copyStatus" aria-live="polite"></span></div>'+
-        '<p class="note">You can send this to someone you trust, if and when you want to.</p></div>'+
+        '<p class="note">You can send this to someone you trust, if and when you want to.</p>'+
+        '<p class="note voice"><span class="star" aria-hidden="true">★</span>After copying, reshape it in your own voice.</p></div>'+
       '<div class="sec" style="border-bottom:0"><details><summary>'+icon('book')+'Explore the science</summary>'+
         '<p class="topics">'+esc(c.scienceTopics)+'</p>'+
         '<h3 style="margin-top:2cqw">Sources</h3><ul class="cites">'+cites+'</ul>'+

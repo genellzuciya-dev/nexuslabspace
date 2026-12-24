@@ -19,7 +19,7 @@ Research notes:
 - Art: `art/human-figure.webp` (human card) and `art/hands-holding-water.webp` (shower example), supplied by Genell.
 
 ## Resources
-Third tab (`#resources`), copy in `index.html` under `data-view="resources"`. `#holding-space` links straight to the guide for supporting a family after the death of a child. Keep it free of names, places and details of any real family. Directory links were checked December 2026: recheck now and then. Ticked items in the help list are never saved. PDFs are in `downloads/`: the fillable family help form and a one-page copy of the guide. If the guide copy changes on the page, update its PDF too.
+Third tab (`#resources`), copy in `index.html` under `data-view="resources"`. `#holding-space` links straight to the guide for supporting a family after the death of a child. It has three parts, each with its own link: `#downloads`, `#offer-help` (choose, copy, paste) and `#tips`. The tab covers death, dying and grief; birth doula resources would need their own section. Keep it free of names, places and details of any real family. Directory links were checked December 2026: recheck now and then. Ticked items in the help list are never saved. PDFs are in `downloads/`: the fillable family help form and a one-page copy of the guide. If the guide copy changes on the page, update its PDF too.
 
 ## Header
 Header logo: `art/wrapped-human.svg`, a person wrapped in the woven blanket. Ribbon with rope and leaves: `art/ribbon.svg`, repeated across the page. The woven square, `art/tapestry-mark.svg`, is still the browser tab icon and appears on the PDFs. In the opening artwork, the three section threads become the blanket.

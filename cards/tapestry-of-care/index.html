@@ -65,8 +65,8 @@ a{color:inherit}
 .mast-in{max-width:1200px;margin:0 auto;padding:16px 28px 0;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--deep)}
 .logo img{width:128px;height:124px;flex:none}
-.logo-word{display:block;font:700 clamp(38px,4.4vw,54px)/1.05 var(--serif);letter-spacing:-.01em}
-.logo-word i{font-weight:600;color:var(--coral)}
+.logo-word{display:block;font:700 clamp(38px,4.4vw,54px)/1.05 var(--serif);letter-spacing:-.01em;color:#171717}
+.logo-word i{font-weight:600}
 .logo-sub{display:block;margin-top:6px;font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-line)}
 .braid{height:112px;margin-top:-10px;background:url(art/ribbon.svg) center/720px 112px repeat-x}
 .tabs{display:flex;gap:26px}
@@ -179,16 +179,15 @@ h1{font:700 clamp(42px,6.6vw,74px)/1.02 var(--serif);color:var(--deep);margin:0 
 .threads .s{font:500 13px var(--sans);fill:var(--teal-line)}
 .threads .core text{font:700 19px var(--serif)}
 .threads .c:hover .t,.threads .core:hover text{text-decoration:underline;text-underline-offset:4px}
-.threads.filtered .c{opacity:.35}.threads.filtered .c.on,.threads.filtered .c:hover,.threads.filtered .c:focus-visible{opacity:1}
 
 /* category nav */
 .cats{max-width:1200px;margin:24px auto 0;padding:0 28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .cats span{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-line);margin-right:4px}
-.cat{font:600 14px var(--sans);color:var(--deep);background:#fff;border:1.5px solid var(--deep);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
+.cat{text-decoration:none;font:600 14px var(--sans);color:var(--deep);background:#fff;border:1.5px solid var(--deep);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
 .cat:hover{background:#EAF7F8}
 .cat i{width:13px;height:13px;border-radius:50%;background:var(--dot);border:1.5px solid var(--deep);flex:none}
-.cat[aria-pressed="true"]{background:var(--deep);color:#fff}
-.cat[aria-pressed="true"] i{border-color:#fff}
+.cat:focus-visible{background:var(--deep);color:#fff}
+.cat:focus-visible i{border-color:#fff}
 
 /* sections */
 .coll{max-width:1200px;margin:56px auto 0;padding:0 28px;scroll-margin-top:16px}
@@ -352,6 +351,7 @@ dialog::backdrop{background:#12393Acc}
   *{transition:none!important;animation:none!important}
   .tile:hover{transform:none}
 }
+.coll h2:focus{outline:none}
 </style>
 </head>
 <body>
@@ -389,7 +389,7 @@ dialog::backdrop{background:#12393Acc}
         <a class="c" href="#loss" data-filter="loss" aria-label="Living with Loss: Death, Grief and Remembrance"><path class="hit" d="M14 62C74 55 124 69 172 62S256 148 308 156" stroke-width="46"/><g filter="url(#grn)"><path d="M14 62C74 55 124 69 172 62S256 148 308 156" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M14 62C74 55 124 69 172 62S256 148 308 156" stroke="#FF5048" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M14 62C74 55 124 69 172 62S256 148 308 156" stroke="#FF8A7E" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M14 62C74 55 124 69 172 62S256 148 308 156" stroke="#E2553F" stroke-width="9.6"/></g><text class="t" x="12" y="18">Living with Loss</text><text class="s" x="12" y="36">Death, Grief and Remembrance</text></a>
         <a class="c" href="#restoration" data-filter="restoration" aria-label="Creating Conditions for Restoration: Exhaustion, Overwhelm, Loneliness, Loss of Joy, Depression"><path class="hit" d="M14 200C74 193 124 207 172 200S244 204 296 212" stroke-width="46"/><g filter="url(#grn)"><path d="M14 200C74 193 124 207 172 200S244 204 296 212" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M14 200C74 193 124 207 172 200S244 204 296 212" stroke="#2546C7" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M14 200C74 193 124 207 172 200S244 204 296 212" stroke="#6F8BEA" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M14 200C74 193 124 207 172 200S244 204 296 212" stroke="#1F2E9E" stroke-width="9.6"/></g><text class="t" x="12" y="105">Creating Conditions</text><text class="t" x="12" y="124">for Restoration</text><text class="s" x="12" y="142">Exhaustion, Overwhelm,</text><text class="s" x="12" y="158">Loneliness, Loss of Joy,</text><text class="s" x="12" y="174">Depression</text></a>
         <a class="c" href="#receiving" data-filter="receiving" aria-label="Creating Conditions for Receiving: Asking for Help, Accepting Care and Support"><path class="hit" d="M14 338C74 331 124 345 172 338S244 268 296 276" stroke-width="46"/><g filter="url(#grn)"><path d="M14 338C74 331 124 345 172 338S244 268 296 276" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M14 338C74 331 124 345 172 338S244 268 296 276" stroke="#C4ED35" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M14 338C74 331 124 345 172 338S244 268 296 276" stroke="#E0F78C" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M14 338C74 331 124 345 172 338S244 268 296 276" stroke="#A9D41F" stroke-width="9.6"/></g><text class="t" x="12" y="243">Creating Conditions</text><text class="t" x="12" y="262">for Receiving</text><text class="s" x="12" y="280">Asking for Help,</text><text class="s" x="12" y="296">Accepting Care</text><text class="s" x="12" y="312">and Support</text></a>
-        <a class="core" href="#collections" data-filter="all" aria-label="Tapestry of Care: show all twelve cards"><g filter="url(#grn)"><path d="M446 316C470 280 472 220 462 170" stroke="#17695A" stroke-width="2.6" fill="none" stroke-linecap="round"/><g transform="translate(466.0 262.0) rotate(-30)"><path d="M0 0C7.5 -9.0 21.0 -9.0 30 0C21.0 9.0 7.5 9.0 0 0Z" fill="#17695A" stroke="#FDF3E0" stroke-width="1.6"/><path d="M3.6 0H24.0" stroke="#C4ED35" stroke-width="1.3" fill="none"/></g><g transform="translate(469.0 226.0) rotate(-120)"><path d="M0 0C7.0 -8.4 19.6 -8.4 28 0C19.6 8.4 7.0 8.4 0 0Z" fill="#17695A" stroke="#FDF3E0" stroke-width="1.6"/><path d="M3.4 0H22.4" stroke="#C4ED35" stroke-width="1.3" fill="none"/></g><g transform="translate(466.0 196.0) rotate(-40)"><path d="M0 0C7.0 -8.4 19.6 -8.4 28 0C19.6 8.4 7.0 8.4 0 0Z" fill="#17695A" stroke="#FDF3E0" stroke-width="1.6"/><path d="M3.4 0H22.4" stroke="#C4ED35" stroke-width="1.3" fill="none"/></g><g transform="translate(462.0 170.0) rotate(-100)"><path d="M0 0C7.5 -9.0 21.0 -9.0 30 0C21.0 9.0 7.5 9.0 0 0Z" fill="#17695A" stroke="#FDF3E0" stroke-width="1.6"/><path d="M3.6 0H24.0" stroke="#C4ED35" stroke-width="1.3" fill="none"/></g><circle cx="476" cy="176" r="5" fill="#FFC928" stroke="#FDF3E0" stroke-width="1.4"/><circle cx="480" cy="214" r="4.5" fill="#FFC928" stroke="#FDF3E0" stroke-width="1.4"/><g transform="translate(370 106)"><g><circle cy="-30" r="31" fill="#2546C7" stroke="#FDF3E0" stroke-width="3"/><g clip-path="url(#sil)" fill="none" stroke-linecap="butt"><path d="M0 0C-28 0-53 12-66 36C-86 74-94 136-86 172C-81 196-62 208-38 212Q0 217 38 212C62 208 81 196 86 172C94 136 86 74 66 36C53 12 28 0 0 0Z" fill="#5B2BC4"/><path d="M-96 206C-40 226 40 226 98 206" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M-96 206C-40 226 40 226 98 206" stroke="#F187D4" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M-96 206C-40 226 40 226 98 206" stroke="#F9BCE7" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M-96 206C-40 226 40 226 98 206" stroke="#E469C2" stroke-width="9.6"/><path d="M-90 164C-42 188 38 190 96 156" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M-90 164C-42 188 38 190 96 156" stroke="#C4ED35" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M-90 164C-42 188 38 190 96 156" stroke="#E0F78C" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M-90 164C-42 188 38 190 96 156" stroke="#A9D41F" stroke-width="9.6"/><path d="M98 128C52 172-40 196-98 202" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M98 128C52 172-40 196-98 202" stroke="#00838A" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M98 128C52 172-40 196-98 202" stroke="#5FC9C0" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M98 128C52 172-40 196-98 202" stroke="#00686E" stroke-width="9.6"/><path d="M-90 100C-42 128 38 132 96 102" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M-90 100C-42 128 38 132 96 102" stroke="#2546C7" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M-90 100C-42 128 38 132 96 102" stroke="#6F8BEA" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M-90 100C-42 128 38 132 96 102" stroke="#1F2E9E" stroke-width="9.6"/><path d="M74 24C40 84-30 128-98 146" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M74 24C40 84-30 128-98 146" stroke="#FFD52E" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M74 24C40 84-30 128-98 146" stroke="#FFE27A" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M74 24C40 84-30 128-98 146" stroke="#F5B91A" stroke-width="9.6"/><path d="M-78 44C-32 74 38 84 92 56" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M-78 44C-32 74 38 84 92 56" stroke="#FF5048" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M-78 44C-32 74 38 84 92 56" stroke="#FF8A7E" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M-78 44C-32 74 38 84 92 56" stroke="#E2553F" stroke-width="9.6"/><path d="M-72 14C-36 50 36 50 72 14" stroke="#FDF3E0" stroke-width="30.4" stroke-linecap="butt"/><path transform="translate(0 -8.5)" d="M-72 14C-36 50 36 50 72 14" stroke="#F187D4" stroke-width="7.871999999999999"/><path transform="translate(0 0.0)" d="M-72 14C-36 50 36 50 72 14" stroke="#F9BCE7" stroke-width="7.871999999999999"/><path transform="translate(0 8.5)" d="M-72 14C-36 50 36 50 72 14" stroke="#E469C2" stroke-width="7.871999999999999"/></g><path d="M0 0C-28 0-53 12-66 36C-86 74-94 136-86 172C-81 196-62 208-38 212Q0 217 38 212C62 208 81 196 86 172C94 136 86 74 66 36C53 12 28 0 0 0Z" fill="none" stroke="#FDF3E0" stroke-width="3.4"/></g></g></g><text x="370" y="348" text-anchor="middle">Tapestry of Care</text></a>
+        <a class="core" href="#collections" data-filter="all" aria-label="Tapestry of Care: go to the cards"><g filter="url(#grn)"><path d="M446 316C470 280 472 220 462 170" stroke="#17695A" stroke-width="2.6" fill="none" stroke-linecap="round"/><g transform="translate(466.0 262.0) rotate(-30)"><path d="M0 0C7.5 -9.0 21.0 -9.0 30 0C21.0 9.0 7.5 9.0 0 0Z" fill="#17695A" stroke="#FDF3E0" stroke-width="1.6"/><path d="M3.6 0H24.0" stroke="#C4ED35" stroke-width="1.3" fill="none"/></g><g transform="translate(469.0 226.0) rotate(-120)"><path d="M0 0C7.0 -8.4 19.6 -8.4 28 0C19.6 8.4 7.0 8.4 0 0Z" fill="#17695A" stroke="#FDF3E0" stroke-width="1.6"/><path d="M3.4 0H22.4" stroke="#C4ED35" stroke-width="1.3" fill="none"/></g><g transform="translate(466.0 196.0) rotate(-40)"><path d="M0 0C7.0 -8.4 19.6 -8.4 28 0C19.6 8.4 7.0 8.4 0 0Z" fill="#17695A" stroke="#FDF3E0" stroke-width="1.6"/><path d="M3.4 0H22.4" stroke="#C4ED35" stroke-width="1.3" fill="none"/></g><g transform="translate(462.0 170.0) rotate(-100)"><path d="M0 0C7.5 -9.0 21.0 -9.0 30 0C21.0 9.0 7.5 9.0 0 0Z" fill="#17695A" stroke="#FDF3E0" stroke-width="1.6"/><path d="M3.6 0H24.0" stroke="#C4ED35" stroke-width="1.3" fill="none"/></g><circle cx="476" cy="176" r="5" fill="#FFC928" stroke="#FDF3E0" stroke-width="1.4"/><circle cx="480" cy="214" r="4.5" fill="#FFC928" stroke="#FDF3E0" stroke-width="1.4"/><g transform="translate(370 106)"><g><circle cy="-30" r="31" fill="#2546C7" stroke="#FDF3E0" stroke-width="3"/><g clip-path="url(#sil)" fill="none" stroke-linecap="butt"><path d="M0 0C-28 0-53 12-66 36C-86 74-94 136-86 172C-81 196-62 208-38 212Q0 217 38 212C62 208 81 196 86 172C94 136 86 74 66 36C53 12 28 0 0 0Z" fill="#5B2BC4"/><path d="M-96 206C-40 226 40 226 98 206" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M-96 206C-40 226 40 226 98 206" stroke="#F187D4" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M-96 206C-40 226 40 226 98 206" stroke="#F9BCE7" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M-96 206C-40 226 40 226 98 206" stroke="#E469C2" stroke-width="9.6"/><path d="M-90 164C-42 188 38 190 96 156" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M-90 164C-42 188 38 190 96 156" stroke="#C4ED35" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M-90 164C-42 188 38 190 96 156" stroke="#E0F78C" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M-90 164C-42 188 38 190 96 156" stroke="#A9D41F" stroke-width="9.6"/><path d="M98 128C52 172-40 196-98 202" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M98 128C52 172-40 196-98 202" stroke="#00838A" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M98 128C52 172-40 196-98 202" stroke="#5FC9C0" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M98 128C52 172-40 196-98 202" stroke="#00686E" stroke-width="9.6"/><path d="M-90 100C-42 128 38 132 96 102" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M-90 100C-42 128 38 132 96 102" stroke="#2546C7" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M-90 100C-42 128 38 132 96 102" stroke="#6F8BEA" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M-90 100C-42 128 38 132 96 102" stroke="#1F2E9E" stroke-width="9.6"/><path d="M74 24C40 84-30 128-98 146" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M74 24C40 84-30 128-98 146" stroke="#FFD52E" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M74 24C40 84-30 128-98 146" stroke="#FFE27A" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M74 24C40 84-30 128-98 146" stroke="#F5B91A" stroke-width="9.6"/><path d="M-78 44C-32 74 38 84 92 56" stroke="#FDF3E0" stroke-width="36.0" stroke-linecap="butt"/><path transform="translate(0 -10.4)" d="M-78 44C-32 74 38 84 92 56" stroke="#FF5048" stroke-width="9.6"/><path transform="translate(0 0.0)" d="M-78 44C-32 74 38 84 92 56" stroke="#FF8A7E" stroke-width="9.6"/><path transform="translate(0 10.4)" d="M-78 44C-32 74 38 84 92 56" stroke="#E2553F" stroke-width="9.6"/><path d="M-72 14C-36 50 36 50 72 14" stroke="#FDF3E0" stroke-width="30.4" stroke-linecap="butt"/><path transform="translate(0 -8.5)" d="M-72 14C-36 50 36 50 72 14" stroke="#F187D4" stroke-width="7.871999999999999"/><path transform="translate(0 0.0)" d="M-72 14C-36 50 36 50 72 14" stroke="#F9BCE7" stroke-width="7.871999999999999"/><path transform="translate(0 8.5)" d="M-72 14C-36 50 36 50 72 14" stroke="#E469C2" stroke-width="7.871999999999999"/></g><path d="M0 0C-28 0-53 12-66 36C-86 74-94 136-86 172C-81 196-62 208-38 212Q0 217 38 212C62 208 81 196 86 172C94 136 86 74 66 36C53 12 28 0 0 0Z" fill="none" stroke="#FDF3E0" stroke-width="3.4"/></g></g></g><text x="370" y="348" text-anchor="middle">Tapestry of Care</text></a>
       </svg>
     </div>
   </section>
@@ -413,12 +413,11 @@ dialog::backdrop{background:#12393Acc}
     <p class="note">Both approaches offer valuable perspectives. These classifications describe how the biological insight is translated into human experience, not its therapeutic effectiveness.</p>
   </section>
 
-  <nav class="cats" aria-label="Show cards by section">
-    <span>Show</span>
-    <button class="cat" data-filter="all" aria-pressed="true">All twelve cards</button>
-    <button class="cat" data-filter="loss" aria-pressed="false" style="--dot:var(--c-loss)"><i></i>Living with Loss</button>
-    <button class="cat" data-filter="restoration" aria-pressed="false" style="--dot:var(--c-restoration)"><i></i>Creating Conditions for Restoration</button>
-    <button class="cat" data-filter="receiving" aria-pressed="false" style="--dot:var(--c-receiving)"><i></i>Creating Conditions for Receiving</button>
+  <nav class="cats" aria-label="Jump to a section">
+    <span>Jump to</span>
+    <a class="cat" href="#loss" style="--dot:var(--c-loss)"><i></i>Living with Loss</a>
+    <a class="cat" href="#restoration" style="--dot:var(--c-restoration)"><i></i>Creating Conditions for Restoration</a>
+    <a class="cat" href="#receiving" style="--dot:var(--c-receiving)"><i></i>Creating Conditions for Receiving</a>
   </nav>
 
   <div id="collections"></div>
@@ -522,8 +521,8 @@ dialog::backdrop{background:#12393Acc}
       <p class="for">For friends and neighbors supporting a family after the death of a child</p>
       <p class="open-note">When we don’t know what to do, a steady, thoughtful presence can mean the most. You don’t have to use all of this. Read what feels right, share what feels useful, and let the rest simply be here.</p>
       <div class="dl">
-        <a href="downloads/holding-space-family-help-form.pdf?v=2" download="holding-space-family-help-form.pdf"><b>For the family: help form</b><span>One page to say what help is welcome. Fill it in on a screen or print it. PDF</span></a>
-        <a href="downloads/holding-space-guide.pdf" download><b>For friends: this guide</b><span>One page to print or send to people who want to help. PDF</span></a>
+        <a href="downloads/holding-space-family-help-form.pdf?v=3" download="holding-space-family-help-form.pdf"><b>For the family: help form</b><span>One page to say what help is welcome. Fill it in on a screen or print it. PDF</span></a>
+        <a href="downloads/holding-space-guide.pdf?v=2" download="holding-space-guide.pdf"><b>For friends: this guide</b><span>One page to print or send to people who want to help. PDF</span></a>
       </div>
       <p class="dl-note">The form stays with the family and the people they choose. Nothing is sent to this site.</p>
       <div class="gcols">
@@ -704,15 +703,28 @@ dialog::backdrop{background:#12393Acc}
 
   // filtering
   var threads = document.getElementById('threads');
-  function setFilter(f, scroll){
-    document.querySelectorAll('.cat').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.filter===f ? 'true':'false'); });
-    document.querySelectorAll('.coll').forEach(function(s){ s.hidden = !(f==='all' || s.id===f); });
-    threads.classList.toggle('filtered', f!=='all');
-    threads.querySelectorAll('.c').forEach(function(g){ g.classList.toggle('on', g.dataset.filter===f); });
-    if(scroll){ var t = document.getElementById(f==='all' ? 'collections' : f); if(t) t.scrollIntoView({block:'start'}); }
+  // Jump to a section. Every section always stays on the page.
+  var jumpTimer;
+  function jumpTo(id, instant){
+    var t = document.getElementById(id); if(!t) return;
+    document.querySelectorAll('.coll img[loading="lazy"]').forEach(function(m){ m.loading = 'eager'; });
+    if(id!=='collections') history.replaceState(null,'','#'+id);
+    t.scrollIntoView(instant ? {block:'start',behavior:'instant'} : {block:'start'});
+    var head = t.querySelector('h2'); if(head && !instant){ head.tabIndex = -1; head.focus({preventScroll:true}); }
+    // images loading above can push the section down: settle once, unless the reader has moved
+    clearInterval(jumpTimer); var moved = false, n = 0;
+    ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){ window.addEventListener(e, function(){ moved = true; }, {once:true,passive:true}); });
+    var last = -1;
+    jumpTimer = setInterval(function(){
+      if(moved || ++n>16){ clearInterval(jumpTimer); return; }
+      var y = window.scrollY, still = y===last; last = y;
+      var gap = parseFloat(getComputedStyle(t).scrollMarginTop) || 0, off = t.getBoundingClientRect().top - gap;
+      var atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 2;
+      if(still && Math.abs(off)>4 && !atEnd) t.scrollIntoView({block:'start',behavior:'instant'});
+    }, 180);
   }
-  document.querySelectorAll('.cat').forEach(function(b){ b.addEventListener('click', function(){ setFilter(b.dataset.filter, b.dataset.filter!=='all'); }); });
-  threads.querySelectorAll('[data-filter]').forEach(function(g){ g.addEventListener('click', function(e){ e.preventDefault(); setFilter(g.dataset.filter, true); }); });
+  document.querySelectorAll('.cat').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); jumpTo(a.hash.slice(1)); }); });
+  threads.querySelectorAll('[data-filter]').forEach(function(g){ g.addEventListener('click', function(e){ e.preventDefault(); jumpTo(g.dataset.filter==='all' ? 'collections' : g.dataset.filter); }); });
 
   // reader
   var dlg = document.getElementById('reader'), wrap = document.getElementById('rWrap'), cur = 0, opener = null;
@@ -790,7 +802,7 @@ dialog::backdrop{background:#12393Acc}
   if(location.hash==='#holding-space') document.getElementById('holding-space').scrollIntoView({block:'start'});
   var m = location.hash.match(/^#card-(\d\d)$/);
   if(m){ var i = cards.findIndex(function(c){ return c.id===m[1]; }); if(i>=0) open(i); }
-  else if(['#loss','#restoration','#receiving'].indexOf(location.hash)>=0){ setFilter(location.hash.slice(1), true); }
+  else if(['#loss','#restoration','#receiving'].indexOf(location.hash)>=0){ jumpTo(location.hash.slice(1), true); }
 })();
 </script>
 </body>

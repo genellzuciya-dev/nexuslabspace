@@ -16,7 +16,7 @@ A second tab on this page only (`#check-in`). Its copy is in `index.html`, under
 Research notes:
 - 20 seconds comes from the self-soothing touch trial (Dreisoerner et al. 2021). Cortisol was lower than in the control group; heart rate and self-reported stress did not differ.
 - Do not promise that thirty seconds of breathing works. A systematic review of breathing practices (Bentley et al. 2023, PMC10741869) found that effective ones avoided sessions under five minutes.
-- Art: `art/human-figure.webp` (human card) and `art/human-hands.webp` (shower example), supplied by Genell.
+- Art: `art/human-figure.webp` (human card) and `art/hands-holding-water.webp` (shower example), supplied by Genell.
 
 ## Resources
 Third tab (`#resources`), copy in `index.html` under `data-view="resources"`. `#holding-space` links straight to the guide for supporting a family after the death of a child. Keep it free of names, places and details of any real family. Directory links were checked December 2026: recheck now and then. Ticked items in the help list are never saved. PDFs are in `downloads/`: the fillable family help form and a one-page copy of the guide. If the guide copy changes on the page, update its PDF too.

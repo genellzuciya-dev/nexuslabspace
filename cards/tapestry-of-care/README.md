@@ -19,7 +19,7 @@ Research notes:
 - Art: `art/human-figure.webp` (human card) and `art/hands-holding-water.webp` (shower example), supplied by Genell.
 
 ## Visit counts
-Plausible, the same account as the main site. No cookies and no personal data. Custom events: `tapestry_tab` (tab), `tapestry_download` (file), `tapestry_copy` (what: help message or card message). Never send which boxes were checked, what a message says, or which card was opened. The part of the address after `#` is removed before anything is sent. The personal edition has no counts and stays unlisted.
+Plausible, the same account as the main site. No cookies and no personal data. Custom events: `tapestry_tab` (tab), `tapestry_download` (file), `tapestry_copy` (what: help message or card message). Never send which boxes were checked, what a message says, which card was opened, or which outside link was followed (some are support lines). Plausible's automatic link, file and form tracking is switched off on this page for that reason. The part of the address after `#` is removed before anything is sent. The personal edition has no counts and stays unlisted.
 
 ## About
 Fourth tab (`#about`), copy in `index.html` under `data-view="about"`. The portrait is `/img/genell-portrait-ivory.jpg`, shared with the main Nexus Lab Space About page, so replacing that file updates both. The museum photo is `/img/genell-civil-rights-museum.jpg`.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tapestry of Care · Questions for Nature</title>
 <meta name="description" content="Twelve lessons from the living world on living with loss, creating conditions for restoration, and making care easier to receive.">
-<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://nexuslabspace.com/cards/tapestry-of-care/">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="art/tapestry-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -386,6 +386,12 @@ dialog::backdrop{background:#12393Acc}
 .coll h2:focus{outline:none}
 @media (max-width:360px){.tabs{gap:4px 6px}.tabs a{font-size:13px;padding-left:0;padding-right:0}}
 </style>
+<!-- Privacy-friendly analytics by Plausible. Counts only: no cookies, and never what someone checks, writes or opens on a card. The part of the address after # is removed before sending. -->
+<script async src="https://plausible.io/js/pa-0rxo3FqtHs4DBlZ6xMMAz.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init({transformRequest:function(p){ if(p && p.u) p.u=p.u.split('#')[0]; return p; }})
+</script>
 </head>
 <body>
 <svg class="wash" aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><defs><filter id="wc" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="90"/><feGaussianBlur stdDeviation="16"/></filter></defs>
@@ -817,7 +823,7 @@ dialog::backdrop{background:#12393Acc}
     dlg.scrollTop = 0;
     live.textContent = 'Card '+c.id+' of '+TOTAL+': '+c.organism;
     history.replaceState(null,'','#card-'+c.id);
-    document.getElementById('copyMsg').addEventListener('click', function(){ copy(c.supporterMessage, 'copyStatus', 'Copied. Paste it wherever you like.'); });
+    document.getElementById('copyMsg').addEventListener('click', function(){ count('tapestry_copy', {what:'card message'}); copy(c.supporterMessage, 'copyStatus', 'Copied. Paste it wherever you like.'); });
   }
   function copy(text, statusId, ok){
     var st = statusId && document.getElementById(statusId);
@@ -851,6 +857,10 @@ dialog::backdrop{background:#12393Acc}
     if(e.key==='ArrowRight'){ show(cur+1, true); } else if(e.key==='ArrowLeft'){ show(cur-1, true); }
   });
 
+  // anonymous counts: tab opened, PDF downloaded, copy button used
+  function count(name, props){ try{ if(window.plausible) window.plausible(name, {props:props}); }catch(e){} }
+  document.querySelectorAll('.dl a').forEach(function(a){ a.addEventListener('click', function(){ count('tapestry_download', {file:a.getAttribute('download')}); }); });
+
   // tabs
   var view = 'cards';
   function fromHash(){ var x = location.hash; return x==='#check-in' ? 'check-in' : x==='#about' ? 'about' : ['#resources','#holding-space','#downloads','#offer-help','#tips'].indexOf(x)>=0 ? 'resources' : 'cards'; }
@@ -862,7 +872,7 @@ dialog::backdrop{background:#12393Acc}
     if(focus){ window.scrollTo(0,0); if(v!=='cards') document.getElementById({'check-in':'ci-title',resources:'rs-title',about:'ab-title'}[v]).focus({preventScroll:true}); }
   }
   document.querySelectorAll('a[href="#cards"],a[href="#check-in"],a[href="#resources"],a[href="#about"]').forEach(function(a){ a.addEventListener('click', function(e){
-    e.preventDefault(); var v = a.hash.slice(1); if(v!==view) history.pushState(null,'', v==='cards' ? location.pathname+location.search : a.hash); setView(v, true);
+    e.preventDefault(); var v = a.hash.slice(1); if(v!==view){ history.pushState(null,'', v==='cards' ? location.pathname+location.search : a.hash); count('tapestry_tab', {tab:v}); } setView(v, true);
   }); });
   window.addEventListener('popstate', function(){ if(!dlg.open) setView(fromHash()); });
   document.querySelectorAll('.next [data-card]').forEach(function(b){ b.addEventListener('click', function(){ open(cards.findIndex(function(c){ return c.id===b.dataset.card; }), b); }); });
@@ -878,6 +888,7 @@ dialog::backdrop{background:#12393Acc}
   document.getElementById('copyHelps').addEventListener('click', function(){
     var t = helpText();
     if(!t){ document.getElementById('helpsStatus').textContent = 'Check at least one thing first.'; return; }
+    count('tapestry_copy', {what:'help message'});
     copy(t, 'helpsStatus', 'Copied. Now paste it into a text or email.');
   });
 

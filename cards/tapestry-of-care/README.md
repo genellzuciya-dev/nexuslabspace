@@ -22,7 +22,7 @@ Research notes:
 Third tab (`#resources`), copy in `index.html` under `data-view="resources"`. `#holding-space` links straight to the guide for supporting a family after the death of a child. Keep it free of names, places and details of any real family. Directory links were checked December 2026: recheck now and then. Ticked items in the help list are never saved. PDFs are in `downloads/`: the fillable family help form and a one-page copy of the guide. If the guide copy changes on the page, update its PDF too.
 
 ## Header
-Logo mark: `art/tapestry-mark.svg` (also the browser tab icon). Braided threads: `art/braid.svg`, repeated across the page. Both are drawn in the section colors.
+Header logo: `art/wrapped-human.svg`, a person wrapped in the woven blanket. Ribbon with rope and leaves: `art/ribbon.svg`, repeated across the page. The woven square, `art/tapestry-mark.svg`, is still the browser tab icon and appears on the PDFs. In the opening artwork, the three section threads become the blanket.
 
 ## Edit
 All card copy is in `cards.js`. After a change, bump `?v=` on its script tag in `index.html`. The folder has its own copy of the art, so either page can change or be removed without affecting the other.

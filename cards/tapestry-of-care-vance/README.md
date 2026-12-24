@@ -60,4 +60,4 @@ Hay et al. (2024), listed on the honeybee card design, and the source for role-c
 Only references with confirmed bibliographic details are shown on the page.
 
 ## Tested
-Chromium at 1280, 390 and 320 px wide: no horizontal scrolling, keyboard opening and closing, focus returns to the card, arrow keys move between cards, deep links, section filters from the buttons and the threads, reduced-motion styles. Fonts load from Google Fonts in production.
+Chromium at 1280, 390 and 320 px wide: no horizontal scrolling, keyboard opening and closing, focus returns to the card, arrow keys move between cards, deep links, section links from the buttons and the threads (sections are never hidden), reduced-motion styles. Fonts load from Google Fonts in production.

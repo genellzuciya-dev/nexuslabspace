@@ -3,7 +3,7 @@
 The same twelve cards as `/cards/tapestry-of-care-vance/`, with the "In your life" copy written for anyone grieving a loved one. It names no relationship, gender, school or hobby. The edition written for one person is at that address.
 
 ## Route
-`/cards/tapestry-of-care/` (unlisted: `noindex, nofollow`, not in the sitemap).
+`/cards/tapestry-of-care/` (public: search engines may list it, and it is in the sitemap).
 Deep links: `#card-01` to `#card-12`; `#loss`, `#restoration`, `#receiving`.
 The first address, `/cards/ecology-of-care-loved-ones/`, forwards here and keeps card links working.
 
@@ -17,6 +17,9 @@ Research notes:
 - 20 seconds comes from the self-soothing touch trial (Dreisoerner et al. 2021). Cortisol was lower than in the control group; heart rate and self-reported stress did not differ.
 - Do not promise that thirty seconds of breathing works. A systematic review of breathing practices (Bentley et al. 2023, PMC10741869) found that effective ones avoided sessions under five minutes.
 - Art: `art/human-figure.webp` (human card) and `art/hands-holding-water.webp` (shower example), supplied by Genell.
+
+## Visit counts
+Plausible, the same account as the main site. No cookies and no personal data. Custom events: `tapestry_tab` (tab), `tapestry_download` (file), `tapestry_copy` (what: help message or card message). Never send which boxes were checked, what a message says, or which card was opened. The part of the address after `#` is removed before anything is sent. The personal edition has no counts and stays unlisted.
 
 ## About
 Fourth tab (`#about`), copy in `index.html` under `data-view="about"`. The portrait is `/img/genell-portrait-ivory.jpg`, shared with the main Nexus Lab Space About page, so replacing that file updates both. The museum photo is `/img/genell-civil-rights-museum.jpg`.

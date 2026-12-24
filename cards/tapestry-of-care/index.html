@@ -386,11 +386,15 @@ dialog::backdrop{background:#12393Acc}
 .coll h2:focus{outline:none}
 @media (max-width:360px){.tabs{gap:4px 6px}.tabs a{font-size:13px;padding-left:0;padding-right:0}}
 </style>
-<!-- Privacy-friendly analytics by Plausible. Counts only: no cookies, and never what someone checks, writes or opens on a card. The part of the address after # is removed before sending. -->
+<!-- Privacy-friendly analytics by Plausible. Counts only: no cookies, and never what someone checks, writes or opens on a card, or which support link they follow. The part of the address after # is removed before sending. -->
 <script async src="https://plausible.io/js/pa-0rxo3FqtHs4DBlZ6xMMAz.js"></script>
 <script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-  plausible.init({transformRequest:function(p){ if(p && p.u) p.u=p.u.split('#')[0]; return p; }})
+  plausible.init({outboundLinks:false, fileDownloads:false, formSubmissions:false, transformRequest:function(p){
+    if(!p || ['Outbound Link: Click','File Download','Form: Submission'].indexOf(p.n)>=0) return null;
+    if(p.u) p.u=p.u.split('#')[0];
+    return p;
+  }})
 </script>
 </head>
 <body>

@@ -75,6 +75,7 @@ a{color:inherit}
 .tabs a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;border-radius:999px;border:1.5px solid var(--deep);background:var(--c-loss);opacity:0;transition:opacity .15s}
 .tabs a[data-tab="check-in"]::after{background:#5FC9C0}
 .tabs a[data-tab="resources"]::after{background:#6F8BEA}
+.tabs a[data-tab="about"]::after{background:#FFC928}
 .tabs a[aria-current="page"]::after{opacity:1}
 [data-view][hidden]{display:none}
 
@@ -171,6 +172,19 @@ a{color:inherit}
 .dl span{display:block;margin-top:3px;font:500 14px/1.5 var(--sans)}
 .guide .dl-note{font-size:14px;margin:10px 0 0}
 .guide .last{font:italic 700 25px/1.28 var(--card-serif);margin:26px 0 0}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.about img{display:block;width:100%;height:auto;border-radius:22px;border:2px solid var(--deep)}
+.about p{font:500 17.5px/1.65 var(--sans);max-width:640px;margin:0 0 16px}
+.about h1{margin-bottom:22px;text-wrap:balance}
+.about a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+@media (min-width:901px){.about>img{position:sticky;top:28px}}
+.about figure{margin:24px 0 26px;max-width:640px}
+.about figure img{max-width:none}
+.about figcaption{font:500 14px/1.5 var(--sans);color:#2c4a4b;margin:10px 0 0}
+.about .by{font:italic 600 19px/1.4 var(--serif);margin:26px 0 0}
+.about .by a{font-weight:inherit}
 
 /* hero */
 .hero{max-width:1200px;margin:0 auto;padding:44px 28px 8px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
@@ -329,7 +343,8 @@ dialog::backdrop{background:#12393Acc}
 .rwrap .front{position:sticky;top:84px;min-height:0}
 
 @media (max-width:900px){
-  .doulas,.gcols,.steps,.maker{grid-template-columns:1fr}
+  .doulas,.gcols,.steps,.maker,.about{grid-template-columns:1fr}
+  .about{gap:28px}.about img{max-width:380px}
   .steps li:not(:last-child)::after{right:auto;left:46px;top:auto;bottom:-13px;transform:rotate(135deg)}
   .hcard{grid-template-columns:1fr;grid-template-areas:"art" "body" "keep";grid-template-rows:auto}.hart{padding:16px 16px 0}.hkeep{padding:0 30px 26px}.hcard .hkeep h3{margin-top:0}
   .asks,.checkin .next ul{grid-template-columns:1fr 1fr}
@@ -346,7 +361,7 @@ dialog::backdrop{background:#12393Acc}
   .asks,.checkin .next ul{grid-template-columns:1fr}
   .mast-in{padding-top:14px}.logo{gap:12px}.logo img{width:84px;height:81px}.logo-word{font-size:clamp(25px,7.6vw,32px)}.logo-sub{font-size:9px;letter-spacing:.03em}
   .braid{height:78px;margin-top:-2px;background-size:501px 78px}
-  .tabs{width:100%;gap:4px 16px;flex-wrap:wrap}.tabs a{font-size:14px}
+  .tabs{width:100%;gap:4px 10px;flex-wrap:wrap;justify-content:space-between;max-width:400px}.tabs a{font-size:14px}.tabs .wide{display:none}
   .rbar{padding:8px 10px;gap:6px}
   .rbar .where{font-size:11px;width:100%}
   .rbtns{gap:6px;width:100%}
@@ -369,6 +384,7 @@ dialog::backdrop{background:#12393Acc}
   .tile:hover{transform:none}
 }
 .coll h2:focus{outline:none}
+@media (max-width:360px){.tabs{gap:4px 6px}.tabs a{font-size:13px;padding-left:0;padding-right:0}}
 </style>
 </head>
 <body>
@@ -383,8 +399,9 @@ dialog::backdrop{background:#12393Acc}
     </a>
     <nav class="tabs" aria-label="Tapestry of Care">
       <a href="#cards" data-tab="cards" aria-current="page">The cards</a>
-      <a href="#check-in" data-tab="check-in">Check in with yourself</a>
+      <a href="#check-in" data-tab="check-in"><span>Check in<span class="wide"> with yourself</span></span></a>
       <a href="#resources" data-tab="resources">Resources</a>
+      <a href="#about" data-tab="about">About</a>
     </nav>
   </div>
   <div class="braid" aria-hidden="true"></div>
@@ -617,6 +634,25 @@ dialog::backdrop{background:#12393Acc}
     <p class="credit">This guide grew out of advice from a doula who works with children and families.</p>
   </section>
 </div>
+
+<div data-view="about" hidden>
+  <section class="checkin about" aria-labelledby="ab-title">
+    <img src="../../img/genell-portrait-ivory.jpg" width="1399" height="1400" alt="Portrait of Genell Zuciya smiling, wearing a green blazer." loading="lazy">
+    <div>
+      <h1 id="ab-title" tabindex="-1">About Tapestry of Care</h1>
+      <p>I’m Genell Zuciya. I trained as a death doula while designing for memorial sites. On those projects, the story is often told in the place where someone died, and those places carry a weight. I needed to be okay with death in order to tell those stories with care.</p>
+      <figure>
+        <img src="../../img/genell-civil-rights-museum.jpg" width="1400" height="1050" alt="Genell standing beside the stone marker for Dr. Martin Luther King Jr. outside the Lorraine Motel, with a red and white wreath on the balcony at Room 306." loading="lazy">
+        <figcaption>Working on the National Civil Rights Museum in Memphis, at the site where Dr. Martin Luther King Jr. was killed.</figcaption>
+      </figure>
+      <p>I have a master’s degree in biomimicry, the practice of learning from how living things work.</p>
+      <p>A friend once asked me how to support a family after the death of their child. I reached out to a doula who works with children and families, and her advice grew into a guide my friend could share. Later, I made a set of cards for another friend who was grieving.</p>
+      <p>That’s when I saw where I could be useful. Right now, I put my training into making things people can hold, share and return to. They’re for people who are grieving, the people who love them, and the doulas who support them.</p>
+      <p>I don’t currently work one-on-one with families. If you’re looking for that kind of care, the <a href="#resources">Resources page</a> can help you find it.</p>
+      <p class="by">Tapestry of Care is a project of <a href="https://nexuslabspace.com/">Nexus Lab Space</a>.</p>
+    </div>
+  </section>
+</div>
 </main>
 
 <footer class="foot">
@@ -818,15 +854,15 @@ dialog::backdrop{background:#12393Acc}
 
   // tabs
   var view = 'cards';
-  function fromHash(){ var x = location.hash; return x==='#check-in' ? 'check-in' : ['#resources','#holding-space','#downloads','#offer-help','#tips'].indexOf(x)>=0 ? 'resources' : 'cards'; }
+  function fromHash(){ var x = location.hash; return x==='#check-in' ? 'check-in' : x==='#about' ? 'about' : ['#resources','#holding-space','#downloads','#offer-help','#tips'].indexOf(x)>=0 ? 'resources' : 'cards'; }
   function setView(v, focus){
     view = v;
     document.querySelectorAll('[data-view]').forEach(function(d){ d.hidden = d.dataset.view!==v; });
     document.querySelectorAll('.tabs a').forEach(function(a){ if(a.dataset.tab===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     if(v==='cards') equalize();
-    if(focus){ window.scrollTo(0,0); if(v!=='cards') document.getElementById(v==='check-in' ? 'ci-title' : 'rs-title').focus({preventScroll:true}); }
+    if(focus){ window.scrollTo(0,0); if(v!=='cards') document.getElementById({'check-in':'ci-title',resources:'rs-title',about:'ab-title'}[v]).focus({preventScroll:true}); }
   }
-  document.querySelectorAll('a[href="#cards"],a[href="#check-in"],a[href="#resources"]').forEach(function(a){ a.addEventListener('click', function(e){
+  document.querySelectorAll('a[href="#cards"],a[href="#check-in"],a[href="#resources"],a[href="#about"]').forEach(function(a){ a.addEventListener('click', function(e){
     e.preventDefault(); var v = a.hash.slice(1); if(v!==view) history.pushState(null,'', v==='cards' ? location.pathname+location.search : a.hash); setView(v, true);
   }); });
   window.addEventListener('popstate', function(){ if(!dlg.open) setView(fromHash()); });

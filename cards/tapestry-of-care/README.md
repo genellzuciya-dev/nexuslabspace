@@ -18,6 +18,9 @@ Research notes:
 - Do not promise that thirty seconds of breathing works. A systematic review of breathing practices (Bentley et al. 2023, PMC10741869) found that effective ones avoided sessions under five minutes.
 - Art: `art/human-figure.webp` (human card) and `art/hands-holding-water.webp` (shower example), supplied by Genell.
 
+## About
+Fourth tab (`#about`), copy in `index.html` under `data-view="about"`. The portrait is `/img/genell-portrait-ivory.jpg`, shared with the main Nexus Lab Space About page, so replacing that file updates both.
+
 ## Resources
 Third tab (`#resources`), copy in `index.html` under `data-view="resources"`. `#holding-space` links straight to the guide for supporting a family after the death of a child. It has three parts, each with its own link: `#downloads`, `#offer-help` (choose, copy, paste) and `#tips`. The tab covers death, dying and grief; birth doula resources would need their own section. Keep it free of names, places and details of any real family. Directory links were checked December 2026: recheck now and then. Ticked items in the help list are never saved. PDFs are in `downloads/`: the fillable family help form and a one-page copy of the guide. If the guide copy changes on the page, update its PDF too.
 

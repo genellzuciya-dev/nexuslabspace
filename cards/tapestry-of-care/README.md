@@ -19,7 +19,7 @@ Research notes:
 - Art: `art/human-figure.webp` (human card) and `art/human-hands.webp` (shower example), supplied by Genell.
 
 ## Resources
-Third tab (`#resources`), copy in `index.html` under `data-view="resources"`. `#holding-space` links straight to the guide for supporting a family after the death of a child. Keep it free of names, places and details of any real family. Directory links were checked December 2026: recheck now and then. Ticked items in the help list are never saved.
+Third tab (`#resources`), copy in `index.html` under `data-view="resources"`. `#holding-space` links straight to the guide for supporting a family after the death of a child. Keep it free of names, places and details of any real family. Directory links were checked December 2026: recheck now and then. Ticked items in the help list are never saved. PDFs are in `downloads/`: the fillable family help form and a one-page copy of the guide. If the guide copy changes on the page, update its PDF too.
 
 ## Header
 Logo mark: `art/tapestry-mark.svg` (also the browser tab icon). Braided threads: `art/braid.svg`, repeated across the page. Both are drawn in the section colors.

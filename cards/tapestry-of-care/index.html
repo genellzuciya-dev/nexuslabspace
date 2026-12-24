@@ -148,6 +148,13 @@ a{color:inherit}
 .helps label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
 .helps input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
 .guide .btn{color:var(--ink);border-color:var(--ink);background:var(--paper)}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 0}
+.dl a{display:block;position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:14px 56px 14px 18px;color:var(--ink);text-decoration:none}
+.dl a::after{content:"↓";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:700 24px var(--sans);color:var(--ink-coral)}
+.dl a:hover{background:#fffaf0}.dl a:hover b{text-decoration:underline;text-underline-offset:3px}
+.dl b{display:block;font:700 16px/1.35 var(--sans)}
+.dl span{display:block;margin-top:3px;font:500 14px/1.5 var(--sans)}
+.guide .dl-note{font-size:14px;margin:10px 0 0}
 .guide .last{font:italic 700 25px/1.28 var(--card-serif);margin:26px 0 0}
 
 /* hero */
@@ -318,7 +325,7 @@ dialog::backdrop{background:#12393Acc}
   .rwrap[data-side="front"] .back,.rwrap[data-side="back"] .front{display:none}
 }
 @media (max-width:600px){
-  .doulas,.gcols,.helps{grid-template-columns:1fr}.guide{padding:22px 18px 24px}
+  .doulas,.gcols,.helps,.dl{grid-template-columns:1fr}.guide{padding:22px 18px 24px}
   .checkin .story{grid-template-columns:1fr;gap:18px}
   .asks,.checkin .next ul{grid-template-columns:1fr}
   .mast-in{padding-top:14px}.logo{gap:12px}.logo img{width:48px;height:48px}.logo-word{font-size:28px}.logo-sub{font-size:9.5px;letter-spacing:.06em}
@@ -511,6 +518,11 @@ dialog::backdrop{background:#12393Acc}
       <h2 id="hs-title">Holding Space</h2>
       <p class="for">For friends and neighbors supporting a family after the death of a child</p>
       <p class="open-note">When we don’t know what to do, a steady, thoughtful presence can mean the most. You don’t have to use all of this. Read what feels right, share what feels useful, and let the rest simply be here.</p>
+      <div class="dl">
+        <a href="downloads/holding-space-family-help-form.pdf" download><b>For the family: help form</b><span>One page to say what help is welcome. Fill it in on a screen or print it. PDF</span></a>
+        <a href="downloads/holding-space-guide.pdf" download><b>For friends: this guide</b><span>One page to print or send to people who want to help. PDF</span></a>
+      </div>
+      <p class="dl-note">The form stays with the family and the people they choose. Nothing is sent to this site.</p>
       <div class="gcols">
         <section>
           <h3>Begin with a bereavement social worker</h3>

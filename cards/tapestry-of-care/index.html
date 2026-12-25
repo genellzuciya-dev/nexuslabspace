@@ -125,6 +125,19 @@ a{color:inherit}
 .checkin .next small{display:block;font:500 13px/1.4 var(--sans);color:var(--teal-line)}
 .checkin .credit{font:500 13.5px/1.6 var(--sans);color:#2c4a4b;margin:28px 0 0}
 
+/* when traditions change */
+.trad{margin-top:64px;padding-top:0;scroll-margin-top:16px}
+.trad h2{font:700 clamp(28px,3.4vw,38px)/1.12 var(--serif);color:var(--deep);margin:0 0 10px}
+.trad .asks-h{color:var(--deep);margin-top:28px}
+.checkin.trad .story{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.checkin.trad .story h3{margin:0 0 12px;font:700 12px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase}
+.trad .say{background:#fff;border:1.5px solid var(--deep);border-radius:16px;padding:18px 20px}
+.trad .say ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font:600 16px/1.45 var(--sans)}
+.checkin .birds{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px 28px;align-items:center;margin-top:28px}
+.birds p{font:500 15px/1.6 var(--sans);margin:0;max-width:760px}
+.birds p span{color:#2c4a4b}
+.birds a{color:var(--teal);text-underline-offset:3px}
+
 /* resources */
 .doulas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0}
 .doulas>section{background:#ffffffe6;border:1px solid #C9DCDD;border-top:8px solid var(--dot);border-radius:16px;padding:20px 22px}
@@ -357,7 +370,7 @@ dialog::backdrop{background:#12393Acc}
 }
 @media (max-width:600px){
   .dl{grid-template-columns:1fr}.guide{padding:22px 18px 24px}
-  .checkin .story{grid-template-columns:1fr;gap:18px}
+  .checkin .story,.checkin.trad .story,.checkin .birds{grid-template-columns:1fr;gap:18px}
   .asks,.checkin .next ul{grid-template-columns:1fr}
   .mast-in{padding-top:14px}.logo{gap:12px}.logo img{width:84px;height:81px}.logo-word{font-size:clamp(25px,7.6vw,32px)}.logo-sub{font-size:9px;letter-spacing:.03em}
   .braid{height:78px;margin-top:-2px;background-size:501px 78px}
@@ -462,9 +475,43 @@ dialog::backdrop{background:#12393Acc}
     <a class="cat" href="#loss" style="--dot:var(--c-loss)"><i></i>Living with Loss</a>
     <a class="cat" href="#restoration" style="--dot:var(--c-restoration)"><i></i>Creating Conditions for Restoration</a>
     <a class="cat" href="#receiving" style="--dot:var(--c-receiving)"><i></i>Creating Conditions for Receiving</a>
+    <a class="cat" href="#traditions" style="--dot:#FFC928"><i></i>When Traditions Change</a>
   </nav>
 
   <div id="collections"></div>
+
+  <section class="checkin trad" id="traditions" aria-labelledby="tr-title">
+    <div class="divider"><span>Holidays and other days that feel different now</span></div>
+    <h2 id="tr-title">When Traditions Change</h2>
+    <p class="lede">Maybe one person brought everybody together, and now the day comes without them. You can carry the tradition on. You can also let it change. Doing it differently doesn’t mean you’ve let them go.</p>
+    <h3 class="asks-h">You’re allowed to</h3>
+    <ul class="asks">
+      <li style="--dot:var(--c-loss)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="38" r="17" fill="#FF8A7E"/><circle cx="18" cy="33" r="2" fill="#12393A"/><circle cx="29" cy="31" r="2" fill="#12393A"/><circle cx="24" cy="42" r="2" fill="#12393A"/><circle cx="32" cy="41" r="2" fill="#12393A"/><circle cx="16" cy="43" r="2" fill="#12393A"/><path d="M48 24c-6-5-10-8-10-12.500a5.500 5.500 0 0 1 10-3 5.500 5.500 0 0 1 10 3C58 16 54 19 48 24z" fill="#FF5048"/></svg><p class="w">Keep</p><h3>Keep one piece of it</h3><p>Make their cookies, then go to the movies with your friends. One small thing can be enough.</p></li>
+      <li style="--dot:var(--c-restoration)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 54h52"/><path d="M14 54V34h36v20" fill="#fff"/><path d="M27 54V43h10v11" fill="#6F8BEA"/><path d="M8 36L32 18l24 18" fill="#6F8BEA"/><path d="M46 13l0-8M38 11l-4-5M54 11l4-5"/></svg><p class="w">Change</p><h3>Do something new</h3><p>Go somewhere else, eat something else or pick another day. You can do it once without promising to do it every year.</p></li>
+      <li style="--dot:var(--c-receiving)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="36" rx="17" ry="13" fill="#C4ED35"/><circle cx="32" cy="11" r="6.500" fill="#fff"/><circle cx="9" cy="36" r="6.500" fill="#fff"/><circle cx="55" cy="36" r="6.500" fill="#fff"/><circle cx="32" cy="57" r="5.500" fill="#fff"/><path d="M26 36h12"/></svg><p class="w">Share</p><h3>Share the hosting</h3><p>If one person used to do it all, it doesn’t have to become one person’s job again. It can move between homes, or everyone can bring a part.</p></li>
+      <li style="--dot:#5FC9C0"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#12393A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M42 44A21 21 0 1 1 30 9a17 17 0 0 0 12 35z" fill="#5FC9C0"/><path d="M44 14h9l-9 11h9M54 31h6l-6 8h6"/></svg><p class="w">Rest</p><h3>Skip it this time</h3><p>You can sit a holiday out. It can come back next year, in a few years or in another form.</p></li>
+    </ul>
+    <div class="story">
+      <div class="stext">
+      <h3><span class="hl p">An example from my own family</span></h3>
+      <p>One year my family met up in Las Vegas for Halloween, so nobody had to cook for Thanksgiving. We all went out and had fun. It never became a tradition. Another year they came out to New Mexico, and I cooked and hosted Thanksgiving. Then I hosted a brunch on Christmas Eve.</p>
+      <p>It’s been different every year, and we still celebrated.</p>
+      </div>
+      <div class="say">
+        <h3>If you need words for your family</h3>
+        <ul>
+          <li>“I’d like to try something different this year, just this once.”</li>
+          <li>“I’ll make the cookies. I’m not ready to host.”</li>
+          <li>“I’m going to sit this one out. I love you all.”</li>
+        </ul>
+      </div>
+    </div>
+    <p class="ease">People in the same family may want different things. Someone may need the day to stay exactly as it was, and that’s okay too.</p>
+    <div class="next birds">
+      <button type="button" data-card="02"><img src="art/card-02.jpg" alt="" loading="lazy"><span>Traditions can live on<small>Great tit</small></span></button>
+      <p>This card is about birds keeping a tradition going as their group changes. A later study showed that traditions can change, too. When some birds were gradually replaced by newcomers, groups were much more likely to switch from an established way of opening a puzzle box to an easier one. <span>The study looked at how birds find food, not at grief. <a href="https://doi.org/10.1016/j.cub.2021.03.057" target="_blank" rel="noopener">Chimento et al. (2021)</a></span></p>
+    </div>
+  </section>
 </div>
 
 <div data-view="check-in" hidden>
@@ -901,7 +948,7 @@ dialog::backdrop{background:#12393Acc}
   if(['#holding-space','#downloads','#offer-help','#tips'].indexOf(location.hash)>=0) document.getElementById(location.hash.slice(1)).scrollIntoView({block:'start',behavior:'instant'});
   var m = location.hash.match(/^#card-(\d\d)$/);
   if(m){ var i = cards.findIndex(function(c){ return c.id===m[1]; }); if(i>=0) open(i); }
-  else if(['#loss','#restoration','#receiving'].indexOf(location.hash)>=0){ jumpTo(location.hash.slice(1), true); }
+  else if(['#loss','#restoration','#receiving','#traditions'].indexOf(location.hash)>=0){ jumpTo(location.hash.slice(1), true); }
 })();
 </script>
 </body>

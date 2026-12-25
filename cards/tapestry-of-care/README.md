@@ -18,6 +18,9 @@ Research notes:
 - Do not promise that thirty seconds of breathing works. A systematic review of breathing practices (Bentley et al. 2023, PMC10741869) found that effective ones avoided sessions under five minutes.
 - Art: `art/human-figure.webp` (human card) and `art/hands-holding-water.webp` (shower example), supplied by Genell.
 
+## When Traditions Change
+Section at the end of the cards view (`#traditions`), copy in `index.html`. The bird study is Chimento, Alarcón-Nieto & Aplin (2021), Current Biology 31: 2477-2483, on captive groups of wild-caught great tits and a feeding puzzle. It pairs with card 02 and makes no claim about human grief.
+
 ## Visit counts
 Plausible, the same account as the main site. No cookies and no personal data. Custom events: `tapestry_tab` (tab), `tapestry_download` (file), `tapestry_copy` (what: help message or card message). Never send which boxes were checked, what a message says, which card was opened, or which outside link was followed (some are support lines). Plausible's automatic link, file and form tracking is switched off on this page for that reason. The part of the address after `#` is removed before anything is sent. The personal edition has no counts and stays unlisted.
 

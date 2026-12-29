@@ -198,6 +198,19 @@ a{color:inherit}
 .about figcaption{font:500 14px/1.5 var(--sans);color:#2c4a4b;margin:10px 0 0}
 .about .by{font:italic 600 19px/1.4 var(--serif);margin:26px 0 0}
 .about .by a{font-weight:inherit}
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start;width:min(1144px,100% - 56px);margin:64px auto 0;padding-top:48px;border-top:1.5px solid var(--deep);scroll-margin-top:20px}
+.contact h2{font:700 clamp(30px,3.4vw,42px)/1.12 var(--serif);margin:0 0 16px;text-wrap:balance}
+.contact p{font:500 17.5px/1.65 var(--sans);margin:0 0 14px}
+.contact form{display:grid;gap:8px;max-width:640px}
+.contact form[data-sent]>:not(.ct-status){display:none}
+.contact label{font:600 15px/1.4 var(--sans);margin-top:10px}
+.contact label span{font-weight:500}
+.contact input,.contact textarea{width:100%;font:500 16px/1.5 var(--sans);color:var(--deep);background:#fff;border:1.5px solid var(--teal-line);border-radius:14px;padding:11px 14px;min-height:48px}
+.contact textarea{min-height:160px;resize:vertical}
+.contact .btn{justify-self:start;margin-top:12px;padding:10px 22px}
+.contact .btn.dark:hover{background:var(--teal)}
+.contact .ct-status{margin:8px 0 0}
+.contact .ct-status:empty{display:none}
 
 /* hero */
 .hero{max-width:1200px;margin:0 auto;padding:44px 28px 8px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
@@ -356,7 +369,8 @@ dialog::backdrop{background:#12393Acc}
 .rwrap .front{position:sticky;top:84px;min-height:0}
 
 @media (max-width:900px){
-  .doulas,.gcols,.steps,.maker,.about{grid-template-columns:1fr}
+  .doulas,.gcols,.steps,.maker,.about,.contact{grid-template-columns:1fr}
+  .contact{gap:20px}
   .about{gap:28px}.about img{max-width:380px}
   .steps li:not(:last-child)::after{right:auto;left:46px;top:auto;bottom:-13px;transform:rotate(135deg)}
   .hcard{grid-template-columns:1fr;grid-template-areas:"art" "body" "keep";grid-template-rows:auto}.hart{padding:16px 16px 0}.hkeep{padding:0 30px 26px}.hcard .hkeep h3{margin-top:0}
@@ -387,6 +401,7 @@ dialog::backdrop{background:#12393Acc}
 @media (max-width:420px){
   .hbody{padding:20px 18px 18px}.hkeep{padding:0 18px 22px}
   .mast-in,.checkin{padding-left:16px;padding-right:16px}.checkin .story{padding:20px 18px}
+  .contact{width:calc(100% - 32px)}
   .roster{grid-template-columns:repeat(4,48px)}
   .hero,.cats,.coll,.method{padding-left:16px;padding-right:16px}
   .btn .t{display:none}
@@ -704,9 +719,26 @@ dialog::backdrop{background:#12393Acc}
       </figure>
       <p>Aside from my work on museums and memorial sites, I have 18+ years of experience in themed entertainment, storytelling and experience design. I also have a master’s degree in biomimicry, the practice of learning strategic design from the natural world.</p>
       <p>Friends who knew I had gone through doula training started reaching out to me, and I naturally started creating materials for them. From that, I saw where I could fit in without practicing as a doula. My background in storytelling, immersive experiences and biomimicry helps me create resources that support the care and healing of others. So I launched this site.</p>
-      <p>I don’t currently work one-on-one with families, but I do work with organizations on strategy around processing, ritual and care. If you’re looking for one-on-one care, the <a href="#resources">Resources page</a> can help you find it.</p>
+      <p>I don’t currently work one-on-one with families, but I do work with organizations on strategy around processing, ritual and care. If that’s you, <a href="#contact">send me a message</a>. If you’re looking for one-on-one care, the <a href="#resources">Resources page</a> can help you find it.</p>
       <p class="by">Tapestry of Care is a project of <a href="https://nexuslabspace.com/">Nexus Lab Space</a>.</p>
     </div>
+  </section>
+  <section class="contact" id="contact" aria-labelledby="ct-title">
+    <div>
+      <h2 id="ct-title" tabindex="-1">Let’s start a conversation.</h2>
+      <p>Tell me what you’re working on, or ask me a question about the cards and resources.</p>
+      <p>I usually reply within a couple of business days. If you need support sooner, call or text 988 at any hour.</p>
+    </div>
+    <form id="ctForm" action="https://formspree.io/f/xlgojdgy" method="POST">
+      <label for="ct-name">Your name</label><input id="ct-name" name="name" autocomplete="name" required>
+      <label for="ct-email">Email</label><input id="ct-email" name="email" type="email" autocomplete="email" required>
+      <label for="ct-org">Organization <span>(optional)</span></label><input id="ct-org" name="organization" autocomplete="organization">
+      <label for="ct-msg">Message</label><textarea id="ct-msg" name="message" required></textarea>
+      <div class="sr" aria-hidden="true"><label for="ct-gotcha">Leave this empty</label><input id="ct-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="_subject" value="New message from Tapestry of Care">
+      <button class="btn dark" type="submit">Send message</button>
+      <p class="ct-status" id="ctStatus" role="status" tabindex="-1"></p>
+    </form>
   </section>
 </div>
 </main>
@@ -914,7 +946,7 @@ dialog::backdrop{background:#12393Acc}
 
   // tabs
   var view = 'cards';
-  function fromHash(){ var x = location.hash; return x==='#check-in' ? 'check-in' : x==='#about' ? 'about' : ['#resources','#holding-space','#downloads','#offer-help','#tips'].indexOf(x)>=0 ? 'resources' : 'cards'; }
+  function fromHash(){ var x = location.hash; return x==='#check-in' ? 'check-in' : x==='#about' || x==='#contact' ? 'about' : ['#resources','#holding-space','#downloads','#offer-help','#tips'].indexOf(x)>=0 ? 'resources' : 'cards'; }
   function setView(v, focus){
     view = v;
     document.querySelectorAll('[data-view]').forEach(function(d){ d.hidden = d.dataset.view!==v; });
@@ -925,6 +957,17 @@ dialog::backdrop{background:#12393Acc}
   document.querySelectorAll('a[href="#cards"],a[href="#check-in"],a[href="#resources"],a[href="#about"]').forEach(function(a){ a.addEventListener('click', function(e){
     e.preventDefault(); var v = a.hash.slice(1); if(v!==view){ history.pushState(null,'', v==='cards' ? location.pathname+location.search : a.hash); count('tapestry_tab', {tab:v}); } setView(v, true);
   }); });
+  // contact form: same inbox as the Nexus Lab Space contact page. Nothing typed here is counted or stored by this page.
+  var ctForm = document.getElementById('ctForm'), ctStatus = document.getElementById('ctStatus');
+  ctForm.addEventListener('submit', function(e){
+    e.preventDefault(); var b = ctForm.querySelector('button'); if(b.disabled) return; b.disabled = true; ctStatus.textContent = 'Sending…';
+    fetch(ctForm.action, {method:'POST', body:new FormData(ctForm), headers:{Accept:'application/json'}}).then(function(r){
+      if(!r.ok){ ctForm.submit(); return; } // let Formspree show its own page, such as a human check
+      ctForm.setAttribute('data-sent',''); ctStatus.textContent = 'Thank you. Your message is on its way to me, and I’ll write back soon.'; ctStatus.focus();
+    }).catch(function(){ b.disabled = false; ctStatus.textContent = 'Your message didn’t send. Please try again, or write to info@nexuslabspace.com.'; });
+  });
+  function toContact(){ var c = document.getElementById('contact'); if(location.hash==='#contact') c.scrollIntoView(); }
+  window.addEventListener('load', toContact);
   window.addEventListener('popstate', function(){ if(!dlg.open) setView(fromHash()); });
   document.querySelectorAll('.next [data-card]').forEach(function(b){ b.addEventListener('click', function(){ open(cards.findIndex(function(c){ return c.id===b.dataset.card; }), b); }); });
 
